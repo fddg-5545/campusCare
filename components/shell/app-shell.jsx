@@ -70,7 +70,7 @@ function NavigationGroups({ role, pathname, collapsed, onNavigate }) {
                 disabled
                   ? "cursor-not-allowed text-slate-400"
                   : active
-                    ? "bg-primary text-white shadow-[0_8px_24px_rgba(15,118,110,0.28)] before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-white"
+                    ? "bg-[#0F766E] text-white shadow-[0_8px_28px_rgba(15,118,110,0.42)] before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-white"
                     : "text-slate-300 hover:bg-white/10 hover:text-white"
               } ${collapsed ? "justify-center px-0" : ""}`;
               return (
@@ -123,14 +123,14 @@ function SidebarContent({
   onCollapse,
 }) {
   return (
-    <div className="flex h-full flex-col bg-[#111827]">
+    <div className="flex h-full flex-col bg-[#0F172A]">
       <div className={`flex h-[76px] items-center border-b border-white/10 ${collapsed ? "flex-col justify-center gap-1 px-2" : "justify-between px-5"}`}>
         <Link
           aria-label="CampusCare home"
           className="flex min-w-0 items-center gap-3"
           href={`/${role === "medical_officer" ? "officer" : role === "opd_desk" ? "desk" : role}`}
         >
-          <span className={`grid shrink-0 place-items-center rounded-xl bg-primary text-white shadow-[0_0_24px_rgba(15,118,110,0.28)] ${collapsed ? "size-8" : "size-10"}`}>
+          <span className={`grid shrink-0 place-items-center rounded-xl bg-[#0F766E] text-white shadow-[0_0_24px_rgba(15,118,110,0.38)] ${collapsed ? "size-8" : "size-10"}`}>
             <HeartPulse aria-hidden="true" size={collapsed ? 17 : 21} strokeWidth={2} />
           </span>
           {!collapsed ? (
@@ -239,7 +239,7 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-background text-text">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-slate-800 bg-[#111827] transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-slate-800 bg-[#0F172A] transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
       >
         <SidebarContent
           collapsed={collapsed}
@@ -275,7 +275,7 @@ export function AppShell({
             {pageTitle}
           </h1>
 
-          <span className="hidden min-h-8 items-center rounded-full border border-primary/15 bg-primary-soft px-3 text-[11px] font-semibold text-primary sm:inline-flex">
+          <span className="hidden min-h-8 items-center rounded-full border border-[#0F766E]/20 bg-[#0F766E] px-3 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(15,118,110,0.2)] sm:inline-flex">
             {roleLabels[role]}
           </span>
 

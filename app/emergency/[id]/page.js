@@ -49,9 +49,22 @@ const timelineStepColors = {
   resolved: "border-emerald-600 bg-emerald-600",
 };
 
+const timelineConnectorColors = {
+  reported: "border-rose-300",
+  escalated: "border-amber-300",
+  acknowledged: "border-amber-300",
+  en_route: "border-sky-300",
+  on_scene: "border-teal-300",
+  resolved: "border-emerald-300",
+};
+
 function getTimelineStepColor(status, occurred) {
   if (!occurred) return "border-slate-400 bg-white";
   return timelineStepColors[status] ?? "border-slate-600 bg-slate-600";
+}
+
+function getTimelineConnectorColor(status) {
+  return timelineConnectorColors[status] ?? "border-slate-300";
 }
 
 function formatReportedAt(value) {
@@ -214,14 +227,35 @@ async function IncidentNotificationContent({ params }) {
     incident.reportedAt;
 
   const content = (
-    <main className="mx-auto max-w-3xl bg-white pb-10 text-[#211d1d]">
+    <main className="mx-auto max-w-3xl rounded-3xl bg-[#0F172A] px-4 py-4 pb-8 text-[#211d1d] sm:px-6">
       <Link
-        className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#302a2a] hover:bg-[#f5f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+        className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         href={backHref}
       >
         <ArrowLeft aria-hidden="true" size={18} />
         Back to dashboard
       </Link>
+
+      {["reported", "escalated"].includes(incident.status) ? (
+        <div
+          className="mt-3 flex items-start gap-3 rounded-2xl border border-rose-300/30 bg-gradient-to-r from-[#881337] to-[#E11D48] p-4 text-white shadow-[0_16px_44px_rgba(225,29,72,0.2)] sm:p-5"
+          role="status"
+        >
+          <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-xl bg-white/15">
+            <ShieldAlert aria-hidden="true" className="live-beacon" size={19} />
+          </span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-rose-100">
+              Emergency response active
+            </p>
+            <p className="mt-1 text-sm font-semibold">
+              {incident.status === "escalated"
+                ? "This report has been escalated to the campus response team."
+                : "This report has been sent to the on-duty campus response team."}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <section className="mt-3 rounded-2xl border border-slate-200 border-l-4 border-l-danger bg-white p-5 shadow-card sm:p-7">
         <div className="flex items-start gap-4">
@@ -317,7 +351,7 @@ async function IncidentNotificationContent({ params }) {
                     {!isLast ? (
                       <span
                         aria-hidden="true"
-                        className="absolute left-[9px] top-5 h-full border-l-2 border-[#d6cece]"
+                        className={`absolute left-[9px] top-5 h-full border-l-2 ${getTimelineConnectorColor(entry.status)}`}
                       />
                     ) : null}
                     <span
@@ -375,7 +409,7 @@ async function IncidentNotificationContent({ params }) {
                       {index < events.length - 1 ? (
                         <span
                           aria-hidden="true"
-                          className="absolute left-[9px] top-5 h-full border-l-2 border-[#d6cece]"
+                          className={`absolute left-[9px] top-5 h-full border-l-2 ${getTimelineConnectorColor(event.to_status || event.event_type)}`}
                         />
                       ) : null}
                       <span

@@ -298,6 +298,152 @@ function MedicalOfficerAvailability({ slots, error }) {
   );
 }
 
+function PatientTokenBoard({
+  appointmentsError,
+  appointmentsWithSlots,
+  activeQueue,
+  queueError,
+  patientId,
+}) {
+  const appointment = appointmentsWithSlots[0];
+
+  return (
+    <section
+      aria-label="Active appointment and live queue token"
+      className="grid gap-4 lg:grid-cols-12"
+    >
+      <article className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0F766E] via-[#115E59] to-[#0F172A] p-5 text-white shadow-[0_24px_70px_rgba(15,23,42,0.24)] lg:col-span-8 sm:p-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-20 -z-10 size-56 rounded-full border border-white/15"
+        />
+        <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-white/25 pb-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-100">
+              Boarding pass · campus health
+            </p>
+            <h2 className="mt-1 text-lg font-semibold">Appointment &amp; OPD pass</h2>
+          </div>
+          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide">
+            {appointmentsError
+              ? "Unavailable"
+              : appointment
+                ? appointment.status === "checked_in"
+                  ? "Checked in"
+                  : "Confirmed"
+                : "No booking"}
+          </span>
+        </div>
+        <div className="relative mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch">
+          <div>
+            <p className="text-xs text-teal-100">Service category</p>
+            {appointmentsError ? (
+              <p className="mt-2 text-sm leading-6 text-teal-50" role="alert">
+                Your appointment details could not be loaded. Please try again later.
+              </p>
+            ) : appointment ? (
+              <>
+                <p className="mt-1 text-xl font-semibold">{appointment.reason_category}</p>
+                <p className="mt-2 text-sm text-teal-50">
+                  {appointment.officer_profiles?.designation || "Medical officer"}
+                  {appointment.officer_profiles?.departments?.name
+                    ? ` · ${appointment.officer_profiles.departments.name}`
+                    : ""}
+                </p>
+                <p className="mt-1 text-xs text-teal-100">
+                  {appointment.officer_profiles?.room_label ||
+                    "Room details available in appointments"}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-xl font-semibold">No upcoming appointment</p>
+                <p className="mt-2 text-sm text-teal-50">
+                  Book a campus health-service time to add it to your pass.
+                </p>
+              </>
+            )}
+          </div>
+          <div className="flex min-w-40 items-center justify-between gap-4 border-t border-dashed border-white/25 pt-4 sm:min-w-48 sm:flex-col sm:items-start sm:justify-center sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-100">
+                OPD token
+              </p>
+              <p className="mt-1 font-mono text-4xl font-bold tracking-tight tabular-nums">
+                {activeQueue?.token_number ?? "—"}
+              </p>
+              <p className="mt-1 text-[11px] text-teal-100">
+                {activeQueue
+                  ? activeQueue.status === "waiting"
+                    ? `Position ${activeQueue.queue_position}`
+                    : "Now serving"
+                  : "Issued at check-in"}
+              </p>
+            </div>
+            {appointment ? (
+              <div className="text-right sm:text-left">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-teal-100">
+                  Appointment time
+                </p>
+                <p className="mt-1 font-mono text-sm font-semibold tabular-nums">
+                  {formatCampusDateTime(appointment.availability_slots.slot_start, {
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short",
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}
+                </p>
+              </div>
+            ) : null}
+          </div>
+        </div>
+        {appointment ? (
+          <Link
+            className="relative mt-5 inline-flex min-h-10 items-center text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            href="/patient/appointments?tab=upcoming"
+          >
+            View appointment details
+          </Link>
+        ) : !appointmentsError ? (
+          <Link
+            className="relative mt-5 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-teal-50"
+            href="/patient/appointments?tab=book"
+          >
+            Find an appointment time
+          </Link>
+        ) : null}
+      </article>
+
+      <article
+        aria-labelledby="queue-heading"
+        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-card lg:col-span-4 sm:p-7"
+      >
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F766E]">
+              Live OPD
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-text" id="queue-heading">
+              Live queue
+            </h2>
+            <p className="mt-1 text-xs text-muted-text">Current OPD token status</p>
+          </div>
+          <span
+            aria-label="Live queue status"
+            className="mt-1 size-2.5 animate-pulse rounded-full bg-[#0F766E]"
+          />
+        </div>
+        <DashboardQueue
+          initialEntry={activeQueue}
+          initialError={queueError ? "Queue details could not be loaded. Please try again." : null}
+          patientId={patientId}
+        />
+      </article>
+    </section>
+  );
+}
+
 function DashboardLoading() {
   return (
     <div aria-busy="true" className="space-y-6">
@@ -487,6 +633,14 @@ async function PatientDashboard() {
         </p>
       </section>
 
+      <PatientTokenBoard
+        activeQueue={activeQueue}
+        appointmentsError={Boolean(appointmentsError)}
+        appointmentsWithSlots={appointmentsWithSlots}
+        patientId={profile.id}
+        queueError={Boolean(queueError)}
+      />
+
       <section aria-label="Patient service summary" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <MetricCard
           accent
@@ -540,116 +694,6 @@ async function PatientDashboard() {
       </section>
 
       <EmergencyCard />
-      <section
-        aria-label="Active appointment and live queue token"
-        className="grid gap-4 lg:grid-cols-12"
-      >
-        <article className="relative overflow-hidden rounded-3xl border border-[#0b615a] bg-[#0f766e] p-5 text-white shadow-float lg:col-span-7 sm:p-7">
-          <div
-            aria-hidden="true"
-            className="absolute -right-14 -top-20 size-56 rounded-full border border-white/10"
-          />
-          <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-white/25 pb-4">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-100">
-                Boarding pass · campus health
-              </p>
-              <h2 className="mt-1 text-lg font-semibold">Active appointment</h2>
-            </div>
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide">
-              {appointmentsError
-                ? "Unavailable"
-                : appointmentsWithSlots[0]
-                  ? appointmentsWithSlots[0].status === "checked_in"
-                    ? "Checked in"
-                    : "Confirmed"
-                  : "No booking"}
-            </span>
-          </div>
-          {appointmentsError ? (
-            <p className="relative mt-5 text-sm leading-6 text-teal-50" role="alert">
-              Your appointment details could not be loaded. Please try again later.
-            </p>
-          ) : appointmentsWithSlots[0] ? (
-            <div className="relative mt-5 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <div>
-                <p className="text-xs text-teal-100">Service category</p>
-                <p className="mt-1 text-xl font-semibold">
-                  {appointmentsWithSlots[0].reason_category}
-                </p>
-                <p className="mt-2 text-sm text-teal-50">
-                  {appointmentsWithSlots[0].officer_profiles?.designation || "Medical officer"}
-                  {appointmentsWithSlots[0].officer_profiles?.departments?.name
-                    ? ` · ${appointmentsWithSlots[0].officer_profiles.departments.name}`
-                    : ""}
-                </p>
-                <p className="mt-1 text-xs text-teal-100">
-                  {appointmentsWithSlots[0].officer_profiles?.room_label || "Room details available in appointments"}
-                </p>
-              </div>
-              <div className="border-t border-dashed border-white/25 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-                <p className="text-xs text-teal-100">Appointment time</p>
-                <p className="mt-1 font-mono text-lg font-semibold tabular-nums">
-                  {formatCampusDateTime(
-                    appointmentsWithSlots[0].availability_slots.slot_start,
-                    { weekday: "short", day: "numeric", month: "short" },
-                  )}
-                </p>
-                <p className="mt-1 text-sm font-medium">
-                  {formatCampusDateTime(
-                    appointmentsWithSlots[0].availability_slots.slot_start,
-                    { hour: "numeric", minute: "2-digit" },
-                  )}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="relative mt-5">
-              <p className="text-sm text-teal-50">There is no upcoming appointment on your schedule.</p>
-              <Link
-                className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-primary transition-colors hover:bg-teal-50"
-                href="/patient/appointments?tab=book"
-              >
-                Find an appointment time
-              </Link>
-            </div>
-          )}
-          {appointmentsWithSlots[0] ? (
-            <Link
-              className="relative mt-5 inline-flex min-h-10 items-center text-xs font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-              href="/patient/appointments?tab=upcoming"
-            >
-              View appointment details
-            </Link>
-          ) : null}
-        </article>
-
-        <article
-          aria-labelledby="queue-heading"
-          className="rounded-3xl border border-border bg-white p-5 shadow-card lg:col-span-5 sm:p-7"
-        >
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
-                Live OPD
-              </p>
-              <h2 className="mt-1 text-lg font-semibold text-text" id="queue-heading">
-                Live queue
-              </h2>
-              <p className="mt-1 text-xs text-muted-text">Current OPD token status</p>
-            </div>
-            <span
-              aria-label="Live queue status"
-              className="live-beacon mt-1 size-2.5 rounded-full bg-danger"
-            />
-          </div>
-          <DashboardQueue
-            initialEntry={activeQueue}
-            initialError={queueError ? "Queue details could not be loaded. Please try again." : null}
-            patientId={profile.id}
-          />
-        </article>
-      </section>
       <QuickActions />
       <MedicalOfficerAvailability
         error={Boolean(availabilityError)}

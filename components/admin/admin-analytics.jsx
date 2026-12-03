@@ -18,7 +18,29 @@ import {
   YAxis,
 } from "recharts";
 
-const chartPalette = ["#0f766e", "#0284c7", "#d97706", "#e11d48", "#475569", "#10b981"];
+const chartPalette = ["#0F766E", "#0284C7", "#D97706", "#E11D48", "#7C3AED"];
+
+function PaletteDot({ cx, cy, index }) {
+  return (
+    <circle
+      cx={cx}
+      cy={cy}
+      r={3.5}
+      fill={chartPalette[index % chartPalette.length]}
+      stroke="white"
+      strokeWidth={1.5}
+    />
+  );
+}
+
+function ChartLegend() {
+  return (
+    <Legend
+      iconSize={9}
+      wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }}
+    />
+  );
+}
 
 function DarkTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -40,7 +62,7 @@ function ChartCard({ title, description, children }) {
     <article className="min-w-0 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
       <h3 className="text-base font-semibold text-text">{title}</h3>
       {description ? <p className="mt-1 text-xs text-muted-text">{description}</p> : null}
-      <div className="mt-5 h-72">{children}</div>
+      <div className="mt-5 h-80">{children}</div>
     </article>
   );
 }
@@ -54,10 +76,10 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
   const hourData = analytics.incidents_by_hour ?? [];
   const incidentTypes = analytics.incident_types ?? [];
   const incidentTypeColors = {
-    fire_related: "#d97706",
-    injury: "#0284c7",
-    medical: "#0f766e",
-    other: "#475569",
+    fire_related: "#D97706",
+    injury: "#0284C7",
+    medical: "#0F766E",
+    other: "#7C3AED",
   };
   const waitByDay = (analytics.average_opd_wait_by_day ?? []).map((row) => ({
     day: row.day,
@@ -91,15 +113,25 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
             <AreaChart data={incidentsPerDay}>
               <defs>
                 <linearGradient id="incidentVolumeFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#e11d48" stopOpacity={0.28} />
-                  <stop offset="100%" stopColor="#e11d48" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#E11D48" stopOpacity={0.35} />
+                  <stop offset="55%" stopColor="#D97706" stopOpacity={0.16} />
+                  <stop offset="100%" stopColor="#7C3AED" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#edf2ef" vertical={false} />
               <XAxis dataKey="day" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
               <Tooltip content={<DarkTooltip />} />
-              <Area type="monotone" dataKey="count" stroke="#e11d48" strokeWidth={2.5} fill="url(#incidentVolumeFill)" />
+              <ChartLegend />
+              <Area
+                type="monotone"
+                dataKey="count"
+                name="Incidents reported"
+                stroke="#E11D48"
+                strokeWidth={2.5}
+                fill="url(#incidentVolumeFill)"
+                dot={<PaletteDot />}
+              />
             </AreaChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -111,7 +143,8 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <XAxis type="number" allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis type="category" dataKey="name" width={110} tick={{ fill: "#718078", fontSize: 10 }} />
               <Tooltip content={<DarkTooltip />} />
-              <Bar dataKey="count" radius={[0, 8, 8, 0]}>
+              <ChartLegend />
+              <Bar dataKey="count" name="Location reports" radius={[0, 8, 8, 0]}>
                 {locationData.map((row, index) => (
                   <Cell fill={chartPalette[index % chartPalette.length]} key={`${row.name}-${index}`} />
                 ))}
@@ -127,9 +160,10 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <XAxis dataKey="hour" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
               <Tooltip content={<DarkTooltip />} />
-              <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+              <ChartLegend />
+              <Bar dataKey="count" name="Hourly reports" radius={[8, 8, 0, 0]}>
                 {hourData.map((row, index) => (
-                  <Cell fill={chartPalette[(index + 1) % chartPalette.length]} key={`${row.hour}-${index}`} />
+                  <Cell fill={chartPalette[(index + 2) % chartPalette.length]} key={`${row.hour}-${index}`} />
                 ))}
               </Bar>
             </BarChart>
@@ -142,13 +176,13 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <Pie data={incidentTypes} dataKey="count" nameKey="name" innerRadius={58} outerRadius={96} paddingAngle={3} cornerRadius={5}>
                 {incidentTypes.map((incidentType) => (
                   <Cell
-                    fill={incidentTypeColors[incidentType.name] ?? "#65756f"}
+                    fill={incidentTypeColors[incidentType.name] ?? chartPalette[incidentTypes.indexOf(incidentType) % chartPalette.length]}
                     key={incidentType.name}
                   />
                 ))}
               </Pie>
               <Tooltip content={<DarkTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "11px" }} />
+              <ChartLegend />
             </PieChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -160,7 +194,16 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <XAxis dataKey="day" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis tick={{ fill: "#718078", fontSize: 10 }} />
               <Tooltip content={<DarkTooltip />} />
-              <Line type="monotone" dataKey="minutes" stroke="#0f766e" strokeWidth={2.5} dot={{ r: 3, fill: "#0f766e", strokeWidth: 0 }} activeDot={{ r: 5, fill: "#0284c7" }} />
+              <ChartLegend />
+              <Line
+                type="monotone"
+                dataKey="minutes"
+                name="Average wait"
+                stroke="#0F766E"
+                strokeWidth={2.5}
+                dot={<PaletteDot />}
+                activeDot={{ r: 5, fill: "#E11D48", stroke: "white", strokeWidth: 2 }}
+              />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>

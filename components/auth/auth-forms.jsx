@@ -14,7 +14,7 @@ import {
 const initialState = { fieldErrors: {} };
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-border bg-white px-4 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
+  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
 
 function Field({ id, label, error, hint, children }) {
   return (
@@ -70,7 +70,7 @@ function SubmitButton({ children, pendingLabel }) {
 
   return (
     <button
-      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70"
+      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0F766E] px-5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(15,118,110,0.2)] transition-colors hover:bg-[#115E59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] disabled:cursor-wait disabled:opacity-70"
       disabled={pending}
       type="submit"
     >

@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
-import { FloatingChip } from "@/components/ui-custom/floating-chip";
 import { formatCampusDateTime } from "@/lib/campus-time";
 
 const LandingDataContext = createContext(null);
@@ -121,60 +120,91 @@ export function LandingHeroLivePanel() {
     >
       <div
         aria-hidden="true"
-        className="absolute -right-5 -top-5 size-32 rounded-full bg-[#E6F5EF]"
+        className="absolute -right-5 -top-5 size-32 rounded-full bg-emerald-300/20 blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-5 -left-5 size-24 rounded-full border border-[#CBE8DC]"
+        className="absolute -bottom-5 -left-5 size-24 rounded-full border border-teal-200/20"
       />
-      <div className="relative rounded-3xl border border-border bg-white p-5 shadow-float sm:p-7">
+      <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 text-white shadow-[0_30px_90px_rgba(2,8,23,0.42)] backdrop-blur-xl sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-              Campus service snapshot
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-200">
+              Live campus telemetry
             </p>
-            <h2 className="mt-2 text-lg font-semibold tracking-tight text-text">
-              Coordination, at a glance
+            <h2 className="mt-2 text-lg font-semibold tracking-tight text-white">
+              The service picture now
             </h2>
           </div>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-emerald-200">
             <HeartPulseIcon />
           </span>
         </div>
 
         <div className="mt-6 space-y-3">
-          <FloatingChip
-            className="w-full"
-            detail={<NextAvailability availability={data.availability} />}
-            icon={CalendarDays}
-            title="Next available"
-          />
+          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/25 px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-teal-300/15 text-teal-200">
+              <CalendarDays aria-hidden="true" size={18} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-slate-300">Next available</p>
+              <p className="mt-1 truncate text-sm font-semibold text-white">
+                <NextAvailability availability={data.availability} />
+              </p>
+            </div>
+            <ArrowStatus />
+          </div>
           <div
             aria-live="polite"
-            className="flex min-h-14 items-center gap-3 rounded-xl border border-primary/15 bg-primary-soft px-4 py-3"
+            className="flex min-h-16 items-center gap-3 rounded-2xl border border-emerald-200/20 bg-emerald-300/10 px-4 py-3"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-primary">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-emerald-300/15 text-emerald-200">
               <Radio aria-hidden="true" size={17} />
             </span>
-            <p className="text-sm font-semibold text-text">
-              <QueueSummary queue={data.queue} />
-            </p>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-emerald-100/75">OPD queue</p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                <QueueSummary queue={data.queue} />
+              </p>
+            </div>
+            <span className="ml-auto shrink-0 rounded-full bg-emerald-300/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-100">
+              Live
+            </span>
           </div>
-          <div className="flex min-h-14 items-center gap-3 rounded-xl border border-border px-4 py-3">
-            <ShieldIcon />
-            <p className="text-sm font-semibold text-text">
-              24x7 emergency desk
-            </p>
+          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/25 px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-300/15 text-amber-200">
+              <ShieldIcon />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-slate-300">Emergency desk</p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                {data.emergencyDesk.onDutyCount
+                  ? `${data.emergencyDesk.onDutyCount} responders on duty`
+                  : data.emergencyDesk.state === "error"
+                    ? "Duty status unavailable"
+                    : data.emergencyDesk.state === "unconfigured"
+                      ? "Duty status not configured"
+                      : "No active shifts listed"}
+              </p>
+            </div>
           </div>
         </div>
         {refreshError ? (
-          <p className="mt-3 text-xs leading-5 text-muted-text" role="status">
+          <p className="mt-3 text-xs leading-5 text-slate-300" role="status">
             Live updates could not be refreshed. Displaying the last available
             data.
           </p>
         ) : null}
       </div>
     </aside>
+  );
+}
+
+function ArrowStatus() {
+  return (
+    <span className="ml-auto grid size-8 shrink-0 place-items-center rounded-full border border-white/10 text-slate-300">
+      <Clock3 aria-hidden="true" size={15} />
+    </span>
   );
 }
 
@@ -186,7 +216,7 @@ function ShieldIcon() {
   return (
     <ShieldCheck
       aria-hidden="true"
-      className="shrink-0 text-primary"
+      className="shrink-0"
       size={19}
     />
   );
@@ -208,6 +238,7 @@ export function LandingLiveStatusStrip() {
       state: data.availability.state,
       value: data.availability.availableNowCount,
       empty: "None listed",
+      tone: "teal",
     },
     {
       label: "Average OPD wait today",
@@ -218,6 +249,7 @@ export function LandingLiveStatusStrip() {
           ? null
           : `${data.queue.averageWaitMinutes} min`,
       empty: "No completed wait-time records",
+      tone: "sky",
     },
     {
       label: "Emergency desk status",
@@ -227,6 +259,7 @@ export function LandingLiveStatusStrip() {
         ? `${data.emergencyDesk.onDutyCount} responders on duty`
         : 0,
       empty: "No active shifts listed",
+      tone: "amber",
     },
   ];
 
@@ -234,32 +267,55 @@ export function LandingLiveStatusStrip() {
     <section
       aria-label="Live campus service status"
       aria-live="polite"
-      className="border-y border-border bg-white py-6 sm:py-7"
+      className="relative z-10 -mt-7 border-b border-slate-200 bg-[#F3FAF7] py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-text">Live service status</h2>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F766E]">
+              Campus pulse
+            </p>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight text-text">
+              Live service status
+            </h2>
+          </div>
           <p className="text-xs text-muted-text">
             Refreshes automatically every 30 seconds.
           </p>
         </div>
-        <dl className="grid gap-3 md:grid-cols-3">
-          {items.map(({ label, icon: Icon, state, value, empty }) => (
+        <dl className="grid gap-4 md:grid-cols-3">
+          {items.map(({ label, icon: Icon, state, value, empty, tone }) => (
             <div
-              className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3"
+              className="group relative min-h-36 overflow-hidden rounded-2xl border border-white bg-white p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-xl"
               key={label}
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-primary">
+              <div className="flex items-start justify-between gap-4">
+                <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${
+                  tone === "teal"
+                    ? "bg-teal-100 text-[#0F766E]"
+                    : tone === "sky"
+                      ? "bg-sky-100 text-sky-700"
+                      : "bg-amber-100 text-amber-700"
+                }`}>
                 <Icon aria-hidden="true" size={19} />
-              </span>
-              <div>
-                <dt className="text-xs text-muted-text">{label}</dt>
-                <dd className="mt-1 text-sm font-semibold text-text">
-                  <StatusValue
-                    empty={empty}
-                    state={state}
-                    value={value}
-                  />
+                </span>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+                  ["error", "unconfigured"].includes(state)
+                    ? "bg-slate-100 text-slate-600"
+                    : "bg-[#F3FAF7] text-[#0F766E]"
+                }`}>
+                  <span className={`size-1.5 rounded-full ${
+                    ["error", "unconfigured"].includes(state)
+                      ? "bg-slate-400"
+                      : "animate-pulse bg-emerald-500"
+                  }`} />
+                  {["error", "unconfigured"].includes(state) ? "Status" : "Live"}
+                </span>
+              </div>
+              <div className="mt-4">
+                <dt className="text-xs font-medium text-muted-text">{label}</dt>
+                <dd className="mt-1 text-xl font-bold tracking-tight text-text">
+                  <StatusValue empty={empty} state={state} value={value} />
                 </dd>
               </div>
             </div>

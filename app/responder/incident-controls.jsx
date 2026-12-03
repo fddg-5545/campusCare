@@ -209,7 +209,14 @@ export function IncidentLiveTiming({
                   ? "Acknowledgement deadline"
                   : "Acknowledgement overdue"}
               </span>
-              <span className="font-bold tabular-nums text-amber-200">
+              <span
+                aria-live="off"
+                className={`inline-flex min-h-9 min-w-24 items-center justify-center rounded-full border px-3 font-mono text-sm font-bold tabular-nums ${
+                  countdown.remainingSeconds === 0
+                    ? "border-rose-200/50 bg-rose-500 text-white"
+                    : "border-rose-300/40 bg-[#E11D48] text-white shadow-[0_0_22px_rgba(225,29,72,0.28)]"
+                }`}
+              >
                 {countdown.remainingSeconds > 0
                   ? formatCountdown(countdown.remainingSeconds)
                   : `+${formatCountdown(countdown.overdueSeconds)}`}

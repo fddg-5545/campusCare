@@ -85,7 +85,7 @@ function IncidentCard({
     <li
       className={`rounded-2xl border-2 p-5 shadow-card sm:p-6 ${
         urgent
-          ? "border-rose-900 bg-slate-950 text-white"
+          ? "border-[#E11D48] bg-gradient-to-br from-slate-950 via-slate-950 to-rose-950 text-white shadow-[0_18px_48px_rgba(225,29,72,0.18)]"
           : "border-border bg-white text-text"
       }`}
     >
@@ -101,7 +101,7 @@ function IncidentCard({
             {urgent ? (
               <span
                 aria-label="New assignment awaiting acknowledgement"
-                className="live-beacon size-2.5 rounded-full bg-danger"
+                className="live-beacon size-3 rounded-full bg-[#E11D48]"
                 role="img"
               />
             ) : null}
@@ -122,7 +122,7 @@ function IncidentCard({
           ) : null}
           <span
             className={`inline-flex min-h-8 items-center rounded-full px-3 text-xs font-bold ${
-              urgent ? "bg-rose-900/70 text-rose-100" : "bg-primary-soft text-primary"
+              urgent ? "border border-rose-300/30 bg-[#E11D48] text-white" : "bg-primary-soft text-primary"
             }`}
           >
             {incidentStatusLabels[incident.status] ?? incident.status}
@@ -356,6 +356,38 @@ async function ResponderDashboard() {
       </header>
 
       <ResponderRealtime userId={profile.id}>
+        {newAlerts.length ? (
+          <section
+            aria-label="Urgent emergency response alerts"
+            className="mb-5 flex flex-col gap-4 rounded-2xl border border-rose-300/50 bg-gradient-to-r from-[#881337] via-[#BE123C] to-[#E11D48] p-5 text-white shadow-[0_16px_44px_rgba(225,29,72,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            role="status"
+          >
+            <div className="flex items-start gap-3">
+              <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-xl bg-white/15">
+                <ShieldAlert aria-hidden="true" size={21} />
+              </span>
+              <div>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-rose-100">
+                  <span className="size-2 animate-pulse rounded-full bg-white" />
+                  Response required
+                </p>
+                <p className="mt-1 text-lg font-bold">
+                  {newAlerts.length} alert{newAlerts.length === 1 ? "" : "s"} awaiting acknowledgement
+                </p>
+                <p className="mt-1 text-xs leading-5 text-rose-50/90">
+                  Review the location and acknowledge to begin the response handoff.
+                </p>
+              </div>
+            </div>
+            <a
+              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-xl bg-white px-5 text-sm font-bold text-rose-800 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              href="#incidents"
+            >
+              Open emergency alerts
+            </a>
+          </section>
+        ) : null}
+
         <section
           aria-label="Emergency response summary"
           className="grid grid-cols-2 gap-3 xl:grid-cols-4"

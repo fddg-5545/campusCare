@@ -47,14 +47,21 @@ function QueueCard({ entry, patient, position }) {
     done: "done",
     skipped: "cancelled",
   }[entry.status];
+  const serving = ["called", "in_consult"].includes(entry.status);
 
   return (
-    <li className="rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5">
+    <li className={`rounded-2xl border p-4 shadow-card sm:p-5 ${
+      serving
+        ? "border-teal-300 bg-teal-50/70 shadow-[0_8px_28px_rgba(15,118,110,0.12)]"
+        : "border-border bg-white"
+    }`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-text">
-            Token <span className="font-mono tabular-nums">{entry.token_number}</span>
-            {position ? ` / position ${position}` : ""}
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-text">
+            Token{position ? ` / position ${position}` : ""}
+          </p>
+          <p className="mt-1 font-mono text-4xl font-bold leading-none tracking-tight text-text tabular-nums sm:text-5xl">
+            {entry.token_number}
           </p>
           <h3 className="mt-1 text-sm font-semibold text-text">
             {patient?.full_name ?? "Campus member"}
@@ -112,9 +119,9 @@ function CheckInCard({ appointment, patient }) {
 
 function QueueSection({ title, description, entries, patientById, mode, id }) {
   const accent = {
-    waiting: "border-t-warning",
-    serving: "border-t-clinical-sky",
-    completed: "border-t-primary",
+    waiting: "border-t-amber-500",
+    serving: "border-t-teal-500 bg-gradient-to-b from-teal-50/70 to-white shadow-[0_18px_48px_rgba(15,118,110,0.09)]",
+    completed: "border-t-slate-500",
   }[mode];
 
   return (
@@ -128,12 +135,30 @@ function QueueSection({ title, description, entries, patientById, mode, id }) {
               ? "Completed appointments"
               : title
       }
-      className={`rounded-2xl border border-border border-t-4 bg-white p-4 shadow-card sm:p-5 ${accent}`}
+      className={`rounded-2xl border border-border border-t-4 p-4 shadow-card sm:p-5 ${
+        mode === "serving" ? "" : "bg-white"
+      } ${accent}`}
       id={id}
     >
-      <div className="mb-4">
-        <h2 className="text-base font-semibold text-text">{title}</h2>
-        <p className="mt-1 text-xs text-muted-text">{description}</p>
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-base font-semibold text-text">{title}</h2>
+          <p className="mt-1 text-xs text-muted-text">{description}</p>
+        </div>
+        {mode === "serving" ? (
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-teal-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#0F766E]">
+            <span className="size-2 animate-pulse rounded-full bg-[#0F766E]" />
+            Live
+          </span>
+        ) : mode === "waiting" ? (
+          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-800">
+            In line
+          </span>
+        ) : (
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+            Done
+          </span>
+        )}
       </div>
       {!entries.length ? (
         <EmptyState
