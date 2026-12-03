@@ -1,9 +1,9 @@
 export function DashboardMetric({ icon: Icon, label, value, helper, tone = "mint" }) {
   const iconClass =
     tone === "urgent"
-      ? "bg-[#fff0ef] text-danger"
+      ? "bg-rose-50 text-danger"
       : tone === "amber"
-        ? "bg-[#fff4df] text-[#805500]"
+        ? "bg-amber-50 text-amber-800"
         : "bg-primary-soft text-primary";
 
   return (
@@ -12,7 +12,7 @@ export function DashboardMetric({ icon: Icon, label, value, helper, tone = "mint
         <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
       </span>
       <p className="mt-4 text-xs font-medium text-muted-text">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight text-text">
+      <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-text tabular-nums">
         {value}
       </p>
       <p className="mt-1 text-[11px] leading-5 text-muted-text">{helper}</p>

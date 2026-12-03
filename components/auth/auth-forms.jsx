@@ -14,12 +14,12 @@ import {
 const initialState = { fieldErrors: {} };
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-[#dce7e2] bg-white px-4 text-sm text-[#20332e] outline-none transition placeholder:text-[#97a49e] focus:border-[#1f9d74] focus:ring-4 focus:ring-[#1f9d74]/10 aria-[invalid=true]:border-[#d64545] aria-[invalid=true]:focus:ring-[#d64545]/10";
+  "h-12 w-full rounded-xl border border-border bg-white px-4 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
 
 function Field({ id, label, error, hint, children }) {
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-[#32443e]" htmlFor={id}>
+      <label className="block text-sm font-semibold text-text" htmlFor={id}>
         {label}
       </label>
       {children}
@@ -70,7 +70,7 @@ function SubmitButton({ children, pendingLabel }) {
 
   return (
     <button
-      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#1f9d74] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74] disabled:cursor-wait disabled:opacity-70"
+      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70"
       disabled={pending}
       type="submit"
     >
@@ -100,9 +100,22 @@ function PasswordConfirmation({ error }) {
   );
 }
 
+function getPasswordStrength(password) {
+  return [
+    password.length >= 10,
+    /[a-z]/.test(password) && /[A-Z]/.test(password),
+    /\d/.test(password),
+  ].filter(Boolean).length;
+}
+
 export function LoginForm({ callbackError }) {
   const [state, action] = useActionState(signInAction, initialState);
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [values, setValues] = useState({ email: "", password: "" });
+  const updateValue = (event) => {
+    const { name, value } = event.currentTarget;
+    setValues((current) => ({ ...current, [name]: value }));
+  };
   const callbackMessage =
     callbackError === "profile"
       ? "Your email is confirmed, but your campus profile is not ready. Please contact campus support."
@@ -136,9 +149,11 @@ export function LoginForm({ callbackError }) {
           className={inputClassName}
           id="email"
           name="email"
+          onChange={updateValue}
           placeholder="you@college.edu.in"
           required
           type="email"
+          value={values.email}
         />
       </Field>
       <Field
@@ -156,8 +171,10 @@ export function LoginForm({ callbackError }) {
             className={`${inputClassName} pr-12`}
             id="password"
             name="password"
+            onChange={updateValue}
             required
             type={passwordVisible ? "text" : "password"}
+            value={values.password}
           />
           <button
             aria-controls="password"
@@ -195,7 +212,12 @@ export function RegistrationForm() {
     collegeId: "",
     phone: "",
     departmentOrHostel: "",
+    password: "",
+    passwordConfirmation: "",
   });
+  const passwordStrength = getPasswordStrength(values.password);
+  const strengthLabels = ["Add a password", "Needs work", "Good", "Strong"];
+  const strengthColors = ["bg-slate-200", "bg-danger", "bg-warning", "bg-primary"];
   const updateValue = (event) => {
     const { name, value } = event.currentTarget;
     setValues((current) => ({ ...current, [name]: value }));
@@ -206,7 +228,7 @@ export function RegistrationForm() {
       <div className="space-y-5">
         <FormFeedback state={state} />
         <Link
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#1f9d74] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74]"
+          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href="/login"
         >
           Continue to sign in
@@ -335,11 +357,56 @@ export function RegistrationForm() {
           className={inputClassName}
           id="password"
           name="password"
+          onChange={updateValue}
           required
           type="password"
+          value={values.password}
+        />
+        <div
+          aria-label={`Password strength: ${strengthLabels[passwordStrength]}`}
+          aria-valuemax={3}
+          aria-valuemin={0}
+          aria-valuenow={passwordStrength}
+          className="mt-2"
+          role="meter"
+        >
+          <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
+            {[1, 2, 3].map((level) => (
+              <span
+                className={`h-1.5 rounded-full ${
+                  passwordStrength >= level ? strengthColors[passwordStrength] : "bg-slate-200"
+                }`}
+                key={level}
+              />
+            ))}
+          </div>
+          <p className="mt-1.5 text-[11px] font-medium text-muted-text" aria-live="polite">
+            {strengthLabels[passwordStrength]}
+          </p>
+        </div>
+      </Field>
+      <Field
+        error={state.fieldErrors?.passwordConfirmation}
+        id="passwordConfirmation"
+        label="Confirm password"
+      >
+        <input
+          aria-describedby={
+            state.fieldErrors?.passwordConfirmation
+              ? "passwordConfirmation-error"
+              : undefined
+          }
+          aria-invalid={Boolean(state.fieldErrors?.passwordConfirmation)}
+          autoComplete="new-password"
+          className={inputClassName}
+          id="passwordConfirmation"
+          name="passwordConfirmation"
+          onChange={updateValue}
+          required
+          type="password"
+          value={values.passwordConfirmation}
         />
       </Field>
-      <PasswordConfirmation error={state.fieldErrors?.passwordConfirmation} />
       <SubmitButton pendingLabel="Creating account...">
         Create account
       </SubmitButton>

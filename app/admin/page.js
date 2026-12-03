@@ -57,7 +57,7 @@ function RoleDistribution({ counts, total }) {
           <li key={role}>
             <div className="flex items-center justify-between gap-3 text-xs">
               <span className="font-medium text-text">{label}</span>
-              <span className="font-semibold tabular-nums text-text">{count}</span>
+              <span className="font-mono font-semibold tabular-nums text-text">{count}</span>
             </div>
             <div
               aria-label={`${label}: ${count} of ${total}`}
@@ -467,19 +467,19 @@ async function AdminDashboard({ searchParams }) {
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-[#f7faf8] p-4">
               <p className="text-xs text-muted-text">Appointments completed</p>
-              <p className="mt-1 text-xl font-semibold text-text">{appointmentsCompleted.count ?? 0}</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-text tabular-nums">{appointmentsCompleted.count ?? 0}</p>
             </div>
             <div className="rounded-xl bg-[#f7faf8] p-4">
               <p className="text-xs text-muted-text">OPD visits completed today</p>
-              <p className="mt-1 text-xl font-semibold text-text">{queueDone.count ?? 0}</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-text tabular-nums">{queueDone.count ?? 0}</p>
             </div>
             <div className="rounded-xl bg-[#f7faf8] p-4" id="incidents">
               <p className="text-xs text-muted-text">Resolved emergencies</p>
-              <p className="mt-1 text-xl font-semibold text-text">{incidentsResolved.count ?? 0}</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-text tabular-nums">{incidentsResolved.count ?? 0}</p>
             </div>
             <div className="rounded-xl bg-[#f7faf8] p-4">
               <p className="text-xs text-muted-text">Average response duration</p>
-              <p className="mt-1 text-xl font-semibold text-text">
+              <p className="mt-1 font-mono text-xl font-semibold text-text tabular-nums">
                 {averageResolutionMinutes == null
                   ? "Not available"
                   : `${averageResolutionMinutes} min`}

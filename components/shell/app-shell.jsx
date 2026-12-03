@@ -59,19 +59,19 @@ function NavigationGroups({ role, pathname, collapsed, onNavigate }) {
       {navigationByRole[role].map((group) => (
         <div key={group.label}>
           {!collapsed ? (
-            <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.16em] text-[#97a59f]">
+            <p className="mb-2 px-3 text-[10px] font-bold tracking-[0.16em] text-slate-400">
               {group.label}
             </p>
           ) : null}
           <ul className="space-y-1">
             {group.items.map(({ label, href, icon: Icon, disabled }) => {
               const active = isActivePath(pathname, href);
-              const className = `group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+              const className = `group relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all ${
                 disabled
-                  ? "cursor-not-allowed text-muted-text"
+                  ? "cursor-not-allowed text-slate-400"
                   : active
-                    ? "bg-primary-soft text-primary"
-                    : "text-[#65756f] hover:bg-[#f4f8f6] hover:text-text"
+                    ? "bg-primary text-white shadow-[0_8px_24px_rgba(15,118,110,0.28)] before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-white"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
               } ${collapsed ? "justify-center px-0" : ""}`;
               return (
                 <li key={label}>
@@ -123,27 +123,27 @@ function SidebarContent({
   onCollapse,
 }) {
   return (
-    <div className="flex h-full flex-col bg-white">
-      <div className={`flex h-[76px] items-center border-b border-border ${collapsed ? "flex-col justify-center gap-1 px-2" : "justify-between px-5"}`}>
+    <div className="flex h-full flex-col bg-[#111827]">
+      <div className={`flex h-[76px] items-center border-b border-white/10 ${collapsed ? "flex-col justify-center gap-1 px-2" : "justify-between px-5"}`}>
         <Link
           aria-label="CampusCare home"
           className="flex min-w-0 items-center gap-3"
           href={`/${role === "medical_officer" ? "officer" : role === "opd_desk" ? "desk" : role}`}
         >
-          <span className={`grid shrink-0 place-items-center rounded-xl bg-primary text-white ${collapsed ? "size-8" : "size-10"}`}>
+          <span className={`grid shrink-0 place-items-center rounded-xl bg-primary text-white shadow-[0_0_24px_rgba(15,118,110,0.28)] ${collapsed ? "size-8" : "size-10"}`}>
             <HeartPulse aria-hidden="true" size={collapsed ? 17 : 21} strokeWidth={2} />
           </span>
           {!collapsed ? (
             <span className="min-w-0">
-              <span className="block text-[15px] font-bold tracking-[-0.03em] text-text">CampusCare</span>
-              <span className="mt-0.5 block text-[10px] font-medium tracking-wide text-muted-text">CAMPUS HEALTH SERVICES</span>
+              <span className="block text-[15px] font-bold tracking-[-0.03em] text-white">CampusCare</span>
+              <span className="mt-0.5 block text-[10px] font-medium tracking-wide text-slate-400">CAMPUS HEALTH SERVICES</span>
             </span>
           ) : null}
         </Link>
         {onCollapse ? (
           <button
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border text-muted-text hover:bg-[#f4f8f6] hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={onCollapse}
             type="button"
           >
@@ -161,22 +161,22 @@ function SidebarContent({
         />
       </div>
 
-      <div className="border-t border-border p-3">
-        <div className={`mb-3 flex items-center gap-3 rounded-xl bg-[#f7faf8] p-2.5 ${collapsed ? "justify-center" : ""}`}>
+      <div className="border-t border-white/10 p-3">
+        <div className={`mb-3 flex items-center gap-3 rounded-xl bg-white/5 p-2.5 ${collapsed ? "justify-center" : ""}`}>
           <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
             {initials(fullName)}
             <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-primary" />
           </span>
           {!collapsed ? (
             <span className="min-w-0">
-              <span className="block truncate text-xs font-semibold text-text">{fullName}</span>
-              <span className="mt-0.5 block text-[10px] text-muted-text">{roleLabels[role]}</span>
+              <span className="block truncate text-xs font-semibold text-white">{fullName}</span>
+              <span className="mt-0.5 block text-[10px] text-slate-400">{roleLabels[role]}</span>
             </span>
           ) : null}
         </div>
         <form action={signOutAction}>
           <button
-            className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold text-[#65756f] hover:bg-[#f4f8f6] hover:text-text ${collapsed ? "justify-center px-0" : ""}`}
+            className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white ${collapsed ? "justify-center px-0" : ""}`}
             title={collapsed ? "Sign out" : undefined}
             type="submit"
           >
@@ -239,7 +239,7 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-background text-text">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-border bg-white transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-slate-800 bg-[#111827] transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
       >
         <SidebarContent
           collapsed={collapsed}
@@ -251,11 +251,11 @@ export function AppShell({
       </aside>
 
       <div className={`min-h-screen transition-[padding] duration-200 ${collapsed ? "lg:pl-[82px]" : "lg:pl-[264px]"}`}>
-        <header className="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-border bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-border bg-white/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
               aria-label="Open navigation menu"
-              className="grid size-10 shrink-0 place-items-center rounded-xl text-[#65756f] hover:bg-[#f4f8f6] lg:hidden"
+              className="grid size-10 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 lg:hidden"
             >
               <Menu aria-hidden="true" size={20} />
             </SheetTrigger>
@@ -274,6 +274,10 @@ export function AppShell({
           <h1 className="min-w-0 flex-1 truncate text-lg font-semibold capitalize tracking-[-0.03em] text-text sm:text-xl">
             {pageTitle}
           </h1>
+
+          <span className="hidden min-h-8 items-center rounded-full border border-primary/15 bg-primary-soft px-3 text-[11px] font-semibold text-primary sm:inline-flex">
+            {roleLabels[role]}
+          </span>
 
           <label className="hidden h-10 w-full max-w-[280px] items-center gap-2 rounded-xl border border-border bg-[#fafcfb] px-3 text-muted-text md:flex">
             <Search aria-hidden="true" size={17} />
@@ -295,7 +299,7 @@ export function AppShell({
           <ProfileMenu email={profile.email} fullName={profile.full_name} role={role} />
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8 lg:px-9">
+        <main className="animate-fade-slide-up mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8 lg:px-9">
           {children}
         </main>
       </div>

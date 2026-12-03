@@ -8,6 +8,7 @@ import { formatDuration } from "@/lib/responder/timing";
 import { createClient } from "@/lib/supabase/server";
 import {
   CancelPatientIncidentForm,
+  IncidentSlaCountdown,
   IncidentRealtime,
   ResponderIncidentRealtime,
 } from "./incident-live";
@@ -23,13 +24,13 @@ const statusLabels = {
 };
 
 const statusBadgeClasses = {
-  reported: "border-[#d64545] bg-[#fff0ef] text-[#9f2929]",
-  escalated: "border-[#d64545] bg-[#fff0ef] text-[#9f2929]",
-  acknowledged: "border-[#e0a030] bg-[#fff6e5] text-[#7b5400]",
-  en_route: "border-[#397d80] bg-[#edf6f5] text-[#245e61]",
-  on_scene: "border-[#425d56] bg-[#425d56] text-white",
-  resolved: "border-[#1f9d74] bg-[#e6f5ef] text-[#17694f]",
-  cancelled: "border-[#d7d0d0] bg-[#f3f1f1] text-[#655d5d]",
+  reported: "border-rose-600 bg-rose-50 text-rose-800",
+  escalated: "border-rose-600 bg-rose-50 text-rose-800",
+  acknowledged: "border-amber-600 bg-amber-50 text-amber-900",
+  en_route: "border-sky-600 bg-sky-50 text-sky-900",
+  on_scene: "border-teal-700 bg-teal-700 text-white",
+  resolved: "border-emerald-700 bg-emerald-50 text-emerald-900",
+  cancelled: "border-slate-300 bg-slate-100 text-slate-700",
 };
 
 const incidentTypeLabels = {
@@ -38,6 +39,20 @@ const incidentTypeLabels = {
   fire_related: "Fire-related incident",
   other: "Other campus incident",
 };
+
+const timelineStepColors = {
+  reported: "border-rose-600 bg-rose-600",
+  escalated: "border-amber-500 bg-amber-500",
+  acknowledged: "border-amber-500 bg-amber-500",
+  en_route: "border-sky-600 bg-sky-600",
+  on_scene: "border-teal-700 bg-teal-700",
+  resolved: "border-emerald-600 bg-emerald-600",
+};
+
+function getTimelineStepColor(status, occurred) {
+  if (!occurred) return "border-slate-400 bg-white";
+  return timelineStepColors[status] ?? "border-slate-600 bg-slate-600";
+}
 
 function formatReportedAt(value) {
   return new Intl.DateTimeFormat("en-IN", {
@@ -144,6 +159,7 @@ async function IncidentNotificationContent({ params }) {
           id: data[0].incident_id,
           type: data[0].type,
           status: data[0].status,
+          acknowledgementTimeoutSeconds: data[0].ack_timeout_seconds,
           location: data[0].location_name,
           zone: data[0].location_zone,
           reportedAt: data[0].reported_at,
@@ -193,6 +209,9 @@ async function IncidentNotificationContent({ params }) {
   const canCancel =
     patientView && ["reported", "escalated"].includes(incident.status);
   const timeline = patientView ? buildTimeline(incident) : [];
+  const acknowledgementStartedAt =
+    incident.events?.find((event) => event.event_type === "escalated")?.created_at ||
+    incident.reportedAt;
 
   const content = (
     <main className="mx-auto max-w-3xl bg-white pb-10 text-[#211d1d]">
@@ -204,13 +223,13 @@ async function IncidentNotificationContent({ params }) {
         Back to dashboard
       </Link>
 
-      <section className="mt-3 rounded-2xl border border-[#b8adad] bg-white p-5 shadow-sm sm:p-7">
+      <section className="mt-3 rounded-2xl border border-slate-200 border-l-4 border-l-danger bg-white p-5 shadow-card sm:p-7">
         <div className="flex items-start gap-4">
-          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#d64545] text-white">
+          <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-white ${["reported", "escalated"].includes(incident.status) ? "live-beacon bg-danger" : "bg-slate-800"}`}>
             <ShieldAlert aria-hidden="true" size={23} />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7b2525]">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-danger">
               Campus response coordination
             </p>
             <h1 className="mt-1 text-xl font-extrabold tracking-tight text-[#211d1d] sm:text-2xl">
@@ -274,6 +293,16 @@ async function IncidentNotificationContent({ params }) {
           ) : null}
         </dl>
 
+        {responderView &&
+        ["reported", "escalated"].includes(incident.status) ? (
+          <IncidentSlaCountdown
+            acknowledgementStartedAt={acknowledgementStartedAt}
+            acknowledgementTimeoutSeconds={incident.acknowledgementTimeoutSeconds}
+            reportedAt={incident.reportedAt}
+            serverNow={new Date().toISOString()}
+          />
+        ) : null}
+
         {patientView ? (
           <section aria-labelledby="incident-timeline-title" className="mt-7 border-t border-[#ded7d7] pt-5">
             <h2 className="text-base font-extrabold text-[#211d1d]" id="incident-timeline-title">
@@ -293,11 +322,7 @@ async function IncidentNotificationContent({ params }) {
                     ) : null}
                     <span
                       aria-hidden="true"
-                      className={`relative mt-1 size-5 shrink-0 rounded-full border-2 ${
-                        occurred
-                          ? "border-[#7b2525] bg-[#d64545]"
-                          : "border-[#a99d9d] bg-white"
-                      }`}
+                      className={`relative mt-1 size-5 shrink-0 rounded-full border-2 ${getTimelineStepColor(entry.status, occurred)}`}
                     />
                     <div className="pb-5">
                       <p className={`text-sm font-bold ${occurred ? "text-[#211d1d]" : "text-[#5b5252]"}`}>
@@ -355,7 +380,7 @@ async function IncidentNotificationContent({ params }) {
                       ) : null}
                       <span
                         aria-hidden="true"
-                        className="relative mt-1 size-5 shrink-0 rounded-full border-2 border-[#7b2525] bg-[#d64545]"
+                        className={`relative mt-1 size-5 shrink-0 rounded-full border-2 ${getTimelineStepColor(event.to_status || event.event_type, true)}`}
                       />
                       <div className="pb-5">
                         <p className="text-sm font-bold capitalize text-[#211d1d]">

@@ -53,7 +53,7 @@ function QueueCard({ entry, patient, position }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-text">
-            Token {entry.token_number}
+            Token <span className="font-mono tabular-nums">{entry.token_number}</span>
             {position ? ` / position ${position}` : ""}
           </p>
           <h3 className="mt-1 text-sm font-semibold text-text">
@@ -111,8 +111,26 @@ function CheckInCard({ appointment, patient }) {
 }
 
 function QueueSection({ title, description, entries, patientById, mode, id }) {
+  const accent = {
+    waiting: "border-t-warning",
+    serving: "border-t-clinical-sky",
+    completed: "border-t-primary",
+  }[mode];
+
   return (
-    <section aria-label={title} className="rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6" id={id}>
+    <section
+      aria-label={
+        mode === "waiting"
+          ? "Waiting patients"
+          : mode === "serving"
+            ? "Currently serving"
+            : mode === "completed"
+              ? "Completed appointments"
+              : title
+      }
+      className={`rounded-2xl border border-border border-t-4 bg-white p-4 shadow-card sm:p-5 ${accent}`}
+      id={id}
+    >
       <div className="mb-4">
         <h2 className="text-base font-semibold text-text">{title}</h2>
         <p className="mt-1 text-xs text-muted-text">{description}</p>
@@ -300,13 +318,13 @@ async function DeskDashboard() {
           </div>
         </section>
 
-        <div className="mt-6 grid gap-5 xl:grid-cols-2">
+        <div className="mt-6 grid gap-4 xl:grid-cols-3">
           <QueueSection
             description="Waiting order updates as patients are called or moved."
             entries={waiting}
             mode="waiting"
             patientById={patientById}
-            title="Waiting patients"
+            title="Waiting"
             id="queue"
           />
           <QueueSection
@@ -314,7 +332,14 @@ async function DeskDashboard() {
             entries={serving}
             mode="serving"
             patientById={patientById}
-            title="Currently serving"
+            title="Now serving"
+          />
+          <QueueSection
+            description="Completed queue visits for the current campus day."
+            entries={completed}
+            mode="completed"
+            patientById={patientById}
+            title="Completed"
           />
         </div>
 
@@ -347,15 +372,6 @@ async function DeskDashboard() {
           )}
         </section>
 
-        <div className="mt-5">
-          <QueueSection
-            description="Completed queue visits for the current campus day."
-            entries={completed}
-            mode="completed"
-            patientById={patientById}
-            title="Completed appointments"
-          />
-        </div>
       </QueueRealtime>
     </div>
   );

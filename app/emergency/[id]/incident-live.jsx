@@ -3,6 +3,10 @@
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Radio, RefreshCw } from "lucide-react";
+import {
+  formatCountdown,
+  getAcknowledgementCountdown,
+} from "@/lib/responder/timing";
 import { createClient } from "@/lib/supabase/client";
 import { cancelPatientIncidentAction } from "../actions";
 
@@ -146,6 +150,59 @@ export function ResponderIncidentRealtime({ incidentId, userId, children }) {
       </p>
       {children}
     </>
+  );
+}
+
+export function IncidentSlaCountdown({
+  acknowledgementStartedAt,
+  acknowledgementTimeoutSeconds,
+  reportedAt,
+  serverNow,
+}) {
+  const [now, setNow] = useState(() => new Date(serverNow).getTime());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const countdown =
+    acknowledgementTimeoutSeconds == null
+      ? null
+      : getAcknowledgementCountdown(
+          acknowledgementStartedAt || reportedAt,
+          acknowledgementTimeoutSeconds,
+          now,
+        );
+  const overdue = countdown && countdown.remainingSeconds === 0;
+
+  return (
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700 bg-slate-900 px-4 py-4 text-white">
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
+          Responder acknowledgement SLA
+        </p>
+        <p className={`mt-1 text-sm font-semibold ${overdue ? "text-rose-300" : "text-white"}`}>
+          {countdown
+            ? overdue
+              ? "Acknowledgement overdue"
+              : "Time remaining to acknowledge"
+            : "No acknowledgement timer is configured"}
+        </p>
+      </div>
+      {countdown ? (
+        <span
+          aria-live="off"
+          className={`rounded-xl px-4 py-2 font-mono text-2xl font-bold tabular-nums ${
+            overdue ? "bg-rose-500/15 text-rose-300" : "bg-white/10 text-amber-200"
+          }`}
+        >
+          {overdue
+            ? `+${formatCountdown(countdown.overdueSeconds)}`
+            : formatCountdown(countdown.remainingSeconds)}
+        </span>
+      ) : null}
+    </div>
   );
 }
 

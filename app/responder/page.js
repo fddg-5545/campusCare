@@ -54,13 +54,13 @@ const incidentStatusLabels = {
 function ResponderLoading() {
   return (
     <div aria-busy="true" className="space-y-6">
-      <div className="h-24 animate-pulse rounded-2xl bg-[#2f2929]" />
+      <div className="h-24 animate-pulse rounded-2xl bg-slate-900" />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((item) => (
           <div className="h-32 animate-pulse rounded-2xl bg-white" key={item} />
         ))}
       </div>
-      <div className="h-72 animate-pulse rounded-2xl bg-[#2f2929]" />
+      <div className="h-72 animate-pulse rounded-2xl bg-slate-900" />
     </div>
   );
 }
@@ -85,7 +85,7 @@ function IncidentCard({
     <li
       className={`rounded-2xl border-2 p-5 shadow-card sm:p-6 ${
         urgent
-          ? "border-[#503434] bg-[#2f2929] text-white"
+          ? "border-rose-900 bg-slate-950 text-white"
           : "border-border bg-white text-text"
       }`}
     >
@@ -94,14 +94,14 @@ function IncidentCard({
           <div className="flex items-center gap-2">
             <TypeIcon aria-hidden="true" size={17} />
             <p className={`text-xs font-bold uppercase tracking-[0.12em] ${
-              urgent ? "text-[#ffc16b]" : "text-primary"
+              urgent ? "text-amber-300" : "text-primary"
             }`}>
               {incidentType.label}
             </p>
             {urgent ? (
               <span
                 aria-label="New assignment awaiting acknowledgement"
-                className="size-2.5 animate-pulse rounded-full bg-danger"
+                className="live-beacon size-2.5 rounded-full bg-danger"
                 role="img"
               />
             ) : null}
@@ -109,7 +109,7 @@ function IncidentCard({
           <h3 className="mt-2 text-base font-semibold">
             {incident.location_name}
           </h3>
-          <p className={`mt-1 text-xs ${urgent ? "text-[#d5c9c9]" : "text-muted-text"}`}>
+          <p className={`mt-1 text-xs ${          urgent ? "text-slate-300" : "text-muted-text"}`}>
             {incident.location_zone}
             {incident.location_note ? ` / ${incident.location_note}` : ""}
           </p>
@@ -122,7 +122,7 @@ function IncidentCard({
           ) : null}
           <span
             className={`inline-flex min-h-8 items-center rounded-full px-3 text-xs font-bold ${
-              urgent ? "bg-[#503434] text-[#ffd18d]" : "bg-primary-soft text-primary"
+              urgent ? "bg-rose-900/70 text-rose-100" : "bg-primary-soft text-primary"
             }`}
           >
             {incidentStatusLabels[incident.status] ?? incident.status}
@@ -131,10 +131,10 @@ function IncidentCard({
       </div>
 
       <dl className={`mt-5 grid gap-4 border-t pt-4 sm:grid-cols-2 ${
-        urgent ? "border-[#6a5656]" : "border-border"
+        urgent ? "border-slate-700" : "border-border"
       }`}>
         <div>
-          <dt className={`text-[11px] ${urgent ? "text-[#c8bcbc]" : "text-muted-text"}`}>
+          <dt className={`text-[11px] ${          urgent ? "text-slate-400" : "text-muted-text"}`}>
             Reported
           </dt>
           <dd className="mt-1 text-sm font-semibold">
@@ -147,7 +147,7 @@ function IncidentCard({
           </dd>
         </div>
         <div>
-          <dt className={`text-[11px] ${urgent ? "text-[#c8bcbc]" : "text-muted-text"}`}>
+          <dt className={`text-[11px] ${          urgent ? "text-slate-400" : "text-muted-text"}`}>
             Response time
           </dt>
           <dd className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
@@ -160,7 +160,7 @@ function IncidentCard({
           </dd>
         </div>
         <div>
-          <dt className={`text-[11px] ${urgent ? "text-[#c8bcbc]" : "text-muted-text"}`}>
+          <dt className={`text-[11px] ${          urgent ? "text-slate-400" : "text-muted-text"}`}>
             Reporter
           </dt>
           <dd className="mt-1 text-sm font-semibold">
@@ -180,7 +180,7 @@ function IncidentCard({
           ) : null}
         </div>
         <div>
-          <dt className={`text-[11px] ${urgent ? "text-[#c8bcbc]" : "text-muted-text"}`}>
+          <dt className={`text-[11px] ${          urgent ? "text-slate-400" : "text-muted-text"}`}>
             Coordination note
           </dt>
           <dd className="mt-1 text-sm leading-5">
@@ -328,19 +328,19 @@ async function ResponderDashboard() {
 
   return (
     <div className="space-y-6 pb-8">
-      <header className="rounded-2xl border-2 border-[#503434] bg-[#2f2929] p-5 text-white shadow-card sm:p-7">
+      <header className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-5 text-white shadow-card sm:p-7">
         <div className="flex items-start gap-4">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-danger text-white">
             <Ambulance aria-hidden="true" size={23} />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#ffc16b]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-300">
               Campus response coordination
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight">
               Responder dashboard
             </h2>
-            <p className="mt-1 text-sm leading-6 text-[#d5c9c9]">
+            <p className="mt-1 text-sm leading-6 text-slate-300">
               {profile.full_name}, active requests assigned to your response account.
             </p>
             <p className="mt-2 text-sm font-bold text-white">
@@ -478,7 +478,7 @@ async function ResponderDashboard() {
                     ].map(([label, value]) => (
                       <div className="rounded-xl border border-border bg-white p-3 shadow-card" key={label}>
                         <p className="text-[11px] font-medium text-muted-text">{label}</p>
-                        <p className="mt-1 text-sm font-bold text-text">{value}</p>
+                        <p className="mt-1 font-mono text-sm font-bold text-text tabular-nums">{value}</p>
                       </div>
                     ))}
                   </div>

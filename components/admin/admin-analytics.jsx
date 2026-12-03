@@ -18,12 +18,22 @@ import {
   YAxis,
 } from "recharts";
 
-const tooltipStyle = {
-  border: "1px solid #dfe8e4",
-  borderRadius: "12px",
-  boxShadow: "0 8px 22px rgba(31, 64, 52, 0.08)",
-  fontSize: "12px",
-};
+const chartPalette = ["#0f766e", "#0284c7", "#d97706", "#e11d48", "#475569", "#10b981"];
+
+function DarkTooltip({ active, payload, label }) {
+  if (!active || !payload?.length) return null;
+
+  return (
+    <div className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-white shadow-xl">
+      <p className="mb-1.5 font-semibold text-slate-300">{label}</p>
+      {payload.map((item) => (
+        <p className="font-semibold" key={item.dataKey} style={{ color: item.color || item.fill }}>
+          {item.name || item.dataKey}: {item.value}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function ChartCard({ title, description, children }) {
   return (
@@ -44,10 +54,10 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
   const hourData = analytics.incidents_by_hour ?? [];
   const incidentTypes = analytics.incident_types ?? [];
   const incidentTypeColors = {
-    fire_related: "#8a6b3f",
-    injury: "#397d80",
-    medical: "#1f9d74",
-    other: "#65756f",
+    fire_related: "#d97706",
+    injury: "#0284c7",
+    medical: "#0f766e",
+    other: "#475569",
   };
   const waitByDay = (analytics.average_opd_wait_by_day ?? []).map((row) => ({
     day: row.day,
@@ -68,7 +78,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
         ].map(([label, value, suffix]) => (
           <article className="rounded-2xl border border-border bg-white p-4 shadow-card" key={label}>
             <p className="text-xs text-muted-text">{label}</p>
-            <p className="mt-2 text-xl font-semibold text-text">
+            <p className="mt-2 font-mono text-xl font-semibold text-text tabular-nums">
               {value == null ? "Not available" : `${value}${suffix ? ` ${suffix}` : ""}`}
             </p>
           </article>
@@ -79,11 +89,17 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
         <ChartCard title="Incidents per day" description="Reports created in the selected range">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={incidentsPerDay}>
+              <defs>
+                <linearGradient id="incidentVolumeFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#e11d48" stopOpacity={0.28} />
+                  <stop offset="100%" stopColor="#e11d48" stopOpacity={0.02} />
+                </linearGradient>
+              </defs>
               <CartesianGrid stroke="#edf2ef" vertical={false} />
               <XAxis dataKey="day" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
-              <Tooltip contentStyle={tooltipStyle} />
-              <Area type="monotone" dataKey="count" stroke="#1F9D74" fill="#dff3eb" />
+              <Tooltip content={<DarkTooltip />} />
+              <Area type="monotone" dataKey="count" stroke="#e11d48" strokeWidth={2.5} fill="url(#incidentVolumeFill)" />
             </AreaChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -94,8 +110,12 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <CartesianGrid stroke="#edf2ef" horizontal={false} />
               <XAxis type="number" allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis type="category" dataKey="name" width={110} tick={{ fill: "#718078", fontSize: 10 }} />
-              <Tooltip contentStyle={tooltipStyle} />
-              <Bar dataKey="count" fill="#1F9D74" radius={[0, 8, 8, 0]} />
+              <Tooltip content={<DarkTooltip />} />
+              <Bar dataKey="count" radius={[0, 8, 8, 0]}>
+                {locationData.map((row, index) => (
+                  <Cell fill={chartPalette[index % chartPalette.length]} key={`${row.name}-${index}`} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -106,8 +126,12 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <CartesianGrid stroke="#edf2ef" vertical={false} />
               <XAxis dataKey="hour" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis allowDecimals={false} tick={{ fill: "#718078", fontSize: 10 }} />
-              <Tooltip contentStyle={tooltipStyle} />
-              <Bar dataKey="count" fill="#1F9D74" radius={[8, 8, 0, 0]} />
+              <Tooltip content={<DarkTooltip />} />
+              <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+                {hourData.map((row, index) => (
+                  <Cell fill={chartPalette[(index + 1) % chartPalette.length]} key={`${row.hour}-${index}`} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -115,7 +139,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
         <ChartCard title="Incident types" description="Distribution of reported incident categories">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={incidentTypes} dataKey="count" nameKey="name" innerRadius={58} outerRadius={96}>
+              <Pie data={incidentTypes} dataKey="count" nameKey="name" innerRadius={58} outerRadius={96} paddingAngle={3} cornerRadius={5}>
                 {incidentTypes.map((incidentType) => (
                   <Cell
                     fill={incidentTypeColors[incidentType.name] ?? "#65756f"}
@@ -123,7 +147,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                   />
                 ))}
               </Pie>
-              <Tooltip contentStyle={tooltipStyle} />
+              <Tooltip content={<DarkTooltip />} />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
             </PieChart>
           </ResponsiveContainer>
@@ -135,8 +159,8 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
               <CartesianGrid stroke="#edf2ef" vertical={false} />
               <XAxis dataKey="day" tick={{ fill: "#718078", fontSize: 10 }} />
               <YAxis tick={{ fill: "#718078", fontSize: 10 }} />
-              <Tooltip contentStyle={tooltipStyle} />
-              <Line type="monotone" dataKey="minutes" stroke="#1F9D74" strokeWidth={2.5} dot={{ r: 3 }} />
+              <Tooltip content={<DarkTooltip />} />
+              <Line type="monotone" dataKey="minutes" stroke="#0f766e" strokeWidth={2.5} dot={{ r: 3, fill: "#0f766e", strokeWidth: 0 }} activeDot={{ r: 5, fill: "#0284c7" }} />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>

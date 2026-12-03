@@ -151,13 +151,11 @@ export function LandingHeroLivePanel() {
           />
           <div
             aria-live="polite"
-            className="flex min-h-14 items-center gap-3 rounded-xl border border-[#CBE8DC] bg-primary-soft px-4 py-3"
+            className="flex min-h-14 items-center gap-3 rounded-xl border border-primary/15 bg-primary-soft px-4 py-3"
           >
-            <Radio
-              aria-hidden="true"
-              className="shrink-0 text-primary"
-              size={19}
-            />
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-primary">
+              <Radio aria-hidden="true" size={17} />
+            </span>
             <p className="text-sm font-semibold text-text">
               <QueueSummary queue={data.queue} />
             </p>

@@ -167,7 +167,7 @@ export function DashboardQueue({ initialEntry, initialError, patientId }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-text">Token</p>
-          <p className="mt-1 text-3xl font-semibold tracking-tight text-text">{entry.token_number}</p>
+          <p className="mt-1 font-mono text-4xl font-semibold tracking-tight text-text tabular-nums">{entry.token_number}</p>
         </div>
         <span className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
           {beingSeen ? "Now serving" : "Waiting"}
