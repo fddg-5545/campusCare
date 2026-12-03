@@ -144,6 +144,7 @@ export function LiveNotificationBell({
     return subscribeToUnreadCount({
       supabase,
       userId,
+      channelName: "notifications-bell",
       onCount: setUnreadCount,
       onChange: refreshNotifications,
       onError: (error) => setHasCountError(Boolean(error)),
@@ -276,6 +277,7 @@ export function NotificationsPageClient({ initialNotifications, userId }) {
     return subscribeToUnreadCount({
       supabase,
       userId,
+      channelName: "notifications-center",
       onCount: () => {},
       onChange: async () => {
         const { data, error } = await supabase

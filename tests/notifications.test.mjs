@@ -102,7 +102,7 @@ test("Realtime changes refresh the user-scoped unread count", async () => {
       };
     },
     channel(name) {
-      assert.equal(name, `notifications-${userId}`);
+      assert.equal(name, `notifications-bell-${userId}`);
       return channel;
     },
     removeChannel(value) {
@@ -115,6 +115,7 @@ test("Realtime changes refresh the user-scoped unread count", async () => {
   const stop = subscribeToUnreadCount({
     supabase,
     userId,
+    channelName: "notifications-bell",
     onCount: (count) => counts.push(count),
     onError: (error) => errors.push(error),
   });
@@ -132,6 +133,50 @@ test("Realtime changes refresh the user-scoped unread count", async () => {
 
   stop();
   assert.equal(state.removed, true);
+});
+
+test("notification surfaces use distinct Realtime topics and remove their channels", () => {
+  const topics = [];
+  const removed = [];
+  const supabase = {
+    channel(topic) {
+      topics.push(topic);
+      return {
+        on() {
+          return this;
+        },
+        subscribe() {
+          return this;
+        },
+      };
+    },
+    removeChannel(channel) {
+      removed.push(channel);
+    },
+  };
+  const noop = () => {};
+  const stopBell = subscribeToUnreadCount({
+    supabase,
+    userId,
+    channelName: "notifications-bell",
+    onCount: noop,
+    onError: noop,
+  });
+  const stopCenter = subscribeToUnreadCount({
+    supabase,
+    userId,
+    channelName: "notifications-center",
+    onCount: noop,
+    onError: noop,
+  });
+
+  assert.deepEqual(topics, [
+    `notifications-bell-${userId}`,
+    `notifications-center-${userId}`,
+  ]);
+  stopBell();
+  stopCenter();
+  assert.equal(removed.length, 2);
 });
 
 test("simulated SMS records are explicitly labelled and validated", () => {
