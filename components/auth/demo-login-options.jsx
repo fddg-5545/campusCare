@@ -7,17 +7,17 @@ function DemoLoginCard({ account }) {
   const [state, formAction, pending] = useActionState(signInAction, null);
 
   return (
-    <article className="flex min-w-0 flex-col rounded-2xl border border-[#e2ebe7] bg-white p-5 shadow-[0_8px_24px_rgba(34,73,58,0.06)] sm:p-6">
+    <article className="surface-editorial flex h-full min-w-0 flex-col p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1f9d74]">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5F7A61]">
             Demo role
           </p>
-          <h3 className="mt-2 text-lg font-semibold text-[#20332e]">
+          <h3 className="mt-2 font-serif text-xl font-medium text-[#141413]">
             {account.label}
           </h3>
         </div>
-        <span className="rounded-full bg-[#e6f5ef] px-3 py-1 text-xs font-semibold text-[#187f5e]">
+        <span className="rounded-full bg-[#EBF4DF] px-3 py-1 text-xs font-semibold text-[#5F7A61]">
           Seeded account
         </span>
       </div>
@@ -51,7 +51,7 @@ function DemoLoginCard({ account }) {
         <input name="email" type="hidden" value={account.email} />
         <input name="password" type="hidden" value={account.password} />
         <button
-          className="min-h-12 w-full rounded-xl bg-[#1f9d74] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74] disabled:cursor-wait disabled:opacity-60"
+          className="btn-pill-charcoal min-h-12 w-full disabled:cursor-wait disabled:opacity-60"
           disabled={pending}
           type="submit"
         >

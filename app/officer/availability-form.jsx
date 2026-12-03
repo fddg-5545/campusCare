@@ -37,7 +37,7 @@ export function AvailabilityForm() {
         </select>
       </label>
       <button
-        className="min-h-12 w-full rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+        className="btn-pill-charcoal min-h-12 w-full disabled:opacity-60"
         disabled={pending}
         type="submit"
       >

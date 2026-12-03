@@ -410,19 +410,7 @@ async function AdminDashboard({ searchParams }) {
 
       <SimulateIncidentForm submissionKey={randomUUID()} />
 
-      <section aria-labelledby="analytics-heading" id="analytics">
-        <div className="mb-4">
-          <h2 className="text-base font-semibold text-text" id="analytics-heading">
-            Coordination analytics
-          </h2>
-          <p className="mt-1 text-xs text-muted-text">
-            Metrics are calculated in SQL for the selected date range.
-          </p>
-        </div>
-        <AdminAnalytics analytics={analytics} latestIncidents={latestIncidents} />
-      </section>
-
-      <section aria-label="Platform overview" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section aria-label="Platform overview" className="grid grid-cols-2 items-stretch gap-3 xl:grid-cols-4">
         <DashboardMetric
           icon={UsersRound}
           label="Registered users"
@@ -449,6 +437,18 @@ async function AdminDashboard({ searchParams }) {
           helper={`${incidentsResolved.count ?? 0} resolved / ${incidentsTotal.count ?? 0} total`}
           tone="urgent"
         />
+      </section>
+
+      <section aria-labelledby="analytics-heading" id="analytics">
+        <div className="mb-4">
+          <h2 className="text-base font-semibold text-text" id="analytics-heading">
+            Coordination analytics
+          </h2>
+          <p className="mt-1 text-xs text-muted-text">
+            Metrics are calculated in SQL for the selected date range.
+          </p>
+        </div>
+        <AdminAnalytics analytics={analytics} latestIncidents={latestIncidents} />
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)]">

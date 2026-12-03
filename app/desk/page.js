@@ -52,28 +52,28 @@ function QueueCard({ entry, patient, position }) {
   return (
     <li className={`rounded-2xl border p-4 shadow-card sm:p-5 ${
       serving
-        ? "border-teal-300 bg-teal-50/70 shadow-[0_8px_28px_rgba(15,118,110,0.12)]"
+        ? "border-white/10 bg-[#242421] text-[#FAF7F2]"
         : "border-border bg-white"
     }`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-text">
+          <p className={`text-[10px] font-bold uppercase tracking-[0.14em] ${serving ? "text-stone-400" : "text-muted-text"}`}>
             Token{position ? ` / position ${position}` : ""}
           </p>
-          <p className="mt-1 font-mono text-4xl font-bold leading-none tracking-tight text-text tabular-nums sm:text-5xl">
+          <p className={`mt-1 font-mono text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${serving ? "text-[#FAF7F2]" : "text-text"}`}>
             {entry.token_number}
           </p>
-          <h3 className="mt-1 text-sm font-semibold text-text">
+          <h3 className={`mt-1 text-sm font-semibold ${serving ? "text-white" : "text-text"}`}>
             {patient?.full_name ?? "Campus member"}
           </h3>
-          <p className="mt-1 text-xs text-muted-text">
+          <p className={`mt-1 text-xs ${serving ? "text-stone-300" : "text-muted-text"}`}>
             {appointment?.reason_category ?? "OPD visit"}
             {officer?.departments?.name ? ` / ${officer.departments.name}` : ""}
           </p>
         </div>
         <StatusChip status={statusVariant} />
       </div>
-      <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-text">
+      <p className={`mt-3 flex items-center gap-1.5 text-xs ${serving ? "text-stone-300" : "text-muted-text"}`}>
         <Clock3 aria-hidden="true" size={14} />
         Checked in {formatCampusDateTime(entry.checked_in_at, {
           hour: "numeric",
@@ -119,9 +119,9 @@ function CheckInCard({ appointment, patient }) {
 
 function QueueSection({ title, description, entries, patientById, mode, id }) {
   const accent = {
-    waiting: "border-t-amber-500",
-    serving: "border-t-teal-500 bg-gradient-to-b from-teal-50/70 to-white shadow-[0_18px_48px_rgba(15,118,110,0.09)]",
-    completed: "border-t-slate-500",
+    waiting: "border-t-stone-400",
+    serving: "border-t-[#141413] bg-[#141413] text-[#FAF7F2]",
+    completed: "border-t-[#CBD9C6] bg-[#EBF4DF]",
   }[mode];
 
   return (
@@ -135,19 +135,19 @@ function QueueSection({ title, description, entries, patientById, mode, id }) {
               ? "Completed appointments"
               : title
       }
-      className={`rounded-2xl border border-border border-t-4 p-4 shadow-card sm:p-5 ${
+      className={`h-full rounded-3xl border border-border border-t-4 p-4 shadow-card sm:p-5 ${
         mode === "serving" ? "" : "bg-white"
       } ${accent}`}
       id={id}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-text">{title}</h2>
-          <p className="mt-1 text-xs text-muted-text">{description}</p>
+          <h2 className={`font-serif text-xl font-medium ${mode === "serving" ? "text-white" : "text-text"}`}>{title}</h2>
+          <p className={`mt-1 text-xs ${mode === "serving" ? "text-stone-300" : "text-muted-text"}`}>{description}</p>
         </div>
         {mode === "serving" ? (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-teal-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#0F766E]">
-            <span className="size-2 animate-pulse rounded-full bg-[#0F766E]" />
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#FAF7F2]">
+          <span className="size-2 animate-pulse rounded-full bg-[#FDE8DF]" />
             Live
           </span>
         ) : mode === "waiting" ? (
@@ -343,7 +343,7 @@ async function DeskDashboard() {
           </div>
         </section>
 
-        <div className="mt-6 grid gap-4 xl:grid-cols-3">
+        <div className="mt-6 grid items-stretch gap-6 lg:grid-cols-3">
           <QueueSection
             description="Waiting order updates as patients are called or moved."
             entries={waiting}

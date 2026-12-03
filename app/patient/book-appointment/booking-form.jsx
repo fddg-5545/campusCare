@@ -298,7 +298,7 @@ export function BookingForm({
       </div>
 
       <button
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:min-w-48"
+        className="btn-pill-charcoal min-h-12 w-full gap-2 disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:min-w-48"
         disabled={pending || !selectedTimeSlotId}
         type="submit"
       >

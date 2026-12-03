@@ -131,7 +131,7 @@ export function WeeklyAvailabilityForm({ startDate }) {
         selected date. Times use the campus timezone.
       </p>
       <button
-        className="min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+        className="btn-pill-charcoal min-h-11 px-4 disabled:opacity-60"
         disabled={pending}
         type="submit"
       >

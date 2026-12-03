@@ -2,13 +2,13 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { HeartHandshake, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navigationLinks = [
   { label: "Services", href: "#services" },
-  { label: "Doctors", href: "#doctors" },
-  { label: "Emergency", href: "#emergency" },
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "Specialists", href: "#doctors" },
+  { label: "Live Queue", href: "#live-queue" },
+  { label: "Why CampusCare", href: "#about" },
 ];
 
 function CampusCareBrand() {
@@ -18,10 +18,7 @@ function CampusCareBrand() {
       href="/"
       aria-label="CampusCare home"
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-primary text-white">
-        <HeartHandshake aria-hidden="true" size={21} strokeWidth={1.8} />
-      </span>
-      <span className="text-base font-bold tracking-tight text-text">
+      <span className="font-serif text-xl font-semibold tracking-tight text-[#141413]">
         CampusCare
       </span>
     </Link>
@@ -56,7 +53,7 @@ export function LandingNavigation() {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-border bg-background"
+      className="sticky top-0 z-30 border-b border-stone-200/80 bg-[#FAF7F2]/90 backdrop-blur-md"
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) {
           closeMenu();
@@ -73,16 +70,16 @@ export function LandingNavigation() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            className="inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold text-text transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
+            className="inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold text-[#141413] transition-colors hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none"
             href="/login"
           >
-            Sign In
+            Sign in
           </Link>
           <Link
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white shadow-card transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none"
+            className="btn-pill-charcoal min-h-11"
             href="/patient/book-appointment"
           >
-            Book Appointment
+            Book appointment
           </Link>
         </div>
 
@@ -90,7 +87,7 @@ export function LandingNavigation() {
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="grid size-12 place-items-center rounded-xl border border-border bg-white text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
+          className="grid size-12 place-items-center rounded-full border border-stone-300 bg-white/80 text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
           onClick={() => setIsOpen((open) => !open)}
           ref={menuButtonRef}
           type="button"
@@ -105,7 +102,7 @@ export function LandingNavigation() {
 
       <nav
         aria-label="Mobile navigation"
-        className={`border-t border-border bg-white px-5 py-4 sm:px-8 md:hidden ${
+        className={`border-t border-stone-200/80 bg-[#FAF7F2] px-5 py-4 sm:px-8 md:hidden ${
           isOpen ? "block" : "hidden"
         }`}
         id="mobile-navigation"
@@ -116,18 +113,18 @@ export function LandingNavigation() {
         />
         <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
           <Link
-            className="inline-flex h-12 items-center justify-center rounded-xl border border-border px-4 text-sm font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-stone-300 px-4 text-sm font-semibold text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             href="/login"
             onClick={closeMenu}
           >
-            Sign In
+            Sign in
           </Link>
           <Link
-            className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="btn-pill-charcoal h-12 px-4"
             href="/patient/book-appointment"
             onClick={closeMenu}
           >
-            Book Appointment
+            Book appointment
           </Link>
         </div>
       </nav>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Ambulance,
   Activity,
@@ -25,6 +26,10 @@ import {
 import { connection } from "next/server";
 import { getLandingPublicStatus } from "@/lib/landing/public-status";
 import { LandingNavigation } from "@/components/landing/landing-navigation";
+import heroEngraving from "@/images/hero-engraving.png";
+import campusOfficer from "@/images/campus-officer.png";
+import campusClinicLounge from "@/images/campus-clinic-lounge.png";
+import campusCoordinationDesk from "@/images/campus-coordination-desk.png";
 
 const services = [
   {
@@ -137,11 +142,11 @@ function SectionHeading({
 }) {
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
         {eyebrow}
       </p>
       <h2
-        className="mt-3 text-2xl font-semibold tracking-tight text-text sm:text-3xl"
+        className="mt-3 font-serif text-3xl font-medium tracking-tight text-text sm:text-4xl"
         id={id}
       >
         {title}
@@ -155,13 +160,13 @@ function SectionHeading({
 
 function ServiceCard({ title, description, icon: Icon, tone }) {
   const badgeTone = {
-    teal: "bg-teal-100 text-[#0F766E]",
-    sky: "bg-sky-100 text-sky-700",
-    amber: "bg-amber-100 text-amber-700",
+    teal: "bg-[#FDE8DF] text-[#141413]",
+    sky: "bg-[#EBF4DF] text-[#5F7A61]",
+    amber: "bg-[#FDE8DF] text-[#C86D51]",
   }[tone];
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-teal-200 hover:shadow-xl sm:p-7">
+    <article className="surface-editorial group flex h-full flex-col p-6 transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:p-7">
       <span className={`grid size-12 place-items-center rounded-2xl ${badgeTone}`}>
         <Icon aria-hidden="true" size={23} strokeWidth={1.8} />
       </span>
@@ -174,38 +179,50 @@ function ServiceCard({ title, description, icon: Icon, tone }) {
 }
 
 function CampusQuickAccess() {
+  const pillars = [
+    "24×7 Emergency Desk",
+    "Live OPD Queue Tracking",
+    "Verified Campus Zones",
+    "Privacy-First Coordination",
+  ];
+
   return (
     <section
-      aria-label="Campus emergency and queue quick access"
-      className="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#123044] to-[#0F766E] p-6 text-white shadow-xl sm:p-8 lg:p-10"
+      aria-labelledby="why-campuscare-title"
+      className="surface-charcoal relative mt-10 overflow-hidden p-6 sm:p-8 lg:p-10"
+      id="about"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-14 -top-20 size-64 rounded-full border border-white/10"
-      />
-      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">
-            Campus quick access
-          </p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Check the queue. Reach the response team.
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-slate-200">
-            Follow public OPD tokens or report a campus incident for on-duty
-            responders to coordinate.
-          </p>
+      <div className="relative">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FDE8DF]">
+          Why CampusCare?
+        </p>
+        <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl" id="why-campuscare-title">
+          Campus services, coordinated with care.
+        </h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {pillars.map((pillar) => (
+            <div className="flex items-center gap-3 border-t border-white/15 py-4" key={pillar}>
+              <span className="size-2 rounded-full bg-[#FDE8DF]" />
+              <p className="text-base font-medium text-white">{pillar}</p>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <Image
+          alt="A welcoming campus clinic lounge"
+          className="mt-7 h-48 w-full rounded-2xl object-cover sm:h-64"
+          sizes="(min-width: 1280px) 1120px, 100vw"
+          src={campusClinicLounge}
+        />
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Link
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             href="/queue-board"
           >
             <Radio aria-hidden="true" size={17} />
             View live queue
           </Link>
           <Link
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#E11D48] px-5 text-sm font-bold text-white shadow-lg shadow-rose-950/25 transition hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#D64545] px-5 text-sm font-bold text-white transition hover:bg-[#bd3939] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             href="/emergency"
           >
             <Ambulance aria-hidden="true" size={18} />
@@ -219,7 +236,7 @@ function CampusQuickAccess() {
 
 function RoleCard({ title, description, icon: Icon }) {
   return (
-    <article className="rounded-2xl border border-border bg-white p-5 shadow-card">
+    <article className="surface-editorial h-full p-5">
       <span className="grid size-11 place-items-center rounded-xl bg-primary-soft text-primary">
         <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
       </span>
@@ -231,21 +248,14 @@ function RoleCard({ title, description, icon: Icon }) {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-white">
+    <footer className="border-t border-stone-200/80 bg-[#FAF7F2]/90">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:px-8 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <Link
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             href="/"
           >
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-white">
-              <HeartHandshake
-                aria-hidden="true"
-                size={19}
-                strokeWidth={1.8}
-              />
-            </span>
-            <span className="text-sm font-bold text-text">CampusCare</span>
+            <span className="font-serif text-lg font-semibold text-text">CampusCare</span>
           </Link>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted-text">
             Campus health services, appointments, queues, and response teams —
@@ -288,68 +298,66 @@ export async function LandingPage() {
   const initialStatus = await getLandingPublicStatus();
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-background">
+    <div className="min-h-screen overflow-x-clip bg-transparent">
       <LandingNavigation />
 
       <LandingLiveDataProvider initialData={initialStatus}>
         <main>
           <section
             aria-labelledby="hero-title"
-            className="relative isolate overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#111F35] to-[#0F766E] text-white"
+            className="relative isolate overflow-hidden text-[#141413]"
             id="home"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-40"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-40 top-12 size-[34rem] rounded-full bg-teal-400/10 blur-3xl"
-            />
-            <div className="animate-fade-slide-up relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24 lg:pt-24">
+            <div className="animate-fade-slide-up relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3.5 py-2 text-xs font-semibold text-emerald-100 shadow-[0_0_30px_rgba(16,185,129,0.12)]">
-                  <span className="size-2 animate-pulse rounded-full bg-emerald-300" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#CBD9C6] bg-[#EBF4DF] px-3.5 py-2 text-xs font-semibold text-[#5F7A61]">
+                  <span className="size-2 animate-pulse rounded-full bg-[#5F7A61]" />
                   Campus health coordination · live
                 </span>
                 <h1
-                  className="mt-6 max-w-2xl text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.75rem]"
+                  className="mt-6 max-w-2xl font-serif text-5xl font-medium leading-[1.04] tracking-[-0.045em] text-[#141413] sm:text-6xl lg:text-[4.5rem]"
                   id="hero-title"
                 >
-                  Campus health, connected to the next step.
+                  Campus Health — Your Priority
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
-                  Find medical officer availability, follow the OPD queue, and
-                  coordinate campus emergency response in one place.
+                <p className="mt-5 max-w-xl text-base leading-7 text-stone-600 sm:text-lg sm:leading-8">
+                  Find campus service times, follow the OPD queue, and coordinate
+                  an emergency response from one shared campus workspace.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-[#0F172A] shadow-xl transition-all hover:-translate-y-0.5 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F172A] motion-reduce:transition-none"
+                    className="btn-pill-charcoal min-h-12 gap-2"
                     href="/patient/book-appointment"
                   >
-                    Book Appointment
+                    Book appointment
                     <ArrowRight aria-hidden="true" size={17} />
                   </Link>
                   <Link
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-rose-300/60 bg-rose-600/15 px-6 text-sm font-bold text-rose-50 transition-colors hover:bg-rose-600/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-200 motion-reduce:transition-none"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#D64545]/40 px-6 text-sm font-semibold text-[#9F3636] transition-colors hover:bg-[#FDE8DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D64545] motion-reduce:transition-none"
                     href="/emergency"
                   >
-                    Report Emergency
+                    Report emergency
                     <Radio aria-hidden="true" size={17} />
                   </Link>
                 </div>
-                <p className="mt-5 max-w-xl text-xs leading-5 text-slate-300">
+                <p className="mt-5 max-w-xl text-xs leading-5 text-stone-500">
                   CampusCare coordinates access and response; it does not
                   provide diagnoses, prescriptions, or treatment.
                 </p>
               </div>
 
-              <LandingHeroLivePanel />
+              <div className="relative mx-auto flex min-h-[510px] w-full max-w-xl items-end justify-center pt-40 sm:min-h-[590px]">
+                <Image
+                  alt="Classical engraving of the Rod of Asclepius"
+                  className="absolute inset-x-0 top-0 h-[370px] w-full object-contain mix-blend-multiply sm:h-[440px]"
+                  priority
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  src={heroEngraving}
+                />
+                <div className="relative z-10 w-full">
+                  <LandingHeroLivePanel />
+                </div>
+              </div>
             </div>
           </section>
 
@@ -357,17 +365,26 @@ export async function LandingPage() {
 
           <section
             aria-labelledby="services-title"
-            className="bg-[#F3FAF7] py-16 sm:py-20"
+            className="py-16 sm:py-20"
             id="services"
           >
             <div className="mx-auto max-w-7xl px-5 sm:px-8">
-              <SectionHeading
-                centered
-                description="Explore campus service categories and coordinate the next step."
-                eyebrow="Campus services"
-                id="services-title"
-                title="Support for the moments that matter"
-              />
+              <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+                <div className="overflow-hidden rounded-3xl">
+                  <Image
+                    alt="Campus medical officer at the health centre"
+                    className="h-64 w-full object-cover sm:h-80"
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    src={campusOfficer}
+                  />
+                </div>
+                <SectionHeading
+                  description="Explore campus service categories and coordinate the next step."
+                  eyebrow="Campus services"
+                  id="services-title"
+                  title="Support for the moments that matter"
+                />
+              </div>
               <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {services.map((service) => (
                   <ServiceCard key={service.title} {...service} />
@@ -492,63 +509,72 @@ export async function LandingPage() {
 
           <section
             aria-labelledby="about-title"
-            className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[1fr_0.8fr] md:items-center"
-            id="about"
+            className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2 md:items-stretch"
+            id="campus-mission"
           >
-            <div>
-              <SectionHeading
-                description="CampusCare brings routine campus health access and emergency coordination into one clear experience. The goal is to make services easier to find, updates easier to follow, and handoffs easier to coordinate."
-                eyebrow="About CampusCare"
-                id="about-title"
-                title="Better coordination starts with clearer communication"
+            <div className="overflow-hidden rounded-3xl">
+              <Image
+                alt="Campus staff coordinating health service updates"
+                className="h-full min-h-72 w-full object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                src={campusCoordinationDesk}
               />
             </div>
-            <div className="rounded-2xl border border-[#CBE8DC] bg-primary-soft p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
+            <div className="surface-charcoal flex flex-col justify-center p-7 sm:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FDE8DF]">
                 Built around coordination
               </p>
-              <p className="mt-3 text-lg font-semibold leading-7 tracking-tight text-text">
+              <h2 className="mt-3 font-serif text-3xl font-medium leading-tight tracking-tight" id="about-title">
+                Better coordination starts with clearer communication
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-stone-300">
+                CampusCare brings routine campus health access and emergency
+                coordination into one clear experience. The goal is to make
+                services easier to find, updates easier to follow, and handoffs
+                easier to coordinate.
+              </p>
+              <p className="mt-5 text-lg font-medium leading-7 tracking-tight text-white">
                 One shared platform for accessing services and seeing what
                 happens next.
               </p>
-              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-text">
-                <Check aria-hidden="true" className="text-primary" size={17} />
+              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-white">
+                <Check aria-hidden="true" className="text-[#FDE8DF]" size={17} />
                 Accessible service information
               </div>
-              <div className="mt-3 flex items-center gap-2 text-sm font-medium text-text">
-                <Check aria-hidden="true" className="text-primary" size={17} />
+              <div className="mt-3 flex items-center gap-2 text-sm font-medium text-white">
+                <Check aria-hidden="true" className="text-[#FDE8DF]" size={17} />
                 Clear updates across campus teams
               </div>
             </div>
           </section>
 
           <section className="px-5 pb-16 sm:px-8 sm:pb-20">
-            <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#1B7257] px-6 py-9 text-white sm:px-10 sm:py-11 md:flex-row md:items-center">
+            <div className="surface-charcoal mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-9 sm:px-10 sm:py-11 md:flex-row md:items-center">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/80">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FDE8DF]">
                   Your campus services, in sync
                 </p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
                   Make your next campus health step simpler.
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-white/85">
+                <p className="mt-3 text-sm leading-6 text-stone-300">
                   Sign in to coordinate appointments, queue updates, and
                   emergency reports.
                 </p>
               </div>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Link
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#1B7257] transition-colors hover:bg-[#F3FAF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B7257] motion-reduce:transition-none"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#FAF7F2] px-5 text-sm font-semibold text-[#141413] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                   href="/register"
                 >
-                  Create Account
+                  Create account
                   <ArrowRight aria-hidden="true" size={17} />
                 </Link>
                 <Link
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-white/50 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/50 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                   href="/login"
                 >
-                  Sign In
+                  Sign in
                 </Link>
               </div>
             </div>

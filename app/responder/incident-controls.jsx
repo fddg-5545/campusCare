@@ -139,14 +139,14 @@ export function ResponderRealtime({ userId, children }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-white" role="status">
-          <Radio aria-hidden="true" className={connected ? "text-emerald-300" : "text-amber-300"} size={15} />
+        <p aria-live="polite" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-700 bg-[#141413] px-3 text-xs font-semibold text-white" role="status">
+          <Radio aria-hidden="true" className={connected ? "text-[#EBF4DF]" : "text-[#E0A030]"} size={15} />
           {connected
             ? "Emergency alerts are live"
             : "Live alerts reconnecting; refresh for current status"}
         </p>
         <button
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 text-sm font-bold text-white hover:bg-slate-800"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-600 bg-[#141413] px-5 text-sm font-bold text-white hover:bg-[#292927]"
           onClick={enableSound}
           type="button"
         >
@@ -195,7 +195,7 @@ export function IncidentLiveTiming({
     : null;
 
   return (
-    <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900 p-3">
+    <div className="mt-4 rounded-2xl border border-stone-700 bg-[#141413] p-3">
       <p className="text-xs font-medium text-slate-300">Time since report</p>
       <p className="mt-1 text-sm font-bold tabular-nums text-white" aria-live="off">
         {formatDuration(elapsedSeconds)}
@@ -214,7 +214,7 @@ export function IncidentLiveTiming({
                 className={`inline-flex min-h-9 min-w-24 items-center justify-center rounded-full border px-3 font-mono text-sm font-bold tabular-nums ${
                   countdown.remainingSeconds === 0
                     ? "border-rose-200/50 bg-rose-500 text-white"
-                    : "border-rose-300/40 bg-[#E11D48] text-white shadow-[0_0_22px_rgba(225,29,72,0.28)]"
+                    : "border-[#D64545] bg-[#D64545] text-white shadow-[0_0_22px_rgba(214,69,69,0.28)]"
                 }`}
               >
                 {countdown.remainingSeconds > 0
@@ -231,7 +231,7 @@ export function IncidentLiveTiming({
               role="progressbar"
             >
               <div
-                className="h-full rounded-full bg-rose-500 transition-[width] duration-1000"
+                className="h-full rounded-full bg-[#D64545] transition-[width] duration-1000"
                 style={{ width: `${countdown.remainingPercent}%` }}
               />
             </div>
@@ -265,7 +265,7 @@ export function ResponderIncidentTabs({
           aria-selected={selectedTab === "active"}
           className={`min-h-12 flex-1 rounded-lg px-3 text-sm font-bold ${
             selectedTab === "active"
-              ? "bg-slate-900 text-white"
+              ? "bg-[#141413] text-white"
               : "text-text hover:bg-surface"
           }`}
           id="responder-active-tab"
@@ -280,7 +280,7 @@ export function ResponderIncidentTabs({
           aria-selected={selectedTab === "history"}
           className={`min-h-12 flex-1 rounded-lg px-3 text-sm font-bold ${
             selectedTab === "history"
-              ? "bg-slate-900 text-white"
+              ? "bg-[#141413] text-white"
               : "text-text hover:bg-surface"
           }`}
           id="responder-history-tab"
@@ -342,17 +342,17 @@ export function ResponderDutyControl({
   }
 
   return (
-    <div className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-5 text-white shadow-card sm:p-6">
-      <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-300">
+    <div className="surface-charcoal p-5 text-white sm:p-6">
+      <p className="text-xs font-bold uppercase tracking-[0.12em] text-stone-300">
         Responder duty
       </p>
-      <h2 className="mt-2 text-lg font-semibold">
+      <h2 className="mt-2 font-serif text-2xl font-medium">
         {optimisticOnDuty ? "You are on duty" : "You are off duty"}
       </h2>
       {optimisticOnDuty ? (
         <>
           {shiftEndAt ? (
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="mt-1 text-xs text-stone-300">
               Shift ends{" "}
               {new Intl.DateTimeFormat("en-IN", {
                 timeZone: "Asia/Kolkata",
@@ -361,12 +361,12 @@ export function ResponderDutyControl({
               }).format(new Date(shiftEndAt))}
             </p>
           ) : pending ? (
-            <p className="mt-1 text-xs text-slate-300">Saving shift details...</p>
+            <p className="mt-1 text-xs text-stone-300">Saving shift details...</p>
           ) : null}
           <form action={submitDutyChange} className="mt-4">
             <input name="onDuty" type="hidden" value="false" />
             <button
-              className="min-h-12 w-full rounded-xl border border-slate-500 px-4 text-sm font-bold text-white hover:bg-white/10"
+              className="min-h-12 w-full rounded-full border border-stone-500 px-4 text-sm font-bold text-white hover:bg-white/10"
               disabled={pending}
               type="submit"
             >
@@ -376,10 +376,10 @@ export function ResponderDutyControl({
         </>
       ) : (
         <form action={submitDutyChange} className="mt-4 space-y-3">
-          <label className="grid gap-1.5 text-xs font-medium text-[#e0d6d6]">
+          <label className="grid gap-1.5 text-xs font-medium text-stone-200">
             Shift ends
             <input
-              className="min-h-12 rounded-xl border border-slate-600 bg-slate-800 px-3 text-sm text-white"
+              className="min-h-12 rounded-xl border border-stone-600 bg-[#242421] px-3 text-sm text-white"
               defaultValue={defaultShiftEnd}
               min={minimumShiftStart}
               name="shiftEndAt"
@@ -389,7 +389,7 @@ export function ResponderDutyControl({
           </label>
           <input name="onDuty" type="hidden" value="true" />
           <button
-            className="min-h-12 w-full rounded-xl bg-[#1f9d74] px-4 text-sm font-bold text-white hover:bg-[#187f5e] disabled:opacity-60"
+            className="btn-pill-charcoal min-h-12 w-full text-sm font-bold disabled:opacity-60"
             disabled={pending}
             type="submit"
           >
@@ -478,7 +478,7 @@ export function IncidentStatusActions({ incident }) {
         </>
       )}
       <button
-        className="min-h-12 rounded-xl bg-[#1f9d74] px-4 text-sm font-bold text-white hover:bg-[#187f5e] disabled:opacity-60 sm:col-span-2"
+        className="btn-pill-charcoal min-h-12 px-4 text-sm font-bold disabled:opacity-60 sm:col-span-2"
         disabled={pending}
         type="submit"
       >

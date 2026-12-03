@@ -34,7 +34,7 @@ export function AppointmentStatusActions({
           <input name="appointmentId" type="hidden" value={appointmentId} />
           <input name="targetStatus" type="hidden" value="completed" />
           <button
-            className="min-h-11 rounded-xl bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+            className="btn-pill-charcoal min-h-11 px-4 text-xs disabled:opacity-60"
             disabled={pending}
             type="submit"
           >

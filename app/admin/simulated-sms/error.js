@@ -22,7 +22,7 @@ export default function SimulatedSmsError({ error, reset }) {
         page.
       </p>
       <button
-        className="mt-4 min-h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-[#187f5e]"
+        className="btn-pill-charcoal mt-4 min-h-11"
         onClick={reset}
         type="button"
       >

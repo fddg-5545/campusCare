@@ -54,14 +54,6 @@ const quickActions = [
     icon: ListChecks,
     href: "/patient/queue",
   },
-  {
-    title: "Emergency assistance",
-    description: "Send your campus location and request to on-duty responders.",
-    label: "Report now",
-    icon: Ambulance,
-    urgent: true,
-    href: "/emergency",
-  },
 ];
 
 function getCalendarSemesterStart(now) {
@@ -87,10 +79,10 @@ function QuickActions() {
           Your campus health-service options.
         </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid items-stretch gap-4 sm:grid-cols-3">
         {quickActions.map(({ title, description, label, icon: Icon, urgent, href }) => (
           <article
-            className="flex min-w-0 flex-col rounded-2xl border border-border bg-white p-4 shadow-card"
+            className="surface-editorial flex h-full min-w-0 flex-col p-4"
             key={title}
           >
             <span
@@ -105,7 +97,7 @@ function QuickActions() {
               {description}
             </p>
             <Link
-              className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="btn-pill-charcoal mt-3 min-h-11 w-full px-4 text-xs"
               href={href}
             >
               {label}
@@ -127,7 +119,7 @@ function PatientInformation({ profile }) {
   return (
     <section
       aria-labelledby="patient-information-heading"
-      className="rounded-2xl border border-border bg-white p-5 shadow-card"
+      className="surface-editorial h-full p-5"
     >
       <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary">
@@ -172,7 +164,7 @@ function MetricCard({
   eyebrow = "OVERVIEW",
 }) {
   return (
-    <article className="rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5">
+    <article className="surface-editorial h-full p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <span className={`grid size-10 place-items-center rounded-xl ${accent ? "bg-primary-soft text-primary" : "bg-[#f3f6f4] text-[#65756f]"}`}>
           <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
@@ -194,7 +186,7 @@ function EmergencyCard() {
   return (
     <section
       aria-labelledby="emergency-heading"
-      className="flex flex-col gap-5 rounded-2xl border border-[#e9baba] bg-[#fff4f3] p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      className="flex flex-col gap-5 rounded-2xl border border-[#D64545]/40 bg-[#FFF1EF] p-5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
       <div className="flex items-start gap-4">
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-danger text-white">
@@ -310,19 +302,19 @@ function PatientTokenBoard({
   return (
     <section
       aria-label="Active appointment and live queue token"
-      className="grid gap-4 lg:grid-cols-12"
+      className="grid items-stretch gap-4 lg:grid-cols-12"
     >
-      <article className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#0F766E] via-[#115E59] to-[#0F172A] p-5 text-white shadow-[0_24px_70px_rgba(15,23,42,0.24)] lg:col-span-8 sm:p-7">
+      <article className="surface-charcoal relative isolate flex h-full flex-col justify-between overflow-hidden p-5 lg:col-span-7 sm:p-7">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-14 -top-20 -z-10 size-56 rounded-full border border-white/15"
         />
         <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-white/25 pb-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-100">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FDE8DF]">
               Boarding pass · campus health
             </p>
-            <h2 className="mt-1 text-lg font-semibold">Appointment &amp; OPD pass</h2>
+            <h2 className="mt-1 font-serif text-xl font-medium">Appointment &amp; OPD pass</h2>
           </div>
           <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide">
             {appointmentsError
@@ -336,21 +328,21 @@ function PatientTokenBoard({
         </div>
         <div className="relative mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch">
           <div>
-            <p className="text-xs text-teal-100">Service category</p>
+            <p className="text-xs text-[#FDE8DF]">Service category</p>
             {appointmentsError ? (
-              <p className="mt-2 text-sm leading-6 text-teal-50" role="alert">
+              <p className="mt-2 text-sm leading-6 text-stone-200" role="alert">
                 Your appointment details could not be loaded. Please try again later.
               </p>
             ) : appointment ? (
               <>
                 <p className="mt-1 text-xl font-semibold">{appointment.reason_category}</p>
-                <p className="mt-2 text-sm text-teal-50">
+                <p className="mt-2 text-sm text-stone-200">
                   {appointment.officer_profiles?.designation || "Medical officer"}
                   {appointment.officer_profiles?.departments?.name
                     ? ` · ${appointment.officer_profiles.departments.name}`
                     : ""}
                 </p>
-                <p className="mt-1 text-xs text-teal-100">
+                <p className="mt-1 text-xs text-stone-300">
                   {appointment.officer_profiles?.room_label ||
                     "Room details available in appointments"}
                 </p>
@@ -358,7 +350,7 @@ function PatientTokenBoard({
             ) : (
               <>
                 <p className="mt-1 text-xl font-semibold">No upcoming appointment</p>
-                <p className="mt-2 text-sm text-teal-50">
+                <p className="mt-2 text-sm text-stone-200">
                   Book a campus health-service time to add it to your pass.
                 </p>
               </>
@@ -366,13 +358,13 @@ function PatientTokenBoard({
           </div>
           <div className="flex min-w-40 items-center justify-between gap-4 border-t border-dashed border-white/25 pt-4 sm:min-w-48 sm:flex-col sm:items-start sm:justify-center sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-100">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FDE8DF]">
                 OPD token
               </p>
               <p className="mt-1 font-mono text-4xl font-bold tracking-tight tabular-nums">
                 {activeQueue?.token_number ?? "—"}
               </p>
-              <p className="mt-1 text-[11px] text-teal-100">
+              <p className="mt-1 text-[11px] text-stone-300">
                 {activeQueue
                   ? activeQueue.status === "waiting"
                     ? `Position ${activeQueue.queue_position}`
@@ -382,7 +374,7 @@ function PatientTokenBoard({
             </div>
             {appointment ? (
               <div className="text-right sm:text-left">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-teal-100">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#FDE8DF]">
                   Appointment time
                 </p>
                 <p className="mt-1 font-mono text-sm font-semibold tabular-nums">
@@ -407,7 +399,7 @@ function PatientTokenBoard({
           </Link>
         ) : !appointmentsError ? (
           <Link
-            className="relative mt-5 inline-flex min-h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-teal-50"
+            className="btn-pill-charcoal relative mt-5 min-h-11 items-center px-4 text-sm"
             href="/patient/appointments?tab=book"
           >
             Find an appointment time
@@ -417,21 +409,21 @@ function PatientTokenBoard({
 
       <article
         aria-labelledby="queue-heading"
-        className="rounded-3xl border border-slate-200 bg-white p-5 shadow-card lg:col-span-4 sm:p-7"
+        className="surface-peach flex h-full flex-col justify-between p-5 lg:col-span-5 sm:p-7"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0F766E]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
               Live OPD
             </p>
-            <h2 className="mt-1 text-lg font-semibold text-text" id="queue-heading">
+            <h2 className="mt-1 font-serif text-xl font-medium text-text" id="queue-heading">
               Live queue
             </h2>
             <p className="mt-1 text-xs text-muted-text">Current OPD token status</p>
           </div>
           <span
             aria-label="Live queue status"
-            className="mt-1 size-2.5 animate-pulse rounded-full bg-[#0F766E]"
+            className="mt-1 size-2.5 animate-pulse rounded-full bg-[#5F7A61]"
           />
         </div>
         <DashboardQueue
@@ -641,7 +633,76 @@ async function PatientDashboard() {
         queueError={Boolean(queueError)}
       />
 
-      <section aria-label="Patient service summary" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <QuickActions />
+      <EmergencyCard />
+      <MedicalOfficerAvailability
+        error={Boolean(availabilityError)}
+        slots={availabilitySlots ?? []}
+      />
+
+      <section aria-labelledby="appointments-heading" id="appointments">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold text-text" id="appointments-heading">
+              Upcoming appointments
+            </h2>
+            <p className="mt-1 text-xs text-muted-text">Your next scheduled visits</p>
+          </div>
+          {upcomingCount > 5 ? (
+            <span className="text-xs font-medium text-muted-text">Showing 5 of {upcomingCount}</span>
+          ) : null}
+        </div>
+        <UpcomingAppointments
+          appointments={appointmentsWithSlots}
+          error={Boolean(appointmentsError)}
+          rescheduleError={
+            availableSlotsResult.error
+              ? "Available appointment times could not be loaded."
+              : ""
+          }
+        />
+      </section>
+
+      <div className="grid min-w-0 items-stretch gap-5 lg:grid-cols-12">
+        <section className="min-w-0 lg:col-span-6" aria-labelledby="visits-heading">
+          <div className="mb-3">
+            <h2 className="text-base font-semibold text-text" id="visits-heading">
+              Recent visits
+            </h2>
+            <p className="mt-1 text-xs text-muted-text">
+              Appointment history from this calendar semester
+            </p>
+          </div>
+          <RecentVisits error={Boolean(visitsError)} visits={visits ?? []} />
+        </section>
+
+        <div className="flex min-w-0 flex-col justify-between gap-5 lg:col-span-6">
+          <PatientInformation profile={profile} />
+
+          <section aria-labelledby="notifications-heading" className="surface-editorial p-5" id="notifications">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-text" id="notifications-heading">
+                  Notifications
+                </h2>
+                <p className="mt-1 text-xs text-muted-text">Recent service updates</p>
+              </div>
+              <Link
+                className="inline-flex min-h-10 shrink-0 items-center rounded-lg px-3 text-xs font-semibold text-primary hover:bg-primary-soft"
+                href="/notifications"
+              >
+                View all
+              </Link>
+            </div>
+            <PatientNotifications
+              error={Boolean(notificationsError)}
+              notifications={notifications ?? []}
+            />
+          </section>
+        </div>
+      </div>
+
+      <section aria-label="Patient service summary" className="grid grid-cols-2 items-stretch gap-3 xl:grid-cols-4">
         <MetricCard
           accent
           eyebrow="SCHEDULE"
@@ -692,77 +753,6 @@ async function PatientDashboard() {
           value={unreadCount ?? 0}
         />
       </section>
-
-      <EmergencyCard />
-      <QuickActions />
-      <MedicalOfficerAvailability
-        error={Boolean(availabilityError)}
-        slots={availabilitySlots ?? []}
-      />
-
-      <div className="grid min-w-0 gap-5 xl:grid-cols-12">
-        <div className="min-w-0 space-y-5 xl:col-span-8">
-          <section aria-labelledby="appointments-heading" id="appointments">
-            <div className="mb-3 flex items-end justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-text" id="appointments-heading">
-                  Upcoming appointments
-                </h2>
-                <p className="mt-1 text-xs text-muted-text">Your next scheduled visits</p>
-              </div>
-              {upcomingCount > 5 ? (
-                <span className="text-xs font-medium text-muted-text">Showing 5 of {upcomingCount}</span>
-              ) : null}
-            </div>
-            <UpcomingAppointments
-              appointments={appointmentsWithSlots}
-              error={Boolean(appointmentsError)}
-              rescheduleError={
-                availableSlotsResult.error
-                  ? "Available appointment times could not be loaded."
-                  : ""
-              }
-            />
-          </section>
-
-          <section aria-labelledby="visits-heading">
-            <div className="mb-3">
-              <h2 className="text-base font-semibold text-text" id="visits-heading">
-                Recent visits
-              </h2>
-              <p className="mt-1 text-xs text-muted-text">
-                Appointment history from this calendar semester
-              </p>
-            </div>
-            <RecentVisits error={Boolean(visitsError)} visits={visits ?? []} />
-          </section>
-        </div>
-
-        <div className="min-w-0 space-y-5 xl:col-span-4">
-          <PatientInformation profile={profile} />
-
-          <section aria-labelledby="notifications-heading" className="rounded-2xl border border-border bg-white p-5 shadow-card" id="notifications">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-text" id="notifications-heading">
-                  Notifications
-                </h2>
-                <p className="mt-1 text-xs text-muted-text">Recent service updates</p>
-              </div>
-              <Link
-                className="inline-flex min-h-10 shrink-0 items-center rounded-lg px-3 text-xs font-semibold text-primary hover:bg-primary-soft"
-                href="/notifications"
-              >
-                View all
-              </Link>
-            </div>
-            <PatientNotifications
-              error={Boolean(notificationsError)}
-              notifications={notifications ?? []}
-            />
-          </section>
-        </div>
-      </div>
     </div>
   );
 }

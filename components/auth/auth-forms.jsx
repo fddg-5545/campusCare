@@ -14,7 +14,7 @@ import {
 const initialState = { fieldErrors: {} };
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-text outline-none transition placeholder:text-slate-400 focus:border-[#0F766E] focus:ring-4 focus:ring-[#0F766E]/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
+  "h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-text outline-none transition placeholder:text-stone-400 focus:border-[#141413] focus:ring-4 focus:ring-[#141413]/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
 
 function Field({ id, label, error, hint, children }) {
   return (
@@ -70,7 +70,7 @@ function SubmitButton({ children, pendingLabel }) {
 
   return (
     <button
-      className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0F766E] px-5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(15,118,110,0.2)] transition-colors hover:bg-[#115E59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] disabled:cursor-wait disabled:opacity-70"
+      className="btn-pill-charcoal min-h-12 w-full disabled:cursor-wait disabled:opacity-70"
       disabled={pending}
       type="submit"
     >
@@ -179,7 +179,7 @@ export function LoginForm({ callbackError }) {
           <button
             aria-controls="password"
             aria-label={passwordVisible ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[#71817b] hover:text-[#32443e] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1f9d74]"
+            className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-stone-500 hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#141413]"
             onClick={() => setPasswordVisible((visible) => !visible)}
             type="button"
           >
@@ -193,7 +193,7 @@ export function LoginForm({ callbackError }) {
       </Field>
       <div className="-mt-2 flex justify-end">
         <Link
-          className="rounded text-sm font-semibold text-[#1f9d74] hover:text-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74]"
+          className="rounded text-sm font-semibold text-[#C86D51] hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
           href="/forgot-password"
         >
           Forgot password?
@@ -228,7 +228,7 @@ export function RegistrationForm() {
       <div className="space-y-5">
         <FormFeedback state={state} />
         <Link
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="btn-pill-charcoal min-h-12 w-full"
           href="/login"
         >
           Continue to sign in
@@ -425,7 +425,7 @@ export function ForgotPasswordForm() {
       <div className="space-y-5">
         <FormFeedback state={state} />
         <Link
-          className="flex min-h-12 w-full items-center justify-center rounded-xl border border-[#dce7e2] bg-white px-5 text-sm font-semibold text-[#32443e] transition-colors hover:bg-[#f7faf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74]"
+          className="surface-editorial flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
           href="/login"
         >
           Return to sign in
@@ -465,7 +465,7 @@ export function ResetPasswordForm() {
       <div className="space-y-5">
         <FormFeedback state={state} />
         <Link
-          className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#1f9d74] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74]"
+          className="btn-pill-charcoal min-h-12 w-full"
           href="/login"
         >
           Sign in with new password

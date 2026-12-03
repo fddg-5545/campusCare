@@ -18,7 +18,7 @@ import {
   YAxis,
 } from "recharts";
 
-const chartPalette = ["#0F766E", "#0284C7", "#D97706", "#E11D48", "#7C3AED"];
+const chartPalette = ["#141413", "#C86D51", "#5F7A61", "#D97706", "#E11D48"];
 
 function PaletteDot({ cx, cy, index }) {
   return (
@@ -59,8 +59,8 @@ function DarkTooltip({ active, payload, label }) {
 
 function ChartCard({ title, description, children }) {
   return (
-    <article className="min-w-0 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
-      <h3 className="text-base font-semibold text-text">{title}</h3>
+    <article className="surface-editorial min-w-0 p-5 sm:p-6">
+      <h3 className="font-serif text-xl font-medium text-text">{title}</h3>
       {description ? <p className="mt-1 text-xs text-muted-text">{description}</p> : null}
       <div className="mt-5 h-80">{children}</div>
     </article>
@@ -77,9 +77,9 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
   const incidentTypes = analytics.incident_types ?? [];
   const incidentTypeColors = {
     fire_related: "#D97706",
-    injury: "#0284C7",
-    medical: "#0F766E",
-    other: "#7C3AED",
+    injury: "#C86D51",
+    medical: "#141413",
+    other: "#5F7A61",
   };
   const waitByDay = (analytics.average_opd_wait_by_day ?? []).map((row) => ({
     day: row.day,
@@ -98,7 +98,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
           ["Average OPD wait", analytics.average_opd_wait_minutes, "minutes"],
           ["No-show rate", analytics.no_show_rate, "%"],
         ].map(([label, value, suffix]) => (
-          <article className="rounded-2xl border border-border bg-white p-4 shadow-card" key={label}>
+          <article className="surface-editorial h-full p-4" key={label}>
             <p className="text-xs text-muted-text">{label}</p>
             <p className="mt-2 font-mono text-xl font-semibold text-text tabular-nums">
               {value == null ? "Not available" : `${value}${suffix ? ` ${suffix}` : ""}`}
@@ -107,15 +107,15 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
         ))}
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-2">
+      <section className="grid items-stretch gap-6 xl:grid-cols-2">
         <ChartCard title="Incidents per day" description="Reports created in the selected range">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={incidentsPerDay}>
               <defs>
                 <linearGradient id="incidentVolumeFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#E11D48" stopOpacity={0.35} />
-                  <stop offset="55%" stopColor="#D97706" stopOpacity={0.16} />
-                  <stop offset="100%" stopColor="#7C3AED" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#C86D51" stopOpacity={0.3} />
+                  <stop offset="65%" stopColor="#5F7A61" stopOpacity={0.12} />
+                  <stop offset="100%" stopColor="#5F7A61" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#edf2ef" vertical={false} />
@@ -127,7 +127,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                 type="monotone"
                 dataKey="count"
                 name="Incidents reported"
-                stroke="#E11D48"
+                stroke="#141413"
                 strokeWidth={2.5}
                 fill="url(#incidentVolumeFill)"
                 dot={<PaletteDot />}
@@ -199,7 +199,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                 type="monotone"
                 dataKey="minutes"
                 name="Average wait"
-                stroke="#0F766E"
+                stroke="#5F7A61"
                 strokeWidth={2.5}
                 dot={<PaletteDot />}
                 activeDot={{ r: 5, fill: "#E11D48", stroke: "white", strokeWidth: 2 }}
@@ -208,8 +208,8 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
           </ResponsiveContainer>
         </ChartCard>
 
-        <article className="min-w-0 rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
-          <h3 className="text-base font-semibold text-text">Latest incidents</h3>
+        <article className="surface-editorial min-w-0 p-5 sm:p-6">
+          <h3 className="font-serif text-xl font-medium text-text">Latest incidents</h3>
           <p className="mt-1 text-xs text-muted-text">
             Response-time summary for recent reports. Simulations are labelled and included in aggregate incident metrics.
           </p>

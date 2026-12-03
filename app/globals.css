@@ -15,8 +15,9 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-plus-jakarta-sans);
+  --font-sans: var(--font-plus-jakarta-sans);
+  --font-serif: var(--font-playfair-display);
+  --font-heading: var(--font-playfair-display);
   --font-mono: var(--font-jetbrains-mono);
   --color-clinical-sky: var(--clinical-sky);
   --color-sidebar-ring: var(--ring);
@@ -58,17 +59,17 @@
 }
 
 :root {
-  --background: #f8fafc;
+  --background: #faf7f2;
   --surface: #ffffff;
-  --border: rgb(226 232 240 / 80%);
-  --text: #172b35;
-  --muted-text: #64748b;
-  --primary: #0f766e;
-  --primary-soft: #e7f4f2;
-  --clinical-sky: #0284c7;
-  --danger: #e11d48;
-  --warning: #d97706;
-  --success: #0f766e;
+  --border: rgb(214 205 194 / 78%);
+  --text: #141413;
+  --muted-text: #706a62;
+  --primary: #141413;
+  --primary-soft: #fde8df;
+  --clinical-sky: #5f7a61;
+  --danger: #d64545;
+  --warning: #e0a030;
+  --success: #5f7a61;
   --primary-foreground: #ffffff;
   --card: var(--surface);
   --card-foreground: var(--text);
@@ -76,11 +77,16 @@
   --popover-foreground: var(--text);
   --muted-foreground: var(--muted-text);
   --input: var(--border);
-  --ring: #5aa9a2;
+  --ring: #c86d51;
   --radius: 1rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 4%);
-  --shadow-card-hover: 0 3px 8px rgb(15 23 42 / 5%), 0 14px 32px rgb(15 23 42 / 9%);
-  --shadow-float: 0 18px 48px rgb(15 23 42 / 14%);
+  --shadow-card: 0 8px 30px rgb(20 20 19 / 4%);
+  --shadow-card-hover: 0 14px 36px rgb(20 20 19 / 8%);
+  --shadow-float: 0 20px 50px rgb(20 20 19 / 14%);
+  --color-chart-1: #141413;
+  --color-chart-2: #c86d51;
+  --color-chart-3: #5f7a61;
+  --color-chart-4: #d97706;
+  --color-chart-5: #e11d48;
 }
 
 @layer base {
@@ -90,7 +96,12 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), sans-serif;
+    background-image:
+      radial-gradient(ellipse at 12% 8%, rgb(253 232 223 / 62%), transparent 34rem),
+      radial-gradient(ellipse at 88% 18%, rgb(235 244 223 / 72%), transparent 38rem),
+      radial-gradient(ellipse at 52% 72%, rgb(253 232 223 / 28%), transparent 42rem);
+    background-attachment: fixed;
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
   }
 
   html {
@@ -104,8 +115,65 @@
   h5,
   h6,
   .font-heading {
-    font-family: var(--font-plus-jakarta-sans), sans-serif;
+    font-family: var(--font-playfair-display), Georgia, serif;
   }
+}
+
+.surface-charcoal {
+  border-radius: 1.5rem;
+  background-color: #141413;
+  color: #faf7f2;
+  box-shadow: 0 20px 50px rgb(20 20 19 / 14%);
+}
+
+.surface-peach {
+  border: 1px solid #f3d2c4;
+  border-radius: 1.5rem;
+  background-color: #fde8df;
+  color: #141413;
+}
+
+.surface-editorial {
+  border: 1px solid rgb(231 229 228 / 80%);
+  border-radius: 1.5rem;
+  background-color: rgb(255 255 255 / 85%);
+  color: #141413;
+  box-shadow: 0 8px 30px rgb(20 20 19 / 4%);
+  backdrop-filter: blur(12px);
+}
+
+.app-content :is(article, section)[class*="rounded-2xl"][class*="bg-white"] {
+  border-color: rgb(231 229 228 / 80%);
+  border-radius: 1.5rem;
+  background-color: rgb(255 255 255 / 85%);
+  box-shadow: 0 8px 30px rgb(20 20 19 / 4%);
+  backdrop-filter: blur(12px);
+}
+
+.btn-pill-charcoal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #141413;
+  padding: 0.75rem 1.5rem;
+  color: #faf7f2;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 150ms ease;
+}
+
+.btn-pill-charcoal:hover {
+  background-color: #292927;
+}
+
+.btn-pill-charcoal:active {
+  transform: scale(0.98);
+}
+
+.btn-pill-charcoal:focus-visible {
+  outline: 2px solid #c86d51;
+  outline-offset: 3px;
 }
 
 @keyframes fadeSlideUp {

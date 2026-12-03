@@ -62,7 +62,7 @@ export function OfficerQueueActions({ entries, patientById, officerId }) {
         </p>
         <form action={callAction}>
           <button
-            className="min-h-12 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+            className="btn-pill-charcoal min-h-12 px-5 text-sm disabled:opacity-60"
             disabled={calling || waiting.length === 0}
             type="submit"
           >
@@ -81,8 +81,8 @@ export function OfficerQueueActions({ entries, patientById, officerId }) {
           ["Now serving", serving],
           ["Completed", completed],
         ].map(([title, list]) => (
-          <section className="rounded-2xl border border-border bg-white p-5 shadow-card" key={title}>
-            <h2 className="text-base font-semibold text-text">{title}</h2>
+          <section className="surface-editorial h-full p-5" key={title}>
+            <h2 className="font-serif text-xl font-medium text-text">{title}</h2>
             {!list.length ? (
               <p className="mt-6 text-sm text-muted-text">No entries in this section.</p>
             ) : (

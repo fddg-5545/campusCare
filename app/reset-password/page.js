@@ -48,7 +48,7 @@ async function ResetPasswordContent() {
               : "This reset link has expired or has already been used. Request a new link to continue."}
           </p>
           <Link
-            className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#1f9d74] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#187f5e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f9d74]"
+            className="btn-pill-charcoal min-h-12 w-full"
             href="/forgot-password"
           >
             Request a new reset link

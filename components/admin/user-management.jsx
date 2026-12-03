@@ -139,7 +139,7 @@ function OfficerProfileEditor({ user, departments, officer }) {
         />
       </label>
       <button
-        className="min-h-11 self-end rounded-lg bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:opacity-50"
+        className="btn-pill-charcoal min-h-11 self-end px-4 text-xs disabled:opacity-50"
         disabled={pending || !departments.length}
         type="submit"
       >

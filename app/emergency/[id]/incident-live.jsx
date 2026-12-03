@@ -61,7 +61,7 @@ export function IncidentRealtime({ incidentId, reporterId, children }) {
 
   return (
     <>
-      <div className="mb-3 flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#b8adad] bg-white px-4 py-2">
+      <div className="mb-3 flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-stone-300 bg-white/90 px-4 py-2">
         <p aria-live="polite" className="inline-flex items-center gap-2 text-sm font-semibold text-[#302a2a]" role="status">
           <Radio aria-hidden="true" className={connected ? "text-[#1f805f]" : "text-[#756b6b]"} size={17} />
           {connected ? "Live status updates" : "Live updates reconnecting"}
@@ -69,7 +69,7 @@ export function IncidentRealtime({ incidentId, reporterId, children }) {
         {!connected ? (
           <button
             aria-label="Refresh incident status"
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#8f8484] px-3 text-xs font-bold text-[#302a2a] hover:bg-[#f5f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-xs font-bold text-[#302a2a] hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
             onClick={() => router.refresh()}
             type="button"
           >
@@ -177,7 +177,7 @@ export function IncidentSlaCountdown({
   const overdue = countdown && countdown.remainingSeconds === 0;
 
   return (
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700 bg-slate-900 px-4 py-4 text-white">
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-700 bg-[#141413] px-4 py-4 text-white">
       <div>
         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
           Responder acknowledgement SLA

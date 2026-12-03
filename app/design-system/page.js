@@ -23,16 +23,16 @@ import { StatCard } from "@/components/ui-custom/stat-card";
 import { StatusChip } from "@/components/ui-custom/status-chip";
 
 const colorTokens = [
-  { name: "Background", token: "--background", value: "#F3FAF7" },
+  { name: "Background", token: "--background", value: "#FAF7F2" },
   { name: "Surface", token: "--surface", value: "#FFFFFF" },
-  { name: "Border", token: "--border", value: "#E2EBE7" },
-  { name: "Text", token: "--text", value: "#20332E" },
-  { name: "Muted text", token: "--muted-text", value: "#71817B" },
-  { name: "Primary", token: "--primary", value: "#1F9D74" },
-  { name: "Primary soft", token: "--primary-soft", value: "#E6F5EF" },
+  { name: "Border", token: "--border", value: "#D6CDC2" },
+  { name: "Text", token: "--text", value: "#141413" },
+  { name: "Muted text", token: "--muted-text", value: "#706A62" },
+  { name: "Primary", token: "--primary", value: "#141413" },
+  { name: "Primary soft", token: "--primary-soft", value: "#FDE8DF" },
   { name: "Danger", token: "--danger", value: "#D64545" },
   { name: "Warning", token: "--warning", value: "#E0A030" },
-  { name: "Success", token: "--success", value: "#1F9D74" },
+  { name: "Success", token: "--success", value: "#5F7A61" },
 ];
 
 const appointmentStatuses = [
@@ -74,10 +74,10 @@ function TokenSwatch({ name, token, value }) {
 export default function DesignSystemPage() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border bg-surface/90">
+      <div className="border-b border-border bg-[#FAF7F2]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="/design-system" className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-white">
+            <span className="grid size-9 place-items-center rounded-full bg-[#141413] text-[#FAF7F2]">
               <HeartHandshake aria-hidden="true" size={19} strokeWidth={1.8} />
             </span>
             <span className="text-sm font-semibold tracking-tight text-text">
@@ -105,7 +105,7 @@ export default function DesignSystemPage() {
           actions={
             <a
               href="#shared-components"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-auto"
+              className="btn-pill-charcoal h-12 w-full gap-2 sm:w-auto"
             >
               Explore components
               <ArrowUpRight aria-hidden="true" size={16} />
@@ -117,14 +117,14 @@ export default function DesignSystemPage() {
           <SectionHeader
             eyebrow="01 · Color"
             title="Quiet neutrals, one clear accent"
-            description="Mint marks the primary path. Urgency colors remain reserved for time-sensitive response states."
+            description="Warm charcoal, peach and sage shape the everyday interface; urgency colors stay reserved for time-sensitive response states."
           />
           <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
             {colorTokens.map((token) => (
               <TokenSwatch key={token.token} {...token} />
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
+          <div className="surface-editorial mt-4 flex flex-wrap items-center gap-3 p-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#fdecec] px-3 py-2 text-xs font-semibold text-danger">
               <Activity aria-hidden="true" size={15} />
               Urgent response only
@@ -138,7 +138,7 @@ export default function DesignSystemPage() {
               Confirmed
             </span>
             <span className="ml-auto text-xs text-muted-text">
-              No gradients · no extra accent colors
+              Warm editorial palette · urgency colors reserved
             </span>
           </div>
         </section>
@@ -150,12 +150,12 @@ export default function DesignSystemPage() {
             description="Rounded surfaces and restrained shadows keep each screen calm without obscuring hierarchy."
           />
           <div className="mt-5 grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
-            <Card className="rounded-2xl border-border bg-surface shadow-card">
+            <Card className="surface-editorial">
               <CardContent className="flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="text-xs font-semibold text-text">Card surface</p>
                   <p className="mt-2 text-xs text-muted-text">
-                    Radius 16px · 1px soft border · shadow-card
+                    Radius 24px · 1px soft border · charcoal shadow
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -164,14 +164,14 @@ export default function DesignSystemPage() {
                   </Badge>
                   <Button
                     variant="outline"
-                    className="h-9 rounded-xl border-border"
+                    className="btn-pill-charcoal h-9 px-4"
                   >
                     View details
                   </Button>
                 </div>
               </CardContent>
             </Card>
-            <div className="flex min-h-28 items-center rounded-2xl border border-border bg-surface p-5">
+            <div className="surface-editorial flex min-h-28 items-center p-5">
               <FloatingChip
                 icon={CalendarDays}
                 title="Next available"
@@ -180,16 +180,16 @@ export default function DesignSystemPage() {
             </div>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-surface p-5 shadow-card">
+            <div className="surface-editorial p-5">
               <p className="text-xs font-semibold text-text">Shadow card</p>
               <p className="mt-2 text-xs text-muted-text">
-                0 2px 10px · 5% warm green
+                0 8px 30px · 4% charcoal
               </p>
             </div>
-            <div className="rounded-2xl border border-border bg-surface p-5 shadow-float">
+            <div className="surface-charcoal p-5">
               <p className="text-xs font-semibold text-text">Shadow float</p>
               <p className="mt-2 text-xs text-muted-text">
-                0 14px 36px · 13% warm green
+                0 20px 50px · 14% charcoal
               </p>
             </div>
           </div>
@@ -198,19 +198,19 @@ export default function DesignSystemPage() {
         <section className="mt-12">
           <SectionHeader
             eyebrow="03 · Typography"
-            title="Plus Jakarta Sans"
-            description="Friendly and legible, with a compact type scale and strong contrast for quick scanning."
+            title="Playfair Display + Plus Jakarta Sans"
+            description="Editorial serif headings pair with a legible sans-serif body for clear, confident scanning."
           />
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-border bg-surface p-5">
               <p className="text-xs font-semibold text-muted-text">Display · 36</p>
-              <p className="mt-3 text-3xl font-semibold tracking-tight text-text">
+              <p className="mt-3 font-serif text-3xl font-semibold tracking-tight text-text">
                 Campus health
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-surface p-5">
               <p className="text-xs font-semibold text-muted-text">Section · 20</p>
-              <p className="mt-3 text-xl font-semibold text-text">
+              <p className="mt-3 font-serif text-xl font-semibold text-text">
                 Today&apos;s availability
               </p>
             </div>
@@ -296,8 +296,7 @@ export default function DesignSystemPage() {
                 description="A concise heading can orient a whole screen without adding visual weight."
                 action={
                   <Button
-                    variant="outline"
-                    className="h-10 rounded-xl border-border"
+                    className="btn-pill-charcoal h-10 px-4"
                   >
                     View queue
                   </Button>
@@ -314,13 +313,13 @@ export default function DesignSystemPage() {
                     />
                     <Input
                       id="design-search"
-                      className="h-11 rounded-xl border-border pl-9"
+                      className="h-11 rounded-full border-border bg-white/80 pl-9"
                       placeholder="Search services or buildings"
                     />
                   </div>
                 </div>
                 <div className="flex items-end">
-                  <Button className="h-11 w-full rounded-xl sm:w-auto">
+                  <Button className="btn-pill-charcoal h-11 w-full sm:w-auto">
                     Search
                   </Button>
                 </div>
@@ -342,8 +341,7 @@ export default function DesignSystemPage() {
               description="When a campus service is booked, its time and location will appear here."
               action={
                 <Button
-                  variant="outline"
-                  className="h-10 rounded-xl border-border"
+                  className="btn-pill-charcoal h-10 px-4"
                 >
                   Browse availability
                 </Button>

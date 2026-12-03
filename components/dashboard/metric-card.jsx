@@ -7,7 +7,7 @@ export function DashboardMetric({ icon: Icon, label, value, helper, tone = "mint
         : "bg-primary-soft text-primary";
 
   return (
-    <article className="rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5">
+    <article className="surface-editorial h-full p-4 sm:p-5">
       <span className={`grid size-10 place-items-center rounded-xl ${iconClass}`}>
         <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
       </span>

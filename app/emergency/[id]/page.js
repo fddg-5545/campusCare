@@ -24,13 +24,13 @@ const statusLabels = {
 };
 
 const statusBadgeClasses = {
-  reported: "border-rose-600 bg-rose-50 text-rose-800",
-  escalated: "border-rose-600 bg-rose-50 text-rose-800",
+  reported: "border-[#D64545] bg-[#FFF1EF] text-[#8F3333]",
+  escalated: "border-[#D64545] bg-[#FFF1EF] text-[#8F3333]",
   acknowledged: "border-amber-600 bg-amber-50 text-amber-900",
-  en_route: "border-sky-600 bg-sky-50 text-sky-900",
-  on_scene: "border-teal-700 bg-teal-700 text-white",
-  resolved: "border-emerald-700 bg-emerald-50 text-emerald-900",
-  cancelled: "border-slate-300 bg-slate-100 text-slate-700",
+  en_route: "border-[#C86D51] bg-[#FDE8DF] text-[#784332]",
+  on_scene: "border-[#141413] bg-[#141413] text-white",
+  resolved: "border-[#5F7A61] bg-[#EBF4DF] text-[#36553A]",
+  cancelled: "border-stone-300 bg-stone-100 text-stone-700",
 };
 
 const incidentTypeLabels = {
@@ -41,21 +41,21 @@ const incidentTypeLabels = {
 };
 
 const timelineStepColors = {
-  reported: "border-rose-600 bg-rose-600",
+  reported: "border-[#D64545] bg-[#D64545]",
   escalated: "border-amber-500 bg-amber-500",
   acknowledged: "border-amber-500 bg-amber-500",
-  en_route: "border-sky-600 bg-sky-600",
-  on_scene: "border-teal-700 bg-teal-700",
-  resolved: "border-emerald-600 bg-emerald-600",
+  en_route: "border-[#C86D51] bg-[#C86D51]",
+  on_scene: "border-[#141413] bg-[#141413]",
+  resolved: "border-[#5F7A61] bg-[#5F7A61]",
 };
 
 const timelineConnectorColors = {
-  reported: "border-rose-300",
+  reported: "border-[#D64545]/40",
   escalated: "border-amber-300",
   acknowledged: "border-amber-300",
-  en_route: "border-sky-300",
-  on_scene: "border-teal-300",
-  resolved: "border-emerald-300",
+  en_route: "border-[#C86D51]/50",
+  on_scene: "border-[#141413]/50",
+  resolved: "border-[#5F7A61]/50",
 };
 
 function getTimelineStepColor(status, occurred) {
@@ -227,7 +227,7 @@ async function IncidentNotificationContent({ params }) {
     incident.reportedAt;
 
   const content = (
-    <main className="mx-auto max-w-3xl rounded-3xl bg-[#0F172A] px-4 py-4 pb-8 text-[#211d1d] sm:px-6">
+    <main className="mx-auto max-w-3xl rounded-3xl bg-[#141413] px-4 py-4 pb-8 text-[#211d1d] sm:px-6">
       <Link
         className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         href={backHref}
@@ -238,14 +238,14 @@ async function IncidentNotificationContent({ params }) {
 
       {["reported", "escalated"].includes(incident.status) ? (
         <div
-          className="mt-3 flex items-start gap-3 rounded-2xl border border-rose-300/30 bg-gradient-to-r from-[#881337] to-[#E11D48] p-4 text-white shadow-[0_16px_44px_rgba(225,29,72,0.2)] sm:p-5"
+          className="mt-3 flex items-start gap-3 rounded-2xl border border-[#D64545] bg-[#D64545] p-4 text-white shadow-[0_16px_44px_rgba(214,69,69,0.2)] sm:p-5"
           role="status"
         >
           <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-xl bg-white/15">
             <ShieldAlert aria-hidden="true" className="live-beacon" size={19} />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-rose-100">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/85">
               Emergency response active
             </p>
             <p className="mt-1 text-sm font-semibold">
@@ -257,7 +257,7 @@ async function IncidentNotificationContent({ params }) {
         </div>
       ) : null}
 
-      <section className="mt-3 rounded-2xl border border-slate-200 border-l-4 border-l-danger bg-white p-5 shadow-card sm:p-7">
+      <section className="surface-editorial mt-3 border-l-4 border-l-danger p-5 sm:p-7">
         <div className="flex items-start gap-4">
           <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-white ${["reported", "escalated"].includes(incident.status) ? "live-beacon bg-danger" : "bg-slate-800"}`}>
             <ShieldAlert aria-hidden="true" size={23} />
@@ -266,7 +266,7 @@ async function IncidentNotificationContent({ params }) {
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-danger">
               Campus response coordination
             </p>
-            <h1 className="mt-1 text-xl font-extrabold tracking-tight text-[#211d1d] sm:text-2xl">
+            <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-[#211d1d] sm:text-3xl">
               Incident status
             </h1>
             <p className="mt-2 text-sm leading-6 text-[#4c4444]">

@@ -13,18 +13,18 @@ async function QueueBoardContent() {
     .order("token_number", { ascending: true });
 
   return (
-    <main className="min-h-screen bg-[#0b1720] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-transparent px-4 py-8 text-[#141413] sm:px-6 sm:py-12">
       <div className="animate-fade-slide-up mx-auto max-w-7xl">
-      <header className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+      <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#38b2a7]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5F7A61]">
             Campus Health Centre
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#141413] sm:text-5xl">
             Live OPD queue
           </h1>
         </div>
-        <p className="text-sm text-slate-400">Today&apos;s public waiting-room display</p>
+        <p className="text-sm text-stone-600">Today&apos;s public waiting-room display</p>
       </header>
       <div className="mt-7">
         <QueueBoardLive
@@ -32,7 +32,7 @@ async function QueueBoardContent() {
           initialError={error ? "The current queue could not be loaded." : null}
         />
       </div>
-      <footer className="mt-10 border-t border-white/10 pt-5 text-xs text-slate-500">
+      <footer className="mt-10 border-t border-stone-200/80 pt-5 text-xs text-stone-500">
         CampusCare · Live service coordination display
       </footer>
       </div>
@@ -43,8 +43,8 @@ async function QueueBoardContent() {
 export default function QueueBoardPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen bg-[#0b1720] px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mx-auto h-80 max-w-7xl animate-pulse rounded-3xl border border-white/10 bg-[#111f29]" />
+      <main className="min-h-screen bg-transparent px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mx-auto h-80 max-w-7xl animate-pulse rounded-3xl border border-stone-200/80 bg-white/80" />
       </main>
     }>
       <QueueBoardContent />

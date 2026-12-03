@@ -85,7 +85,7 @@ function IncidentCard({
     <li
       className={`rounded-2xl border-2 p-5 shadow-card sm:p-6 ${
         urgent
-          ? "border-[#E11D48] bg-gradient-to-br from-slate-950 via-slate-950 to-rose-950 text-white shadow-[0_18px_48px_rgba(225,29,72,0.18)]"
+          ? "border-[#D64545] bg-[#141413] text-white shadow-[0_18px_48px_rgba(214,69,69,0.18)]"
           : "border-border bg-white text-text"
       }`}
     >
@@ -101,7 +101,7 @@ function IncidentCard({
             {urgent ? (
               <span
                 aria-label="New assignment awaiting acknowledgement"
-                className="live-beacon size-3 rounded-full bg-[#E11D48]"
+                className="live-beacon size-3 rounded-full bg-[#D64545]"
                 role="img"
               />
             ) : null}
@@ -122,7 +122,7 @@ function IncidentCard({
           ) : null}
           <span
             className={`inline-flex min-h-8 items-center rounded-full px-3 text-xs font-bold ${
-              urgent ? "border border-rose-300/30 bg-[#E11D48] text-white" : "bg-primary-soft text-primary"
+              urgent ? "border border-[#D64545] bg-[#D64545] text-white" : "bg-primary-soft text-primary"
             }`}
           >
             {incidentStatusLabels[incident.status] ?? incident.status}
@@ -359,7 +359,7 @@ async function ResponderDashboard() {
         {newAlerts.length ? (
           <section
             aria-label="Urgent emergency response alerts"
-            className="mb-5 flex flex-col gap-4 rounded-2xl border border-rose-300/50 bg-gradient-to-r from-[#881337] via-[#BE123C] to-[#E11D48] p-5 text-white shadow-[0_16px_44px_rgba(225,29,72,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            className="mb-5 flex flex-col gap-4 rounded-2xl border border-[#D64545] bg-[#D64545] p-5 text-white shadow-[0_16px_44px_rgba(214,69,69,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
             role="status"
           >
             <div className="flex items-start gap-3">
@@ -420,8 +420,8 @@ async function ResponderDashboard() {
           />
         </section>
 
-        <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.7fr)]">
-          <div className="space-y-6">
+        <div className="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
             <ResponderIncidentTabs
               activeCount={incidents.length}
               activeContent={
@@ -532,7 +532,7 @@ async function ResponderDashboard() {
             />
           </div>
 
-          <aside className="space-y-5">
+          <aside className="flex flex-col gap-5 lg:col-span-4">
             <ResponderDutyControl
               defaultShiftEnd={shiftEndDefault}
               isOnDuty={duty.is_on_duty}
@@ -541,7 +541,7 @@ async function ResponderDashboard() {
               shiftEndAt={duty.shift_end_at}
             />
             <section
-              className="rounded-2xl border border-border bg-white p-5 shadow-card"
+              className="surface-editorial p-5"
               id="support"
             >
               <h2 className="text-base font-semibold text-text">
@@ -563,7 +563,7 @@ async function ResponderDashboard() {
                 Incident locations and coordination notes are shown without clinical records.
               </p>
             </section>
-            <section className="rounded-2xl border border-border bg-white p-5 shadow-card">
+            <section className="surface-editorial p-5">
               <h2 className="text-base font-semibold text-text">Recent notifications</h2>
               {!notificationResult.data?.length ? (
                 <p className="mt-3 text-xs text-muted-text">No recent notifications.</p>

@@ -62,7 +62,7 @@ export function AppointmentActions({
           <form action={checkInFormAction}>
             <input name="appointmentId" type="hidden" value={appointmentId} />
             <button
-              className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-pill-charcoal min-h-11 px-4 text-xs disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!canCheckIn || checkingIn}
               type="submit"
             >

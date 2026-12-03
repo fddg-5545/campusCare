@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { LoginForm } from "@/components/auth/auth-forms";
+import showcaseImage from "@/images/campus-clinic-lounge.png";
 
 export const metadata = {
   title: "Sign in | CampusCare",
@@ -23,19 +24,21 @@ export default function LoginPage({ searchParams }) {
     <AuthLayout
       description="Sign in to manage campus appointments and service updates."
       eyebrow="Welcome back"
+      showcaseImage={showcaseImage}
+      showcaseImageAlt="A quiet campus clinic lounge"
       title="Sign in to CampusCare"
       footer={
         <>
           New to CampusCare?{" "}
           <Link
-            className="font-semibold text-[#1f9d74] hover:text-[#187f5e]"
+            className="font-semibold text-[#C86D51] hover:text-[#141413]"
             href="/register"
           >
             Create an account
           </Link>
           {" · "}
           <Link
-            className="font-semibold text-[#1f9d74] hover:text-[#187f5e]"
+            className="font-semibold text-[#C86D51] hover:text-[#141413]"
             href="/demo"
           >
             Try a demo account

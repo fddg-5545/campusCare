@@ -69,7 +69,7 @@ function AppointmentList({
         const patient = patientById[appointment.patient_id];
         return (
           <li
-            className="rounded-2xl border border-border bg-white p-4 shadow-card sm:p-5"
+            className="surface-editorial p-4 sm:p-5"
             key={appointment.id}
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -295,8 +295,8 @@ async function OfficerDashboard() {
         />
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(19rem,0.8fr)]">
-        <div className="space-y-6">
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
           <section aria-labelledby="daily-schedule-heading" id="appointments">
             <div className="mb-3">
               <h2 className="text-base font-semibold text-text" id="daily-schedule-heading">
@@ -345,10 +345,10 @@ async function OfficerDashboard() {
           </section>
         </div>
 
-        <aside className="space-y-6">
+        <aside className="flex flex-col gap-6 lg:col-span-5">
           <section
             aria-labelledby="availability-heading"
-            className="rounded-2xl border border-border bg-white p-5 shadow-card"
+            className="surface-peach h-full p-5"
             id="schedule"
           >
             <div className="flex items-start gap-3">
@@ -416,7 +416,7 @@ async function OfficerDashboard() {
 
           <section
             aria-labelledby="officer-notifications-heading"
-            className="rounded-2xl border border-border bg-white p-5 shadow-card"
+          className="surface-editorial p-5"
           >
             <h2 className="text-base font-semibold text-text" id="officer-notifications-heading">
               Recent notifications

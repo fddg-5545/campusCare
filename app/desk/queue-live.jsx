@@ -78,7 +78,7 @@ export function CheckInAction({ appointmentId }) {
     <form action={formAction} className="flex flex-wrap items-center gap-2">
       <input name="appointmentId" type="hidden" value={appointmentId} />
       <button
-        className="min-h-11 rounded-xl bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+        className="btn-pill-charcoal min-h-11 px-4 text-xs disabled:opacity-60"
         disabled={pending}
         type="submit"
       >
@@ -131,7 +131,7 @@ export function QueueEntryActions({ entryId, status }) {
             <input name="entryId" type="hidden" value={entryId} />
             <input name="targetStatus" type="hidden" value={nextStatus} />
             <button
-              className="min-h-11 rounded-xl bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+              className="btn-pill-charcoal min-h-11 px-4 text-xs disabled:opacity-60"
               disabled={statusPending}
               type="submit"
             >
@@ -257,7 +257,7 @@ export function CallNextAction({ officerId }) {
     <form action={formAction}>
       <input name="officerId" type="hidden" value={officerId} />
       <button
-        className="min-h-11 rounded-xl bg-primary px-4 text-xs font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+        className="btn-pill-charcoal min-h-11 px-4 text-xs disabled:opacity-60"
         disabled={pending}
         type="submit"
       >

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { RegistrationForm } from "@/components/auth/auth-forms";
+import showcaseImage from "@/images/campus-coordination-desk.png";
 
 export const metadata = {
   title: "Create an account | CampusCare",
@@ -12,12 +13,14 @@ export default function RegisterPage() {
     <AuthLayout
       description="Use your campus details to create a secure student or staff account."
       eyebrow="Campus access"
+      showcaseImage={showcaseImage}
+      showcaseImageAlt="Campus health coordination desk"
       title="Create your account"
       footer={
         <>
           Already registered?{" "}
           <Link
-            className="font-semibold text-[#1f9d74] hover:text-[#187f5e]"
+            className="font-semibold text-[#C86D51] hover:text-[#141413]"
             href="/login"
           >
             Sign in
