@@ -13,7 +13,7 @@ export function AvailabilityForm() {
   }, [router, state]);
 
   return (
-    <form action={formAction} className="grid gap-3 sm:grid-cols-[1fr_10rem_auto]">
+    <form action={formAction} className="grid min-w-0 gap-3">
       <label className="grid gap-1.5 text-xs font-medium text-text">
         Start time
         <input
@@ -37,17 +37,17 @@ export function AvailabilityForm() {
         </select>
       </label>
       <button
-        className="mt-auto min-h-12 rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
+        className="min-h-12 w-full rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
         disabled={pending}
         type="submit"
       >
         {pending ? "Saving..." : "Add availability"}
       </button>
       {state?.error ? (
-        <p className="text-xs text-danger sm:col-span-3" role="alert">{state.error}</p>
+        <p className="text-xs text-danger" role="alert">{state.error}</p>
       ) : null}
       {state?.success ? (
-        <p className="text-xs text-primary sm:col-span-3" role="status">{state.success}</p>
+        <p className="text-xs text-primary" role="status">{state.success}</p>
       ) : null}
     </form>
   );

@@ -6,6 +6,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   Legend,
   Line,
   LineChart,
@@ -42,6 +43,12 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
   const locationData = analytics.incidents_by_location ?? [];
   const hourData = analytics.incidents_by_hour ?? [];
   const incidentTypes = analytics.incident_types ?? [];
+  const incidentTypeColors = {
+    fire_related: "#8a6b3f",
+    injury: "#397d80",
+    medical: "#1f9d74",
+    other: "#65756f",
+  };
   const waitByDay = (analytics.average_opd_wait_by_day ?? []).map((row) => ({
     day: row.day,
     minutes: row.minutes,
@@ -108,7 +115,14 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
         <ChartCard title="Incident types" description="Distribution of reported incident categories">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={incidentTypes} dataKey="count" nameKey="name" innerRadius={58} outerRadius={96} fill="#1F9D74" />
+              <Pie data={incidentTypes} dataKey="count" nameKey="name" innerRadius={58} outerRadius={96}>
+                {incidentTypes.map((incidentType) => (
+                  <Cell
+                    fill={incidentTypeColors[incidentType.name] ?? "#65756f"}
+                    key={incidentType.name}
+                  />
+                ))}
+              </Pie>
               <Tooltip contentStyle={tooltipStyle} />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
             </PieChart>

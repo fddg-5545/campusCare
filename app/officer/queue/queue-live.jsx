@@ -63,11 +63,14 @@ export function OfficerQueueActions({ entries, patientById, officerId }) {
         <form action={callAction}>
           <button
             className="min-h-12 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[#187f5e] disabled:opacity-60"
-            disabled={calling}
+            disabled={calling || waiting.length === 0}
             type="submit"
           >
             {calling ? "Calling..." : "Call next patient"}
           </button>
+          {waiting.length === 0 ? (
+            <p className="mt-2 text-xs text-muted-text">No patients waiting in queue</p>
+          ) : null}
         </form>
       </div>
       {callState?.error ? <p className="text-sm text-danger" role="alert">{callState.error}</p> : null}

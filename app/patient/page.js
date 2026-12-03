@@ -383,7 +383,7 @@ async function PatientDashboard() {
     .select("id, title, body, read_at, created_at")
     .eq("user_id", profile.id)
     .order("created_at", { ascending: false })
-    .limit(5);
+    .limit(3);
   const unreadCountQuery = supabase
     .from("notifications")
     .select("id", { count: "exact", head: true })
@@ -611,9 +611,12 @@ async function PatientDashboard() {
                 </h2>
                 <p className="mt-1 text-xs text-muted-text">Recent service updates</p>
               </div>
-              <span className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary">
-                <Bell aria-hidden="true" size={17} />
-              </span>
+              <Link
+                className="inline-flex min-h-10 shrink-0 items-center rounded-lg px-3 text-xs font-semibold text-primary hover:bg-primary-soft"
+                href="/notifications"
+              >
+                View all
+              </Link>
             </div>
             <PatientNotifications
               error={Boolean(notificationsError)}

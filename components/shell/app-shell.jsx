@@ -124,14 +124,14 @@ function SidebarContent({
 }) {
   return (
     <div className="flex h-full flex-col bg-white">
-      <div className={`flex h-[76px] items-center border-b border-border ${collapsed ? "justify-center px-3" : "justify-between px-5"}`}>
+      <div className={`flex h-[76px] items-center border-b border-border ${collapsed ? "flex-col justify-center gap-1 px-2" : "justify-between px-5"}`}>
         <Link
           aria-label="CampusCare home"
           className="flex min-w-0 items-center gap-3"
           href={`/${role === "medical_officer" ? "officer" : role === "opd_desk" ? "desk" : role}`}
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white">
-            <HeartPulse aria-hidden="true" size={21} strokeWidth={2} />
+          <span className={`grid shrink-0 place-items-center rounded-xl bg-primary text-white ${collapsed ? "size-8" : "size-10"}`}>
+            <HeartPulse aria-hidden="true" size={collapsed ? 17 : 21} strokeWidth={2} />
           </span>
           {!collapsed ? (
             <span className="min-w-0">
@@ -143,7 +143,7 @@ function SidebarContent({
         {onCollapse ? (
           <button
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-text hover:bg-[#f4f8f6] hover:text-text"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border text-muted-text hover:bg-[#f4f8f6] hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             onClick={onCollapse}
             type="button"
           >

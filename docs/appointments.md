@@ -21,6 +21,10 @@ Generated slots use the Asia/Kolkata campus timezone and are created in a
 four-week window. Blocking a day removes only unbooked slots; existing
 appointments remain unchanged.
 
+OPD desk staff can check in any booked appointment scheduled for the current
+campus day, regardless of its appointment time or reason category. Patient
+self-check-in continues to use the configured check-in window.
+
 The Supabase SQL tests, including row-locking and cutoff enforcement, require a
 local database. They are deferred when Docker is unavailable; JavaScript unit
 tests do not substitute for those database checks.

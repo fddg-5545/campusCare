@@ -75,7 +75,19 @@ export function ResponderRealtime({ userId, children }) {
       .on(
         "postgres_changes",
         {
-          event: "*",
+          event: "INSERT",
+          schema: "public",
+          table: "incidents",
+          filter: `assigned_to=eq.${userId}`,
+        },
+        () => {
+          if (active) router.refresh();
+        },
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
           schema: "public",
           table: "incidents",
           filter: `assigned_to=eq.${userId}`,

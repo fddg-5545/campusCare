@@ -13,13 +13,23 @@ import {
 } from "./incident-live";
 
 const statusLabels = {
-  reported: "Reported",
+  reported: "Open",
   acknowledged: "Acknowledged",
   en_route: "En route",
   on_scene: "On scene",
   resolved: "Resolved",
   escalated: "Escalated",
-  cancelled: "Cancelled as false alarm",
+  cancelled: "Cancelled",
+};
+
+const statusBadgeClasses = {
+  reported: "border-[#d64545] bg-[#fff0ef] text-[#9f2929]",
+  escalated: "border-[#d64545] bg-[#fff0ef] text-[#9f2929]",
+  acknowledged: "border-[#e0a030] bg-[#fff6e5] text-[#7b5400]",
+  en_route: "border-[#397d80] bg-[#edf6f5] text-[#245e61]",
+  on_scene: "border-[#425d56] bg-[#425d56] text-white",
+  resolved: "border-[#1f9d74] bg-[#e6f5ef] text-[#17694f]",
+  cancelled: "border-[#d7d0d0] bg-[#f3f1f1] text-[#655d5d]",
 };
 
 const incidentTypeLabels = {
@@ -209,7 +219,7 @@ async function IncidentNotificationContent({ params }) {
             <p className="mt-2 text-sm leading-6 text-[#4c4444]">
               Follow response updates for this report. CampusCare coordinates response and does not provide clinical guidance.
             </p>
-            {incident.isSimulated ? (
+            {incident.isSimulated === true ? (
               <p className="mt-3 inline-flex rounded-lg border border-[#b8dfd0] bg-[#e6f5ef] px-3 py-2 text-sm font-bold text-[#17694f]">
                 SIMULATED INCIDENT — Demo only, not a real emergency report.
               </p>
@@ -220,7 +230,7 @@ async function IncidentNotificationContent({ params }) {
         <dl className="mt-6 grid gap-4 border-t border-[#ded7d7] pt-5 sm:grid-cols-2">
           <div>
             <dt className="text-xs font-medium text-[#5b5252]">Current status</dt>
-            <dd className="mt-1 text-base font-extrabold text-[#211d1d]">
+            <dd className={`mt-2 inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-bold ${statusBadgeClasses[incident.status] ?? "border-[#d7d0d0] bg-[#f3f1f1] text-[#655d5d]"}`}>
               {statusLabels[incident.status] ?? "Status update"}
             </dd>
           </div>

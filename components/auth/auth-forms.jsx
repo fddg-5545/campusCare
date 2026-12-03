@@ -189,6 +189,17 @@ export function LoginForm({ callbackError }) {
 
 export function RegistrationForm() {
   const [state, action] = useActionState(registerAction, initialState);
+  const [values, setValues] = useState({
+    fullName: "",
+    collegeEmail: "",
+    collegeId: "",
+    phone: "",
+    departmentOrHostel: "",
+  });
+  const updateValue = (event) => {
+    const { name, value } = event.currentTarget;
+    setValues((current) => ({ ...current, [name]: value }));
+  };
 
   if (state.success) {
     return (
@@ -222,8 +233,10 @@ export function RegistrationForm() {
           id="fullName"
           maxLength={100}
           name="fullName"
+          onChange={updateValue}
           placeholder="Your name as registered with campus"
           required
+          value={values.fullName}
         />
       </Field>
       <Field
@@ -240,9 +253,11 @@ export function RegistrationForm() {
           className={inputClassName}
           id="collegeEmail"
           name="collegeEmail"
+          onChange={updateValue}
           placeholder="you@college.edu.in"
           required
           type="email"
+          value={values.collegeEmail}
         />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -261,7 +276,9 @@ export function RegistrationForm() {
             id="collegeId"
             maxLength={64}
             name="collegeId"
+            onChange={updateValue}
             required
+            value={values.collegeId}
           />
         </Field>
         <Field error={state.fieldErrors?.phone} id="phone" label="Mobile number">
@@ -272,9 +289,11 @@ export function RegistrationForm() {
             className={inputClassName}
             id="phone"
             name="phone"
+            onChange={updateValue}
             placeholder="+91 98765 43210"
             required
             type="tel"
+            value={values.phone}
           />
         </Field>
       </div>
@@ -295,8 +314,10 @@ export function RegistrationForm() {
           id="departmentOrHostel"
           maxLength={120}
           name="departmentOrHostel"
+          onChange={updateValue}
           placeholder="For example, Computer Science or Hostel Block A"
           required
+          value={values.departmentOrHostel}
         />
       </Field>
       <Field
