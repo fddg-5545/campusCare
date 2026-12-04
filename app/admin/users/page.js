@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { UserManagement } from "@/components/admin/user-management";
+import { getUserSafely } from "@/lib/auth/supabase-auth";
 import { createClient } from "@/lib/supabase/server";
 
 async function AdminUsersContent({ searchParams }) {
@@ -32,6 +33,14 @@ async function AdminUsersContent({ searchParams }) {
   const officerByProfileId = Object.fromEntries(
     (officers ?? []).map((officer) => [officer.profile_id, officer]),
   );
+  let currentUserId = null;
+  if (users?.length) {
+    const { user, error: authError } = await getUserSafely(supabase);
+    if (authError && authError.name !== "AuthSessionMissingError") {
+      throw authError;
+    }
+    currentUserId = user?.id ?? null;
+  }
 
   return (
     <div className="space-y-5">
@@ -56,7 +65,7 @@ async function AdminUsersContent({ searchParams }) {
       {users?.length ? (
         <section className="rounded-2xl border border-border bg-white p-5 shadow-card sm:p-6">
           <UserManagement
-            currentUserId={(await supabase.auth.getUser()).data.user?.id}
+            currentUserId={currentUserId}
             departments={departments ?? []}
             officerByProfileId={officerByProfileId}
             users={users}

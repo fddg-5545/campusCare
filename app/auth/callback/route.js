@@ -5,6 +5,7 @@ import {
 import { lookupProfileByUserId, ProfileLookupError } from "@/lib/auth/profile";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
+import { getUserSafely } from "@/lib/auth/supabase-auth";
 
 function callbackFailure(request, error) {
   const destination = new URL("/login", request.url);
@@ -55,10 +56,7 @@ export async function GET(request) {
     return callbackFailure(request, "callback");
   }
 
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
+  const { user, error: userError } = await getUserSafely(supabase);
 
   if (userError && userError.name !== "AuthSessionMissingError") {
     throw userError;

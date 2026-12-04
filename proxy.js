@@ -6,6 +6,7 @@ import {
   lookupProfileByUserId,
   ProfileLookupError,
 } from "@/lib/auth/profile";
+import { clearStaleSupabaseAuthCookies, getUserSafely } from "@/lib/auth/supabase-auth";
 
 function copyCookies(source, target) {
   source.cookies.getAll().forEach(({ name, value, ...options }) => {
@@ -31,10 +32,20 @@ export async function proxy(request) {
   }
 
   const { supabase, getResponse } = createMiddlewareClient(request);
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
+  const { user, error: userError, staleRefreshToken } =
+    await getUserSafely(supabase);
+
+  if (staleRefreshToken) {
+    const middlewareResponse = getResponse();
+    const cookieNames = clearStaleSupabaseAuthCookies(request.cookies);
+    const response = requiredRole
+      ? NextResponse.redirect(new URL("/login", request.url))
+      : NextResponse.next({ request });
+
+    copyCookies(middlewareResponse, response);
+    clearStaleSupabaseAuthCookies(request.cookies, response.cookies, cookieNames);
+    return response;
+  }
 
   if (userError && userError.name !== "AuthSessionMissingError") {
     console.info(

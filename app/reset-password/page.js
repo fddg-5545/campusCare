@@ -5,6 +5,7 @@ import { ResetPasswordForm } from "@/components/auth/auth-forms";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { connection } from "next/server";
+import { getUserSafely } from "@/lib/auth/supabase-auth";
 
 export const metadata = {
   title: "Choose a new password | CampusCare",
@@ -19,10 +20,7 @@ async function ResetPasswordContent() {
 
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser();
+    const { user, error } = await getUserSafely(supabase);
 
     if (error && error.name !== "AuthSessionMissingError") {
       throw error;
