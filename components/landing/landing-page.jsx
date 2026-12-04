@@ -142,7 +142,7 @@ function SectionHeading({
 }) {
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B8270]">
         {eyebrow}
       </p>
       <h2
@@ -160,9 +160,9 @@ function SectionHeading({
 
 function ServiceCard({ title, description, icon: Icon, tone }) {
   const badgeTone = {
-    teal: "bg-[#FDE8DF] text-[#141413]",
-    sky: "bg-[#EBF4DF] text-[#5F7A61]",
-    amber: "bg-[#FDE8DF] text-[#C86D51]",
+    teal: "bg-[#E8F3EE] text-[#145345]",
+    sky: "bg-[#EDF6F2] text-[#3B8270]",
+    amber: "bg-[#E8F3EE] text-[#3B8270]",
   }[tone];
 
   return (
@@ -193,7 +193,7 @@ function CampusQuickAccess() {
       id="about"
     >
       <div className="relative">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FDE8DF]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8F3EE]">
           Why CampusCare?
         </p>
         <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl" id="why-campuscare-title">
@@ -202,7 +202,7 @@ function CampusQuickAccess() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {pillars.map((pillar) => (
             <div className="flex items-center gap-3 border-t border-white/15 py-4" key={pillar}>
-              <span className="size-2 rounded-full bg-[#FDE8DF]" />
+              <span className="size-2 rounded-full bg-[#E8F3EE]" />
               <p className="text-base font-medium text-white">{pillar}</p>
             </div>
           ))}
@@ -248,13 +248,20 @@ function RoleCard({ title, description, icon: Icon }) {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-stone-200/80 bg-[#FAF7F2]/90">
+    <footer className="border-t border-stone-200/80 bg-[#FAF9F5]/90">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-9 sm:px-8 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <Link
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             href="/"
           >
+            <Image
+              alt="CampusCare crest"
+              className="size-9 rounded-full object-cover ring-1 ring-[#C5E0D4]"
+              height={36}
+              src="/images/image.png"
+              width={36}
+            />
             <span className="font-serif text-lg font-semibold text-text">CampusCare</span>
           </Link>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted-text">
@@ -305,17 +312,17 @@ export async function LandingPage() {
         <main>
           <section
             aria-labelledby="hero-title"
-            className="relative isolate overflow-hidden text-[#141413]"
+            className="relative isolate overflow-hidden text-[#102A24]"
             id="home"
           >
             <div className="animate-fade-slide-up relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
               <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#CBD9C6] bg-[#EBF4DF] px-3.5 py-2 text-xs font-semibold text-[#5F7A61]">
-                  <span className="size-2 animate-pulse rounded-full bg-[#5F7A61]" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#C5E0D4] bg-[#EDF6F2] px-3.5 py-2 text-xs font-semibold text-[#3B8270]">
+                  <span className="size-2 animate-pulse rounded-full bg-[#3B8270]" />
                   Campus health coordination · live
                 </span>
                 <h1
-                  className="mt-6 max-w-2xl font-serif text-5xl font-medium leading-[1.04] tracking-[-0.045em] text-[#141413] sm:text-6xl lg:text-[4.5rem]"
+                  className="mt-6 max-w-2xl font-serif text-5xl font-medium leading-[1.04] tracking-[-0.045em] text-[#102A24] sm:text-6xl lg:text-[4.5rem]"
                   id="hero-title"
                 >
                   Campus Health — Your Priority
@@ -333,7 +340,7 @@ export async function LandingPage() {
                     <ArrowRight aria-hidden="true" size={17} />
                   </Link>
                   <Link
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#D64545]/40 px-6 text-sm font-semibold text-[#9F3636] transition-colors hover:bg-[#FDE8DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D64545] motion-reduce:transition-none"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#C5E0D4] bg-white/80 px-6 text-sm font-semibold text-[#102A24] transition-colors hover:bg-[#E8F3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#145345] motion-reduce:transition-none"
                     href="/emergency"
                   >
                     Report emergency
@@ -346,15 +353,17 @@ export async function LandingPage() {
                 </p>
               </div>
 
-              <div className="relative mx-auto flex min-h-[510px] w-full max-w-xl items-end justify-center pt-40 sm:min-h-[590px]">
-                <Image
-                  alt="Classical engraving of the Rod of Asclepius"
-                  className="absolute inset-x-0 top-0 h-[370px] w-full object-contain mix-blend-multiply sm:h-[440px]"
-                  priority
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  src={heroEngraving}
-                />
-                <div className="relative z-10 w-full">
+              <div className="relative mx-auto flex w-full max-w-xl flex-col items-center gap-4">
+                <div className="flex h-[280px] w-full items-center justify-center rounded-3xl border border-[#DCE8E2] bg-white/55 p-5 sm:h-[340px]">
+                  <Image
+                    alt="Classical engraving of the Rod of Asclepius"
+                    className="h-full w-full object-contain mix-blend-multiply"
+                    priority
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    src={heroEngraving}
+                  />
+                </div>
+                <div className="w-full">
                   <LandingHeroLivePanel />
                 </div>
               </div>
@@ -411,7 +420,7 @@ export async function LandingPage() {
             <div className="relative mt-10">
               <div
                 aria-hidden="true"
-                className="absolute left-[12%] right-[12%] top-6 hidden border-t border-[#CBE8DC] md:block"
+                className="absolute left-[12%] right-[12%] top-6 hidden border-t border-[#C5E0D4] md:block"
               />
               <ol className="relative grid gap-4 sm:grid-cols-2 md:grid-cols-4">
                 {steps.map(({ number, title, description, icon: Icon }) => (
@@ -521,7 +530,7 @@ export async function LandingPage() {
               />
             </div>
             <div className="surface-charcoal flex flex-col justify-center p-7 sm:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FDE8DF]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#E8F3EE]">
                 Built around coordination
               </p>
               <h2 className="mt-3 font-serif text-3xl font-medium leading-tight tracking-tight" id="about-title">
@@ -538,11 +547,11 @@ export async function LandingPage() {
                 happens next.
               </p>
               <div className="mt-5 flex items-center gap-2 text-sm font-medium text-white">
-                <Check aria-hidden="true" className="text-[#FDE8DF]" size={17} />
+                <Check aria-hidden="true" className="text-[#E8F3EE]" size={17} />
                 Accessible service information
               </div>
               <div className="mt-3 flex items-center gap-2 text-sm font-medium text-white">
-                <Check aria-hidden="true" className="text-[#FDE8DF]" size={17} />
+                <Check aria-hidden="true" className="text-[#E8F3EE]" size={17} />
                 Clear updates across campus teams
               </div>
             </div>
@@ -551,7 +560,7 @@ export async function LandingPage() {
           <section className="px-5 pb-16 sm:px-8 sm:pb-20">
             <div className="surface-charcoal mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-9 sm:px-10 sm:py-11 md:flex-row md:items-center">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FDE8DF]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#E8F3EE]">
                   Your campus services, in sync
                 </p>
                 <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -564,7 +573,7 @@ export async function LandingPage() {
               </div>
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <Link
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#FAF7F2] px-5 text-sm font-semibold text-[#141413] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#FAF9F5] px-5 text-sm font-semibold text-[#102A24] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                   href="/register"
                 >
                   Create account

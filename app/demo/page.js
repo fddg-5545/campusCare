@@ -14,15 +14,15 @@ export default function DemoPage() {
         <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <Link
-              className="inline-flex min-h-11 items-center rounded-lg font-serif text-lg font-semibold text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141413]"
+              className="inline-flex min-h-11 items-center rounded-lg font-serif text-lg font-semibold text-[#102A24] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#145345]"
               href="/"
             >
               CampusCare
             </Link>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#3B8270]">
               Local demonstration
             </p>
-            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#141413] sm:text-5xl">
+            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#102A24] sm:text-5xl">
               Choose a demo role
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-stone-600">
@@ -31,7 +31,7 @@ export default function DemoPage() {
             </p>
           </div>
           <Link
-            className="surface-editorial inline-flex min-h-12 items-center justify-center px-5 text-sm font-semibold hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
+            className="surface-editorial inline-flex min-h-12 items-center justify-center px-5 text-sm font-semibold hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#145345]"
             href="/login"
           >
             Use a different account

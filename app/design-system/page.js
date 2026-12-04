@@ -23,16 +23,16 @@ import { StatCard } from "@/components/ui-custom/stat-card";
 import { StatusChip } from "@/components/ui-custom/status-chip";
 
 const colorTokens = [
-  { name: "Background", token: "--background", value: "#FAF7F2" },
+  { name: "Background", token: "--background", value: "#FAF9F5" },
   { name: "Surface", token: "--surface", value: "#FFFFFF" },
-  { name: "Border", token: "--border", value: "#D6CDC2" },
-  { name: "Text", token: "--text", value: "#141413" },
-  { name: "Muted text", token: "--muted-text", value: "#706A62" },
-  { name: "Primary", token: "--primary", value: "#141413" },
-  { name: "Primary soft", token: "--primary-soft", value: "#FDE8DF" },
+  { name: "Border", token: "--border", value: "#DCE8E2" },
+  { name: "Text", token: "--text", value: "#102A24" },
+  { name: "Muted text", token: "--muted-text", value: "#4B635C" },
+  { name: "Primary", token: "--primary", value: "#145345" },
+  { name: "Primary soft", token: "--primary-soft", value: "#E8F3EE" },
   { name: "Danger", token: "--danger", value: "#D64545" },
   { name: "Warning", token: "--warning", value: "#E0A030" },
-  { name: "Success", token: "--success", value: "#5F7A61" },
+  { name: "Success", token: "--success", value: "#3B8270" },
 ];
 
 const appointmentStatuses = [
@@ -74,10 +74,10 @@ function TokenSwatch({ name, token, value }) {
 export default function DesignSystemPage() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="border-b border-border bg-[#FAF7F2]/90 backdrop-blur-md">
+      <div className="border-b border-border bg-[#FAF9F5]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="/design-system" className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-full bg-[#141413] text-[#FAF7F2]">
+            <span className="grid size-9 place-items-center rounded-full bg-[#145345] text-[#F7FBF9]">
               <HeartHandshake aria-hidden="true" size={19} strokeWidth={1.8} />
             </span>
             <span className="text-sm font-semibold tracking-tight text-text">

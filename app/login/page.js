@@ -31,14 +31,14 @@ export default function LoginPage({ searchParams }) {
         <>
           New to CampusCare?{" "}
           <Link
-            className="font-semibold text-[#C86D51] hover:text-[#141413]"
+            className="font-semibold text-[#3B8270] hover:text-[#102A24]"
             href="/register"
           >
             Create an account
           </Link>
           {" · "}
           <Link
-            className="font-semibold text-[#C86D51] hover:text-[#141413]"
+            className="font-semibold text-[#3B8270] hover:text-[#102A24]"
             href="/demo"
           >
             Try a demo account

@@ -13,14 +13,14 @@ async function QueueBoardContent() {
     .order("token_number", { ascending: true });
 
   return (
-    <main className="min-h-screen bg-transparent px-4 py-8 text-[#141413] sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-transparent px-4 py-8 text-[#102A24] sm:px-6 sm:py-12">
       <div className="animate-fade-slide-up mx-auto max-w-7xl">
       <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5F7A61]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#3B8270]">
             Campus Health Centre
           </p>
-          <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#102A24] sm:text-5xl">
             Live OPD queue
           </h1>
         </div>

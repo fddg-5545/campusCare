@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
-  HeartPulse,
   LogOut,
   Menu,
   Search,
@@ -70,8 +70,8 @@ function NavigationGroups({ role, pathname, collapsed, onNavigate }) {
                 disabled
                   ? "cursor-not-allowed text-stone-400"
                   : active
-                    ? "rounded-full bg-[#141413] text-[#FAF7F2] shadow-[0_8px_24px_rgba(20,20,19,0.14)]"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-[#141413]"
+                    ? "rounded-full bg-[#145345] text-[#F7FBF9] shadow-[0_8px_24px_rgba(20,83,69,0.14)]"
+                    : "text-stone-600 hover:bg-stone-100 hover:text-[#102A24]"
               } ${collapsed ? "justify-center px-0" : ""}`;
               return (
                 <li key={label}>
@@ -123,19 +123,23 @@ function SidebarContent({
   onCollapse,
 }) {
   return (
-    <div className="flex h-full flex-col bg-[#FAF7F2]">
+    <div className="flex h-full flex-col bg-[#FAF9F5]">
       <div className={`flex h-[76px] items-center border-b border-stone-200/80 ${collapsed ? "flex-col justify-center gap-1 px-2" : "justify-between px-5"}`}>
         <Link
           aria-label="CampusCare home"
           className="flex min-w-0 items-center gap-3"
           href={`/${role === "medical_officer" ? "officer" : role === "opd_desk" ? "desk" : role}`}
         >
-          <span className={`grid shrink-0 place-items-center rounded-xl bg-[#141413] text-[#FAF7F2] ${collapsed ? "size-8" : "size-10"}`}>
-            <HeartPulse aria-hidden="true" size={collapsed ? 17 : 21} strokeWidth={2} />
-          </span>
+          <Image
+            alt="CampusCare crest"
+            className={`shrink-0 rounded-full object-cover ring-1 ring-[#C5E0D4] ${collapsed ? "size-9" : "size-11"}`}
+            height={44}
+            src="/images/image.png"
+            width={44}
+          />
           {!collapsed ? (
             <span className="min-w-0">
-              <span className="block font-serif text-[17px] font-semibold tracking-[-0.03em] text-[#141413]">CampusCare</span>
+              <span className="block font-serif text-[17px] font-semibold tracking-[-0.03em] text-[#102A24]">CampusCare</span>
               <span className="mt-0.5 block text-[10px] font-medium tracking-wide text-stone-500">CAMPUS HEALTH SERVICES</span>
             </span>
           ) : null}
@@ -163,20 +167,20 @@ function SidebarContent({
 
       <div className="border-t border-stone-200/80 p-3">
         <div className={`mb-3 flex items-center gap-3 rounded-xl bg-white/75 p-2.5 ${collapsed ? "justify-center" : ""}`}>
-          <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-[#FDE8DF] text-xs font-bold text-[#141413]">
+          <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-[#E8F3EE] text-xs font-bold text-[#102A24]">
             {initials(fullName)}
-            <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-[#5F7A61]" />
+            <span className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-[#3B8270]" />
           </span>
           {!collapsed ? (
             <span className="min-w-0">
-              <span className="block truncate text-xs font-semibold text-[#141413]">{fullName}</span>
+              <span className="block truncate text-xs font-semibold text-[#102A24]">{fullName}</span>
               <span className="mt-0.5 block text-[10px] text-stone-500">{roleLabels[role]}</span>
             </span>
           ) : null}
         </div>
         <form action={signOutAction}>
           <button
-            className={`flex min-h-11 w-full items-center gap-3 rounded-full px-3 text-sm font-semibold text-stone-600 hover:bg-stone-100 hover:text-[#141413] ${collapsed ? "justify-center px-0" : ""}`}
+            className={`flex min-h-11 w-full items-center gap-3 rounded-full px-3 text-sm font-semibold text-stone-600 hover:bg-stone-100 hover:text-[#102A24] ${collapsed ? "justify-center px-0" : ""}`}
             title={collapsed ? "Sign out" : undefined}
             type="submit"
           >
@@ -196,9 +200,9 @@ function ProfileMenu({ fullName, email, role }) {
         aria-label={`Open ${fullName}'s profile menu`}
         className="flex min-h-11 items-center gap-2 rounded-xl px-2 text-left transition-colors hover:bg-[#f4f8f6]"
       >
-        <span className="relative grid size-9 place-items-center rounded-full bg-[#FDE8DF] text-xs font-bold text-[#141413]">
+        <span className="relative grid size-9 place-items-center rounded-full bg-[#E8F3EE] text-xs font-bold text-[#102A24]">
           {initials(fullName)}
-          <span aria-label="Online" className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-[#5F7A61]" />
+          <span aria-label="Online" className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-white bg-[#3B8270]" />
         </span>
         <span className="hidden max-w-36 sm:block">
           <span className="block truncate text-xs font-semibold text-text">{fullName}</span>
@@ -209,7 +213,7 @@ function ProfileMenu({ fullName, email, role }) {
         <p className="truncate text-sm font-semibold text-text">{fullName}</p>
         <p className="mt-1 truncate text-xs text-muted-text">{email}</p>
         <p className="mt-3 flex items-center gap-2 text-xs text-muted-text">
-          <span className="size-2 rounded-full bg-[#5F7A61]" /> Online
+          <span className="size-2 rounded-full bg-[#3B8270]" /> Online
         </p>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -239,7 +243,7 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-transparent text-text">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-stone-200/80 bg-[#FAF7F2]/95 transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
+        className={`fixed inset-y-0 left-0 z-30 hidden border-r border-stone-200/80 bg-[#FAF9F5]/95 transition-[width] duration-200 lg:block ${collapsed ? "w-[82px]" : "w-[264px]"}`}
       >
         <SidebarContent
           collapsed={collapsed}
@@ -251,7 +255,7 @@ export function AppShell({
       </aside>
 
       <div className={`min-h-screen transition-[padding] duration-200 ${collapsed ? "lg:pl-[82px]" : "lg:pl-[264px]"}`}>
-        <header className="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-stone-200/80 bg-[#FAF7F2]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-[76px] items-center gap-3 border-b border-stone-200/80 bg-[#FAF9F5]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
               aria-label="Open navigation menu"
@@ -271,7 +275,7 @@ export function AppShell({
             </SheetContent>
           </Sheet>
 
-          <h1 className="min-w-0 flex-1 truncate font-serif text-2xl tracking-tight text-[#141413] sm:text-3xl">
+          <h1 className="min-w-0 flex-1 truncate font-serif text-2xl tracking-tight text-[#102A24] sm:text-3xl">
             {pageTitle}
           </h1>
 

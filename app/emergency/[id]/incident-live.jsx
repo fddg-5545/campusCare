@@ -62,14 +62,14 @@ export function IncidentRealtime({ incidentId, reporterId, children }) {
   return (
     <>
       <div className="mb-3 flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-stone-300 bg-white/90 px-4 py-2">
-        <p aria-live="polite" className="inline-flex items-center gap-2 text-sm font-semibold text-[#302a2a]" role="status">
-          <Radio aria-hidden="true" className={connected ? "text-[#1f805f]" : "text-[#756b6b]"} size={17} />
+        <p aria-live="polite" className="inline-flex items-center gap-2 text-sm font-semibold text-[#102A24]" role="status">
+          <Radio aria-hidden="true" className={connected ? "text-[#1f805f]" : "text-[#4B635C]"} size={17} />
           {connected ? "Live status updates" : "Live updates reconnecting"}
         </p>
         {!connected ? (
           <button
             aria-label="Refresh incident status"
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-xs font-bold text-[#302a2a] hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-xs font-bold text-[#102A24] hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
             onClick={() => router.refresh()}
             type="button"
           >
@@ -136,12 +136,12 @@ export function ResponderIncidentRealtime({ incidentId, userId, children }) {
     <>
       <p
         aria-live="polite"
-        className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#b8adad] bg-white px-3 text-xs font-semibold text-[#302a2a]"
+        className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DCE8E2] bg-white px-3 text-xs font-semibold text-[#102A24]"
         role="status"
       >
         <Radio
           aria-hidden="true"
-          className={connected ? "text-[#1f805f]" : "text-[#756b6b]"}
+          className={connected ? "text-[#1f805f]" : "text-[#4B635C]"}
           size={15}
         />
         {connected
@@ -177,7 +177,7 @@ export function IncidentSlaCountdown({
   const overdue = countdown && countdown.remainingSeconds === 0;
 
   return (
-    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-700 bg-[#141413] px-4 py-4 text-white">
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-700 bg-[#123E35] px-4 py-4 text-white">
       <div>
         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
           Responder acknowledgement SLA
@@ -216,7 +216,7 @@ export function CancelPatientIncidentForm({ incidentId }) {
     <form action={formAction} className="mt-3 space-y-3">
       <input name="incidentId" type="hidden" value={incidentId} />
       <button
-        className="min-h-12 rounded-xl border-2 border-[#7b2525] bg-white px-5 text-sm font-extrabold text-[#7b2525] hover:bg-[#fff1f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d] disabled:cursor-wait disabled:opacity-60"
+        className="min-h-12 rounded-xl border-2 border-[#7b2525] bg-white px-5 text-sm font-extrabold text-[#7b2525] hover:bg-[#fff1f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24] disabled:cursor-wait disabled:opacity-60"
         disabled={pending}
         type="submit"
       >

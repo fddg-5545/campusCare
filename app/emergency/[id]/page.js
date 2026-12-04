@@ -27,9 +27,9 @@ const statusBadgeClasses = {
   reported: "border-[#D64545] bg-[#FFF1EF] text-[#8F3333]",
   escalated: "border-[#D64545] bg-[#FFF1EF] text-[#8F3333]",
   acknowledged: "border-amber-600 bg-amber-50 text-amber-900",
-  en_route: "border-[#C86D51] bg-[#FDE8DF] text-[#784332]",
-  on_scene: "border-[#141413] bg-[#141413] text-white",
-  resolved: "border-[#5F7A61] bg-[#EBF4DF] text-[#36553A]",
+  en_route: "border-[#3B8270] bg-[#E8F3EE] text-[#784332]",
+  on_scene: "border-[#123E35] bg-[#123E35] text-white",
+  resolved: "border-[#3B8270] bg-[#EDF6F2] text-[#36553A]",
   cancelled: "border-stone-300 bg-stone-100 text-stone-700",
 };
 
@@ -44,18 +44,18 @@ const timelineStepColors = {
   reported: "border-[#D64545] bg-[#D64545]",
   escalated: "border-amber-500 bg-amber-500",
   acknowledged: "border-amber-500 bg-amber-500",
-  en_route: "border-[#C86D51] bg-[#C86D51]",
-  on_scene: "border-[#141413] bg-[#141413]",
-  resolved: "border-[#5F7A61] bg-[#5F7A61]",
+  en_route: "border-[#3B8270] bg-[#3B8270]",
+  on_scene: "border-[#123E35] bg-[#123E35]",
+  resolved: "border-[#3B8270] bg-[#3B8270]",
 };
 
 const timelineConnectorColors = {
   reported: "border-[#D64545]/40",
   escalated: "border-amber-300",
   acknowledged: "border-amber-300",
-  en_route: "border-[#C86D51]/50",
-  on_scene: "border-[#141413]/50",
-  resolved: "border-[#5F7A61]/50",
+  en_route: "border-[#3B8270]/50",
+  on_scene: "border-[#123E35]/50",
+  resolved: "border-[#3B8270]/50",
 };
 
 function getTimelineStepColor(status, occurred) {
@@ -116,7 +116,7 @@ function IncidentLoading() {
   return (
     <div aria-busy="true" className="space-y-4">
       <div className="h-12 w-48 animate-pulse rounded-xl bg-white" />
-      <div className="h-72 animate-pulse rounded-2xl border border-[#b8adad] bg-white" />
+      <div className="h-72 animate-pulse rounded-2xl border border-[#DCE8E2] bg-white" />
     </div>
   );
 }
@@ -227,7 +227,7 @@ async function IncidentNotificationContent({ params }) {
     incident.reportedAt;
 
   const content = (
-    <main className="mx-auto max-w-3xl rounded-3xl bg-[#141413] px-4 py-4 pb-8 text-[#211d1d] sm:px-6">
+    <main className="mx-auto max-w-3xl rounded-3xl bg-[#123E35] px-4 py-4 pb-8 text-[#102A24] sm:px-6">
       <Link
         className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         href={backHref}
@@ -266,14 +266,14 @@ async function IncidentNotificationContent({ params }) {
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-danger">
               Campus response coordination
             </p>
-            <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-[#211d1d] sm:text-3xl">
+            <h1 className="mt-1 font-serif text-2xl font-medium tracking-tight text-[#102A24] sm:text-3xl">
               Incident status
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#4c4444]">
+            <p className="mt-2 text-sm leading-6 text-[#4B635C]">
               Follow response updates for this report. CampusCare coordinates response and does not provide clinical guidance.
             </p>
             {incident.isSimulated === true ? (
-              <p className="mt-3 inline-flex rounded-lg border border-[#b8dfd0] bg-[#e6f5ef] px-3 py-2 text-sm font-bold text-[#17694f]">
+              <p className="mt-3 inline-flex rounded-lg border border-[#b8dfd0] bg-[#E8F3EE] px-3 py-2 text-sm font-bold text-[#145345]">
                 SIMULATED INCIDENT — Demo only, not a real emergency report.
               </p>
             ) : null}
@@ -282,26 +282,26 @@ async function IncidentNotificationContent({ params }) {
 
         <dl className="mt-6 grid gap-4 border-t border-[#ded7d7] pt-5 sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-medium text-[#5b5252]">Current status</dt>
+            <dt className="text-xs font-medium text-[#4B635C]">Current status</dt>
             <dd className={`mt-2 inline-flex min-h-9 items-center rounded-full border px-3 text-sm font-bold ${statusBadgeClasses[incident.status] ?? "border-[#d7d0d0] bg-[#f3f1f1] text-[#655d5d]"}`}>
               {statusLabels[incident.status] ?? "Status update"}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#5b5252]">Reported</dt>
-            <dd className="mt-1 text-sm font-semibold text-[#211d1d]">
+            <dt className="text-xs font-medium text-[#4B635C]">Reported</dt>
+            <dd className="mt-1 text-sm font-semibold text-[#102A24]">
               {formatReportedAt(incident.reportedAt)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#5b5252]">Incident type</dt>
-            <dd className="mt-1 text-sm font-semibold text-[#211d1d]">
+            <dt className="text-xs font-medium text-[#4B635C]">Incident type</dt>
+            <dd className="mt-1 text-sm font-semibold text-[#102A24]">
               {incidentTypeLabels[incident.type] ?? "Campus incident"}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#5b5252]">Campus location</dt>
-            <dd className="mt-1 flex items-start gap-2 text-sm font-semibold text-[#211d1d]">
+            <dt className="text-xs font-medium text-[#4B635C]">Campus location</dt>
+            <dd className="mt-1 flex items-start gap-2 text-sm font-semibold text-[#102A24]">
               <MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} />
               <span>
                 {incident.location || "Campus location"}
@@ -309,18 +309,18 @@ async function IncidentNotificationContent({ params }) {
               </span>
             </dd>
             {incident.locationNote ? (
-              <p className="mt-1 text-sm text-[#4c4444]">{incident.locationNote}</p>
+              <p className="mt-1 text-sm text-[#4B635C]">{incident.locationNote}</p>
             ) : null}
             {incident.hasGps ? (
-              <p className="mt-1 text-xs font-medium text-[#4c4444]">
+              <p className="mt-1 text-xs font-medium text-[#4B635C]">
                 GPS location was shared with the response team.
               </p>
             ) : null}
           </div>
           {patientView && incident.assignedFirstName ? (
             <div>
-              <dt className="text-xs font-medium text-[#5b5252]">Assigned responder</dt>
-              <dd className="mt-1 text-sm font-semibold text-[#211d1d]">
+              <dt className="text-xs font-medium text-[#4B635C]">Assigned responder</dt>
+              <dd className="mt-1 text-sm font-semibold text-[#102A24]">
                 {incident.assignedFirstName}
               </dd>
             </div>
@@ -339,7 +339,7 @@ async function IncidentNotificationContent({ params }) {
 
         {patientView ? (
           <section aria-labelledby="incident-timeline-title" className="mt-7 border-t border-[#ded7d7] pt-5">
-            <h2 className="text-base font-extrabold text-[#211d1d]" id="incident-timeline-title">
+            <h2 className="text-base font-extrabold text-[#102A24]" id="incident-timeline-title">
               Response timeline
             </h2>
             <ol className="mt-5 space-y-0">
@@ -359,10 +359,10 @@ async function IncidentNotificationContent({ params }) {
                       className={`relative mt-1 size-5 shrink-0 rounded-full border-2 ${getTimelineStepColor(entry.status, occurred)}`}
                     />
                     <div className="pb-5">
-                      <p className={`text-sm font-bold ${occurred ? "text-[#211d1d]" : "text-[#5b5252]"}`}>
+                      <p className={`text-sm font-bold ${occurred ? "text-[#102A24]" : "text-[#4B635C]"}`}>
                         {statusLabels[entry.status] ?? "Status update"}
                       </p>
-                      <p className="mt-1 text-xs text-[#5b5252]">
+                      <p className="mt-1 text-xs text-[#4B635C]">
                         {occurred
                           ? formatReportedAt(entry.occurredAt)
                           : "Waiting for update"}
@@ -377,11 +377,11 @@ async function IncidentNotificationContent({ params }) {
 
         {responderView ? (
           <section aria-labelledby="responder-timeline-title" className="mt-7 border-t border-[#ded7d7] pt-5">
-            <h2 className="text-base font-extrabold text-[#211d1d]" id="responder-timeline-title">
+            <h2 className="text-base font-extrabold text-[#102A24]" id="responder-timeline-title">
               Incident event timeline
             </h2>
             {!incident.events.length ? (
-              <p className="mt-3 text-sm text-[#4c4444]">
+              <p className="mt-3 text-sm text-[#4B635C]">
                 No response events have been recorded yet.
               </p>
             ) : (
@@ -417,12 +417,12 @@ async function IncidentNotificationContent({ params }) {
                         className={`relative mt-1 size-5 shrink-0 rounded-full border-2 ${getTimelineStepColor(event.to_status || event.event_type, true)}`}
                       />
                       <div className="pb-5">
-                        <p className="text-sm font-bold capitalize text-[#211d1d]">
+                        <p className="text-sm font-bold capitalize text-[#102A24]">
                           {event.event_type === "reported"
                             ? "Reported"
                             : getResponderEventLabel(event)}
                         </p>
-                        <p className="mt-1 text-xs text-[#5b5252]">
+                        <p className="mt-1 text-xs text-[#4B635C]">
                           {formatReportedAt(event.created_at)}
                           {elapsedSeconds !== null
                             ? ` · ${formatDuration(elapsedSeconds)} after previous event`
@@ -439,7 +439,7 @@ async function IncidentNotificationContent({ params }) {
 
         {canCancel ? (
           <div className="mt-2 border-t border-[#ded7d7] pt-5">
-            <p className="text-sm leading-5 text-[#4c4444]">
+            <p className="text-sm leading-5 text-[#4B635C]">
               You can cancel this report only before a responder starts handling it.
             </p>
             <CancelPatientIncidentForm incidentId={incident.id} />

@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import defaultShowcaseImage from "@/images/campus-clinic-lounge.png";
 import {
-  Activity,
   ArrowUpRight,
   CalendarDays,
   Clock3,
@@ -31,22 +30,26 @@ export function AuthLayout({
             sizes="(min-width: 1024px) 50vw, 100vw"
             src={showcaseImage ?? defaultShowcaseImage}
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#141413]/35 via-transparent to-[#141413]/85" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#102A24]/35 via-transparent to-[#102A24]/85" />
           <Link
             className="relative z-10 inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             href="/"
           >
-            <span className="grid size-11 place-items-center rounded-2xl border border-white/15 bg-white/10 text-[#FDE8DF]">
-              <Activity aria-hidden="true" size={22} strokeWidth={2} />
-            </span>
+            <Image
+              alt="CampusCare crest"
+              className="size-11 rounded-full object-cover ring-1 ring-[#C5E0D4]"
+              height={44}
+              src="/images/image.png"
+              width={44}
+            />
             <span className="font-serif text-xl font-semibold tracking-tight text-white">
               CampusCare
             </span>
           </Link>
 
           <div className="relative z-10 max-w-md py-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FDE8DF]">
-              <span className="size-1.5 rounded-full bg-[#FDE8DF]" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E8F3EE]">
+              <span className="size-1.5 rounded-full bg-[#E8F3EE]" />
               Campus health, connected
             </p>
             <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-white">
@@ -78,7 +81,7 @@ export function AuthLayout({
                   className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3"
                   key={title}
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#FDE8DF]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#E8F3EE]">
                     <Icon aria-hidden="true" size={19} />
                   </span>
                   <span>
@@ -89,7 +92,7 @@ export function AuthLayout({
               ))}
             </ul>
             <div className="mt-4 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-              <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-[#FDE8DF]" size={18} />
+              <ShieldCheck aria-hidden="true" className="mt-0.5 shrink-0 text-[#E8F3EE]" size={18} />
               <p className="text-xs leading-5 text-stone-200">
                 Your campus role and access are verified securely with
                 CampusCare.
@@ -111,7 +114,14 @@ export function AuthLayout({
             className="inline-flex w-fit items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary lg:hidden"
             href="/"
           >
-            <span className="font-serif text-lg font-semibold tracking-tight text-[#141413]">
+            <Image
+              alt="CampusCare crest"
+              className="size-9 rounded-full object-cover ring-1 ring-[#C5E0D4]"
+              height={36}
+              src="/images/image.png"
+              width={36}
+            />
+            <span className="font-serif text-lg font-semibold tracking-tight text-[#102A24]">
               CampusCare
             </span>
           </Link>
@@ -120,7 +130,7 @@ export function AuthLayout({
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
               {eyebrow}
             </p>
-            <h1 className="mt-3 font-serif text-3xl font-medium tracking-[-0.035em] text-[#141413] sm:text-[2.1rem]">
+            <h1 className="mt-3 font-serif text-3xl font-medium tracking-[-0.035em] text-[#102A24] sm:text-[2.1rem]">
               {title}
             </h1>
             <p className="mt-3 text-sm leading-6 text-muted-text">

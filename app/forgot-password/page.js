@@ -17,7 +17,7 @@ export default function ForgotPasswordPage() {
         <>
           Remembered it?{" "}
           <Link
-            className="font-semibold text-[#C86D51] hover:text-[#141413]"
+            className="font-semibold text-[#3B8270] hover:text-[#102A24]"
             href="/login"
           >
             Back to sign in

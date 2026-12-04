@@ -30,6 +30,9 @@ export const metadata = {
   title: "CampusCare | Campus health coordination",
   description:
     "Coordinate campus appointments, OPD queues, and emergency response in one place.",
+  icons: {
+    icon: "/images/image.png",
+  },
 };
 
 export default function RootLayout({ children }) {

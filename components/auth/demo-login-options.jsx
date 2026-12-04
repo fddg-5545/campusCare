@@ -10,14 +10,14 @@ function DemoLoginCard({ account }) {
     <article className="surface-editorial flex h-full min-w-0 flex-col p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#5F7A61]">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#3B8270]">
             Demo role
           </p>
-          <h3 className="mt-2 font-serif text-xl font-medium text-[#141413]">
+          <h3 className="mt-2 font-serif text-xl font-medium text-[#102A24]">
             {account.label}
           </h3>
         </div>
-        <span className="rounded-full bg-[#EBF4DF] px-3 py-1 text-xs font-semibold text-[#5F7A61]">
+        <span className="rounded-full bg-[#EDF6F2] px-3 py-1 text-xs font-semibold text-[#3B8270]">
           Seeded account
         </span>
       </div>

@@ -14,7 +14,7 @@ import {
 const initialState = { fieldErrors: {} };
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-text outline-none transition placeholder:text-stone-400 focus:border-[#141413] focus:ring-4 focus:ring-[#141413]/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
+  "h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-sm text-text outline-none transition placeholder:text-stone-400 focus:border-[#145345] focus:ring-4 focus:ring-[#145345]/10 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/10";
 
 function Field({ id, label, error, hint, children }) {
   return (
@@ -179,7 +179,7 @@ export function LoginForm({ callbackError }) {
           <button
             aria-controls="password"
             aria-label={passwordVisible ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-stone-500 hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#141413]"
+            className="absolute inset-y-0 right-1 flex min-h-11 min-w-11 items-center justify-center rounded-lg text-stone-500 hover:text-[#145345] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#145345]"
             onClick={() => setPasswordVisible((visible) => !visible)}
             type="button"
           >
@@ -193,7 +193,7 @@ export function LoginForm({ callbackError }) {
       </Field>
       <div className="-mt-2 flex justify-end">
         <Link
-          className="rounded text-sm font-semibold text-[#C86D51] hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
+          className="rounded text-sm font-semibold text-[#145345] hover:text-[#102A24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#145345]"
           href="/forgot-password"
         >
           Forgot password?
@@ -425,7 +425,7 @@ export function ForgotPasswordForm() {
       <div className="space-y-5">
         <FormFeedback state={state} />
         <Link
-          className="surface-editorial flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
+          className="surface-editorial flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold transition-colors hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#145345]"
           href="/login"
         >
           Return to sign in

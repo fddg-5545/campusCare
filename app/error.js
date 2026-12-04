@@ -14,7 +14,7 @@ export default function Error({ error, reset }) {
         <span className="mx-auto grid size-12 place-items-center rounded-xl bg-[#fdecec] text-[#d64545]">
           <AlertTriangle aria-hidden="true" size={22} />
         </span>
-        <h1 className="mt-4 font-serif text-2xl font-medium text-[#141413]">CampusCare could not load this page</h1>
+        <h1 className="mt-4 font-serif text-2xl font-medium text-[#102A24]">CampusCare could not load this page</h1>
         <p className="mt-2 text-sm leading-6 text-stone-600">
           Please try again. If it continues, return to the dashboard or contact campus staff.
         </p>

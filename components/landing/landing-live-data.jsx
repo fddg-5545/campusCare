@@ -127,29 +127,29 @@ export function LandingHeroLivePanel() {
         aria-hidden="true"
         className="absolute -bottom-5 -left-5 size-24 rounded-full border border-teal-200/20"
       />
-      <div className="surface-peach relative p-5 shadow-[0_16px_40px_rgba(20,20,19,0.08)] sm:p-7">
+      <div className="surface-peach relative p-5 shadow-[0_16px_40px_rgba(16,42,36,0.08)] sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5F7A61]">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3B8270]">
               Campus service status
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-[#141413]">
+            <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-[#102A24]">
               Live service information
             </h2>
           </div>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#F3D2C4] bg-white/60 text-[#141413]">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#C5E0D4] bg-white/60 text-[#145345]">
             <HeartPulseIcon />
           </span>
         </div>
 
         <div className="mt-6 space-y-3">
-          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#F3D2C4] bg-white/65 px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#FDE8DF] text-[#141413]">
+          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#C5E0D4] bg-white/65 px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#E8F3EE] text-[#145345]">
               <CalendarDays aria-hidden="true" size={18} />
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-medium text-stone-600">Next available</p>
-              <p className="mt-1 truncate text-sm font-semibold text-[#141413]">
+              <p className="mt-1 truncate text-sm font-semibold text-[#102A24]">
                 <NextAvailability availability={data.availability} />
               </p>
             </div>
@@ -157,28 +157,28 @@ export function LandingHeroLivePanel() {
           </div>
           <div
             aria-live="polite"
-            className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#CBD9C6] bg-[#EBF4DF] px-4 py-3"
+            className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#C5E0D4] bg-[#EDF6F2] px-4 py-3"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/70 text-[#5F7A61]">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/70 text-[#3B8270]">
               <Radio aria-hidden="true" size={17} />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#5F7A61]">OPD queue</p>
-              <p className="mt-1 text-sm font-semibold text-[#141413]">
+              <p className="text-[11px] font-medium text-[#3B8270]">OPD queue</p>
+              <p className="mt-1 text-sm font-semibold text-[#102A24]">
                 <QueueSummary queue={data.queue} />
               </p>
             </div>
-            <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#5F7A61]">
+            <span className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#3B8270]">
               Live
             </span>
           </div>
-          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#F3D2C4] bg-white/65 px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#EBF4DF] text-[#5F7A61]">
+          <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-[#C5E0D4] bg-white/65 px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#EDF6F2] text-[#3B8270]">
               <ShieldIcon />
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-medium text-stone-600">Emergency desk</p>
-              <p className="mt-1 text-sm font-semibold text-[#141413]">
+              <p className="mt-1 text-sm font-semibold text-[#102A24]">
                 {data.emergencyDesk.onDutyCount
                   ? `${data.emergencyDesk.onDutyCount} responders on duty`
                   : data.emergencyDesk.state === "error"
@@ -274,13 +274,13 @@ export function LandingLiveStatusStrip() {
     <section
       aria-label="Live campus service status"
       aria-live="polite"
-      className="relative z-10 -mt-7 border-y border-stone-200/80 bg-[#FAF7F2]/85 py-8 sm:py-10"
+      className="relative z-10 -mt-7 border-y border-stone-200/80 bg-[#FAF9F5]/85 py-8 sm:py-10"
       id="live-queue"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#3B8270]">
               Campus pulse
             </p>
             <h2 className="mt-1 font-serif text-xl font-medium tracking-tight text-text">
@@ -300,22 +300,22 @@ export function LandingLiveStatusStrip() {
               <div className="flex items-start justify-between gap-4">
                 <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${
                   tone === "teal"
-                    ? "bg-[#FDE8DF] text-[#141413]"
+                    ? "bg-[#E8F3EE] text-[#145345]"
                     : tone === "sky"
-                      ? "bg-[#EBF4DF] text-[#5F7A61]"
-                      : "bg-[#FDE8DF] text-[#C86D51]"
+                      ? "bg-[#EDF6F2] text-[#3B8270]"
+                      : "bg-[#E8F3EE] text-[#3B8270]"
                 }`}>
                 <Icon aria-hidden="true" size={19} />
                 </span>
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
                   ["error", "unconfigured"].includes(state)
                     ? "bg-slate-100 text-slate-600"
-                    : "bg-[#EBF4DF] text-[#5F7A61]"
+                    : "bg-[#EDF6F2] text-[#3B8270]"
                 }`}>
                   <span className={`size-1.5 rounded-full ${
                     ["error", "unconfigured"].includes(state)
                       ? "bg-slate-400"
-                      : "animate-pulse bg-[#5F7A61]"
+                      : "animate-pulse bg-[#3B8270]"
                   }`} />
                   {["error", "unconfigured"].includes(state) ? "Status" : "Live"}
                 </span>
@@ -347,7 +347,7 @@ export function LandingAvailabilityPreview() {
   return (
     <section
       aria-labelledby="availability-heading"
-      className="border-y border-stone-200/80 bg-[#FAF7F2]/70 py-16 sm:py-20"
+      className="border-y border-stone-200/80 bg-[#FAF9F5]/70 py-16 sm:py-20"
       id="doctors"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -394,7 +394,7 @@ export function LandingAvailabilityPreview() {
                 className="surface-editorial p-5"
                 key={`${officer.department}-${officer.designation}-${officer.room ?? "room-unlisted"}-${index}`}
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-[#FDE8DF] text-[#141413]">
+                <span className="grid size-11 place-items-center rounded-xl bg-[#E8F3EE] text-[#145345]">
                   <Stethoscope aria-hidden="true" size={20} />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-text">
@@ -406,7 +406,7 @@ export function LandingAvailabilityPreview() {
                 <p className="mt-3 flex items-center gap-2 text-xs text-text">
                   <MapPin
                     aria-hidden="true"
-                    className="shrink-0 text-[#5F7A61]"
+                    className="shrink-0 text-[#3B8270]"
                     size={15}
                   />
                   {officer.room || "Room not listed"}

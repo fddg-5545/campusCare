@@ -37,7 +37,7 @@ async function EmergencyReportContent() {
   const emergencyPhone = getVerifiedEmergencyPhone();
 
   return (
-    <main className="mx-auto max-w-3xl bg-white pb-10 text-[#211d1d]">
+    <main className="mx-auto max-w-3xl bg-white pb-10 text-[#102A24]">
       <div className="sticky top-0 z-20 border-b-2 border-[#7b2525] bg-[#fff1f1] px-4 py-4 shadow-sm sm:rounded-2xl sm:px-6">
         <div className="flex items-start gap-3">
           <ShieldAlert aria-hidden="true" className="mt-0.5 shrink-0 text-[#9a2626]" size={22} />
@@ -47,7 +47,7 @@ async function EmergencyReportContent() {
             </p>
             {emergencyPhone ? (
               <a
-                className="mt-2 inline-flex min-h-12 items-center rounded-lg border-2 border-[#7b2525] bg-white px-4 text-lg font-extrabold text-[#7b2525] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+                className="mt-2 inline-flex min-h-12 items-center rounded-lg border-2 border-[#7b2525] bg-white px-4 text-lg font-extrabold text-[#7b2525] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
                 href={emergencyPhone.href}
               >
                 {emergencyPhone.display}
@@ -63,14 +63,14 @@ async function EmergencyReportContent() {
       </div>
 
       <Link
-        className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#302a2a] hover:bg-[#f5f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+        className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#102A24] hover:bg-[#f5f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
         href="/patient"
       >
         <ArrowLeft aria-hidden="true" size={18} />
         Back to dashboard
       </Link>
 
-      <section className="mt-2 rounded-2xl border border-[#b8adad] bg-white p-5 shadow-sm sm:p-8">
+      <section className="mt-2 rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-sm sm:p-8">
         <div className="flex items-start gap-4">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#d64545] text-white">
             <ShieldAlert aria-hidden="true" size={23} />
@@ -79,10 +79,10 @@ async function EmergencyReportContent() {
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7b2525]">
               Campus response coordination
             </p>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#211d1d]">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#102A24]">
               Request emergency assistance
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#4c4444]">
+            <p className="mt-2 text-sm leading-6 text-[#4B635C]">
               Select what happened and the nearest campus location. The on-duty response team will receive your alert.
             </p>
           </div>
@@ -91,7 +91,7 @@ async function EmergencyReportContent() {
         {!locations?.length ? (
           <div className="mt-6">
             <EmptyState
-              className="border-[#b8adad] bg-[#f7f5f5] [&_h3]:text-[#211d1d] [&_p]:text-[#4c4444]"
+              className="border-[#DCE8E2] bg-[#f7f5f5] [&_h3]:text-[#102A24] [&_p]:text-[#4B635C]"
               description="No campus locations are configured. Follow official campus emergency procedures for urgent help."
               icon={MapPin}
               title="Campus location list unavailable"
@@ -114,7 +114,7 @@ function EmergencyReportLoading() {
   return (
     <div aria-busy="true" className="mx-auto max-w-3xl space-y-4">
       <div className="h-24 animate-pulse rounded-2xl bg-[#fff1f1]" />
-      <div className="h-96 animate-pulse rounded-2xl border border-[#b8adad] bg-white" />
+      <div className="h-96 animate-pulse rounded-2xl border border-[#DCE8E2] bg-white" />
     </div>
   );
 }

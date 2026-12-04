@@ -85,7 +85,7 @@ function IncidentCard({
     <li
       className={`rounded-2xl border-2 p-5 shadow-card sm:p-6 ${
         urgent
-          ? "border-[#D64545] bg-[#141413] text-white shadow-[0_18px_48px_rgba(214,69,69,0.18)]"
+          ? "border-[#D64545] bg-[#123E35] text-white shadow-[0_18px_48px_rgba(214,69,69,0.18)]"
           : "border-border bg-white text-text"
       }`}
     >

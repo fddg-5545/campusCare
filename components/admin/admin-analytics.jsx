@@ -18,7 +18,7 @@ import {
   YAxis,
 } from "recharts";
 
-const chartPalette = ["#141413", "#C86D51", "#5F7A61", "#D97706", "#E11D48"];
+const chartPalette = ["#145345", "#0F766E", "#3B8270", "#D97706"];
 
 function PaletteDot({ cx, cy, index }) {
   return (
@@ -77,9 +77,9 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
   const incidentTypes = analytics.incident_types ?? [];
   const incidentTypeColors = {
     fire_related: "#D97706",
-    injury: "#C86D51",
-    medical: "#141413",
-    other: "#5F7A61",
+    injury: "#0F766E",
+    medical: "#145345",
+    other: "#3B8270",
   };
   const waitByDay = (analytics.average_opd_wait_by_day ?? []).map((row) => ({
     day: row.day,
@@ -113,9 +113,9 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
             <AreaChart data={incidentsPerDay}>
               <defs>
                 <linearGradient id="incidentVolumeFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#C86D51" stopOpacity={0.3} />
-                  <stop offset="65%" stopColor="#5F7A61" stopOpacity={0.12} />
-                  <stop offset="100%" stopColor="#5F7A61" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#0F766E" stopOpacity={0.3} />
+                  <stop offset="65%" stopColor="#3B8270" stopOpacity={0.12} />
+                  <stop offset="100%" stopColor="#3B8270" stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#edf2ef" vertical={false} />
@@ -127,7 +127,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                 type="monotone"
                 dataKey="count"
                 name="Incidents reported"
-                stroke="#141413"
+                stroke="#145345"
                 strokeWidth={2.5}
                 fill="url(#incidentVolumeFill)"
                 dot={<PaletteDot />}
@@ -199,10 +199,10 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                 type="monotone"
                 dataKey="minutes"
                 name="Average wait"
-                stroke="#5F7A61"
+                stroke="#3B8270"
                 strokeWidth={2.5}
                 dot={<PaletteDot />}
-                activeDot={{ r: 5, fill: "#E11D48", stroke: "white", strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: "#145345", stroke: "white", strokeWidth: 2 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -239,7 +239,7 @@ export function AdminAnalytics({ analytics, latestIncidents = [] }) {
                           ) : null}
                         </a>
                       </td>
-                      <td className="py-3 pr-3 text-text">{incident.status}</td>
+                      <td className={`py-3 pr-3 ${["reported", "escalated"].includes(incident.status) ? "font-semibold text-[#E11D48]" : "text-text"}`}>{incident.status}</td>
                       <td className="py-3 pr-3 text-text">{incident.acknowledge_minutes == null ? "—" : `${incident.acknowledge_minutes} min`}</td>
                       <td className="py-3 pr-3 text-text">{incident.resolve_minutes == null ? "—" : `${incident.resolve_minutes} min`}</td>
                     </tr>

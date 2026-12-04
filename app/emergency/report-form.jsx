@@ -64,13 +64,13 @@ export function EmergencyReportForm({ locations, submissionKey }) {
       ) : null}
 
       <fieldset className="grid gap-2">
-        <legend className="text-sm font-bold text-[#211d1d]">
+        <legend className="text-sm font-bold text-[#102A24]">
           What kind of response is needed?
         </legend>
         <div className="grid grid-cols-2 gap-3">
           {incidentTypes.map(([value, label]) => (
             <label
-              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-[#a99d9d] bg-white px-4 text-sm font-semibold text-[#211d1d] has-[:checked]:border-[#d64545] has-[:checked]:bg-[#fff1f1] has-[:checked]:ring-2 has-[:checked]:ring-[#d64545] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#211d1d]"
+              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-[#DCE8E2] bg-white px-4 text-sm font-semibold text-[#102A24] has-[:checked]:border-[#d64545] has-[:checked]:bg-[#fff1f1] has-[:checked]:ring-2 has-[:checked]:ring-[#d64545] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#102A24]"
               key={value}
             >
               <input
@@ -87,10 +87,10 @@ export function EmergencyReportForm({ locations, submissionKey }) {
       </fieldset>
 
       <div className="grid gap-3">
-        <label className="grid gap-2 text-sm font-bold text-[#211d1d]" htmlFor="locationId">
+        <label className="grid gap-2 text-sm font-bold text-[#102A24]" htmlFor="locationId">
           Campus location
           <select
-            className="min-h-14 rounded-xl border border-[#8f8484] bg-white px-3 text-sm font-medium text-[#211d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+            className="min-h-14 rounded-xl border border-[#DCE8E2] bg-white px-3 text-sm font-medium text-[#102A24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
             id="locationId"
             name="locationId"
             required
@@ -109,7 +109,7 @@ export function EmergencyReportForm({ locations, submissionKey }) {
         </label>
 
         <button
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#7b2525] bg-white px-4 text-sm font-bold text-[#7b2525] hover:bg-[#fff1f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d] disabled:cursor-wait disabled:opacity-60"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#7b2525] bg-white px-4 text-sm font-bold text-[#7b2525] hover:bg-[#fff1f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24] disabled:cursor-wait disabled:opacity-60"
           disabled={gpsState.pending || pending}
           onClick={captureLocation}
           type="button"
@@ -131,10 +131,10 @@ export function EmergencyReportForm({ locations, submissionKey }) {
           </p>
         ) : null}
 
-        <label className="grid gap-2 text-sm font-bold text-[#211d1d]" htmlFor="locationNote">
+        <label className="grid gap-2 text-sm font-bold text-[#102A24]" htmlFor="locationNote">
           Landmark or directions <span className="font-normal">(optional)</span>
           <input
-            className="min-h-14 rounded-xl border border-[#8f8484] bg-white px-3 text-sm font-medium text-[#211d1d] placeholder:text-[#756b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+            className="min-h-14 rounded-xl border border-[#DCE8E2] bg-white px-3 text-sm font-medium text-[#102A24] placeholder:text-[#4B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
             id="locationNote"
             maxLength={200}
             name="locationNote"
@@ -143,23 +143,23 @@ export function EmergencyReportForm({ locations, submissionKey }) {
         </label>
       </div>
 
-      <label className="grid gap-2 text-sm font-bold text-[#211d1d]" htmlFor="shortNote">
+      <label className="grid gap-2 text-sm font-bold text-[#102A24]" htmlFor="shortNote">
         Optional short note
         <textarea
-          className="min-h-24 rounded-xl border border-[#8f8484] bg-white px-3 py-3 text-sm font-medium text-[#211d1d] placeholder:text-[#756b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d]"
+          className="min-h-24 rounded-xl border border-[#DCE8E2] bg-white px-3 py-3 text-sm font-medium text-[#102A24] placeholder:text-[#4B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24]"
           id="shortNote"
           maxLength={200}
           name="shortNote"
           placeholder="Share a brief coordination detail"
           rows={3}
         />
-        <span className="text-xs font-normal leading-5 text-[#4c4444]">
+        <span className="text-xs font-normal leading-5 text-[#4B635C]">
           Maximum 200 characters. Keep this note non-clinical.
         </span>
       </label>
 
       <button
-        className="inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-xl bg-[#d64545] px-5 text-base font-bold text-white transition-colors hover:bg-[#b93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#211d1d] disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-xl bg-[#d64545] px-5 text-base font-bold text-white transition-colors hover:bg-[#b93232] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A24] disabled:cursor-wait disabled:opacity-60"
         disabled={pending || !locations.length}
         type="submit"
       >

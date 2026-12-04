@@ -52,7 +52,7 @@ function QueueCard({ entry, patient, position }) {
   return (
     <li className={`rounded-2xl border p-4 shadow-card sm:p-5 ${
       serving
-        ? "border-white/10 bg-[#242421] text-[#FAF7F2]"
+        ? "border-white/10 bg-[#123E35] text-[#F7FBF9]"
         : "border-border bg-white"
     }`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -60,7 +60,7 @@ function QueueCard({ entry, patient, position }) {
           <p className={`text-[10px] font-bold uppercase tracking-[0.14em] ${serving ? "text-stone-400" : "text-muted-text"}`}>
             Token{position ? ` / position ${position}` : ""}
           </p>
-          <p className={`mt-1 font-mono text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${serving ? "text-[#FAF7F2]" : "text-text"}`}>
+          <p className={`mt-1 font-mono text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${serving ? "text-[#F7FBF9]" : "text-text"}`}>
             {entry.token_number}
           </p>
           <h3 className={`mt-1 text-sm font-semibold ${serving ? "text-white" : "text-text"}`}>
@@ -120,8 +120,8 @@ function CheckInCard({ appointment, patient }) {
 function QueueSection({ title, description, entries, patientById, mode, id }) {
   const accent = {
     waiting: "border-t-stone-400",
-    serving: "border-t-[#141413] bg-[#141413] text-[#FAF7F2]",
-    completed: "border-t-[#CBD9C6] bg-[#EBF4DF]",
+    serving: "border-t-[#123E35] bg-[#123E35] text-[#F7FBF9]",
+    completed: "border-t-[#C5E0D4] bg-[#EDF6F2]",
   }[mode];
 
   return (
@@ -146,8 +146,8 @@ function QueueSection({ title, description, entries, patientById, mode, id }) {
           <p className={`mt-1 text-xs ${mode === "serving" ? "text-stone-300" : "text-muted-text"}`}>{description}</p>
         </div>
         {mode === "serving" ? (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#FAF7F2]">
-          <span className="size-2 animate-pulse rounded-full bg-[#FDE8DF]" />
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#F7FBF9]">
+          <span className="size-2 animate-pulse rounded-full bg-[#E8F3EE]" />
             Live
           </span>
         ) : mode === "waiting" ? (

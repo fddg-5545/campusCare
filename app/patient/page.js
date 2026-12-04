@@ -311,7 +311,7 @@ function PatientTokenBoard({
         />
         <div className="relative flex items-center justify-between gap-3 border-b border-dashed border-white/25 pb-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FDE8DF]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#E8F3EE]">
               Boarding pass · campus health
             </p>
             <h2 className="mt-1 font-serif text-xl font-medium">Appointment &amp; OPD pass</h2>
@@ -328,7 +328,7 @@ function PatientTokenBoard({
         </div>
         <div className="relative mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch">
           <div>
-            <p className="text-xs text-[#FDE8DF]">Service category</p>
+            <p className="text-xs text-[#E8F3EE]">Service category</p>
             {appointmentsError ? (
               <p className="mt-2 text-sm leading-6 text-stone-200" role="alert">
                 Your appointment details could not be loaded. Please try again later.
@@ -358,7 +358,7 @@ function PatientTokenBoard({
           </div>
           <div className="flex min-w-40 items-center justify-between gap-4 border-t border-dashed border-white/25 pt-4 sm:min-w-48 sm:flex-col sm:items-start sm:justify-center sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FDE8DF]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#E8F3EE]">
                 OPD token
               </p>
               <p className="mt-1 font-mono text-4xl font-bold tracking-tight tabular-nums">
@@ -374,7 +374,7 @@ function PatientTokenBoard({
             </div>
             {appointment ? (
               <div className="text-right sm:text-left">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#FDE8DF]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#E8F3EE]">
                   Appointment time
                 </p>
                 <p className="mt-1 font-mono text-sm font-semibold tabular-nums">
@@ -413,7 +413,7 @@ function PatientTokenBoard({
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5F7A61]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#3B8270]">
               Live OPD
             </p>
             <h2 className="mt-1 font-serif text-xl font-medium text-text" id="queue-heading">
@@ -423,7 +423,7 @@ function PatientTokenBoard({
           </div>
           <span
             aria-label="Live queue status"
-            className="mt-1 size-2.5 animate-pulse rounded-full bg-[#5F7A61]"
+            className="mt-1 size-2.5 animate-pulse rounded-full bg-[#3B8270]"
           />
         </div>
         <DashboardQueue

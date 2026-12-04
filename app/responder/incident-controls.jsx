@@ -139,14 +139,14 @@ export function ResponderRealtime({ userId, children }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-700 bg-[#141413] px-3 text-xs font-semibold text-white" role="status">
-          <Radio aria-hidden="true" className={connected ? "text-[#EBF4DF]" : "text-[#E0A030]"} size={15} />
+        <p aria-live="polite" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-700 bg-[#123E35] px-3 text-xs font-semibold text-white" role="status">
+          <Radio aria-hidden="true" className={connected ? "text-[#EDF6F2]" : "text-[#E0A030]"} size={15} />
           {connected
             ? "Emergency alerts are live"
             : "Live alerts reconnecting; refresh for current status"}
         </p>
         <button
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-600 bg-[#141413] px-5 text-sm font-bold text-white hover:bg-[#292927]"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone-600 bg-[#123E35] px-5 text-sm font-bold text-white hover:bg-[#0E3F34]"
           onClick={enableSound}
           type="button"
         >
@@ -195,7 +195,7 @@ export function IncidentLiveTiming({
     : null;
 
   return (
-    <div className="mt-4 rounded-2xl border border-stone-700 bg-[#141413] p-3">
+    <div className="mt-4 rounded-2xl border border-stone-700 bg-[#123E35] p-3">
       <p className="text-xs font-medium text-slate-300">Time since report</p>
       <p className="mt-1 text-sm font-bold tabular-nums text-white" aria-live="off">
         {formatDuration(elapsedSeconds)}
@@ -265,7 +265,7 @@ export function ResponderIncidentTabs({
           aria-selected={selectedTab === "active"}
           className={`min-h-12 flex-1 rounded-lg px-3 text-sm font-bold ${
             selectedTab === "active"
-              ? "bg-[#141413] text-white"
+              ? "bg-[#123E35] text-white"
               : "text-text hover:bg-surface"
           }`}
           id="responder-active-tab"
@@ -280,7 +280,7 @@ export function ResponderIncidentTabs({
           aria-selected={selectedTab === "history"}
           className={`min-h-12 flex-1 rounded-lg px-3 text-sm font-bold ${
             selectedTab === "history"
-              ? "bg-[#141413] text-white"
+              ? "bg-[#123E35] text-white"
               : "text-text hover:bg-surface"
           }`}
           id="responder-history-tab"
@@ -379,7 +379,7 @@ export function ResponderDutyControl({
           <label className="grid gap-1.5 text-xs font-medium text-stone-200">
             Shift ends
             <input
-              className="min-h-12 rounded-xl border border-stone-600 bg-[#242421] px-3 text-sm text-white"
+              className="min-h-12 rounded-xl border border-stone-600 bg-[#123E35] px-3 text-sm text-white"
               defaultValue={defaultShiftEnd}
               min={minimumShiftStart}
               name="shiftEndAt"
