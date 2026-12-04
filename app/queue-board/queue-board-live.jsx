@@ -24,7 +24,7 @@ export function QueueBoardLive({ initialEntries, initialError }) {
     const supabase = createClient();
     const { data, error: requestError } = await supabase
       .from("queue_board")
-      .select("token_number, status, officer_room")
+      .select("token_number, status, officer_room, officer_name")
       .order("officer_room", { ascending: true })
       .order("token_number", { ascending: true });
     if (requestError) {
@@ -162,7 +162,10 @@ export function QueueBoardLive({ initialEntries, initialError }) {
                       key={`${lane.id}-${entry.officer_room}-${entry.token_number}`}
                     >
                       <div>
-                        <p className={`text-[10px] font-bold uppercase tracking-[0.16em] ${nowServing ? "text-stone-400" : "text-stone-500"}`}>
+                        <p className={`text-xs font-semibold ${nowServing ? "text-stone-200" : "text-stone-700"}`}>
+                          {entry.officer_name?.trim() || "Medical Officer"}
+                        </p>
+                        <p className={`mt-1 text-[10px] font-bold uppercase tracking-[0.16em] ${nowServing ? "text-stone-400" : "text-stone-500"}`}>
                           {entry.officer_room || "OPD room"}
                         </p>
                         <p className={`mt-1 font-mono text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${nowServing ? "text-[#F7FBF9]" : "text-[#102A24]"}`}>

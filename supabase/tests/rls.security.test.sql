@@ -146,6 +146,22 @@ begin
     raise exception 'current_role did not return Patient A role';
   end if;
 
+  if (
+    select full_name
+    from public.profiles
+    where id = current_setting('campuscare.sec.officer')::uuid
+  ) <> 'Security Officer' then
+    raise exception 'patient cannot read the medical officer display name';
+  end if;
+
+  if (
+    select count(*)
+    from public.profiles
+    where id = current_setting('campuscare.sec.patient_b')::uuid
+  ) <> 0 then
+    raise exception 'patient can read another patient profile';
+  end if;
+
   if (select count(*) from public.appointments where id = appointment_a) <> 1
     or (select count(*) from public.appointments where id = appointment_b) <> 0
   then
@@ -407,10 +423,10 @@ begin
   from information_schema.columns
   where table_schema = 'public'
     and table_name = 'queue_board';
-  if exposed_columns is distinct from array['token_number', 'status', 'officer_room'] then
+  if exposed_columns is distinct from array['token_number', 'status', 'officer_room', 'officer_name'] then
     raise exception 'queue_board exposed unexpected columns: %', exposed_columns;
   end if;
-  if (select count(*) from public.queue_board where token_number = 731 and officer_room = 'Room S1') <> 1 then
+  if (select count(*) from public.queue_board where token_number = 731 and officer_room = 'Room S1' and officer_name = 'Security Officer') <> 1 then
     raise exception 'anon cannot read current-day queue board row';
   end if;
 end;

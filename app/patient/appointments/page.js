@@ -53,7 +53,9 @@ async function getBookingOptions(supabase) {
       .order("name", { ascending: true }),
     supabase
       .from("officer_profiles")
-      .select("id, department_id, designation, room_label")
+      .select(
+        "id, department_id, designation, room_label, departments(name), profiles!officer_profiles_profile_id_fkey(full_name)",
+      )
       .order("designation", { ascending: true }),
     supabase
       .from("availability_slots")
@@ -93,7 +95,7 @@ async function getPatientAppointments(supabase, patientId) {
   const { data, error } = await supabase
     .from("appointments")
     .select(
-      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(id, slot_start, slot_end), officer_profiles!appointments_officer_id_fkey(id, designation, room_label, departments(name))",
+      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(id, slot_start, slot_end), officer_profiles!appointments_officer_id_fkey(id, designation, room_label, departments(name), profiles!officer_profiles_profile_id_fkey(full_name))",
     )
     .eq("patient_id", patientId)
     .order("slot_start", {

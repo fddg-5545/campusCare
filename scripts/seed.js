@@ -53,15 +53,16 @@ const PATIENT_NAMES = [
 ];
 
 const OFFICER_NAMES = [
-  "Leela Narayanan",
-  "Sameer Kulkarni",
-  "Kavita Rao",
-  "Amit Sinha",
-  "Farah Khan",
-  "Nitin Menon",
-  "Shalini Bose",
-  "Rakesh Iyer",
+  "Dr. Aarav Sharma",
+  "Dr. Meera Nair",
+  "Dr. Rohan Kapoor",
+  "Dr. Ananya Verma",
+  "Dr. Kavita Rao",
+  "Dr. Amit Sinha",
+  "Dr. Farah Khan",
+  "Dr. Nitin Menon",
 ];
+const OFFICER_ROOMS = [102, 104, 105, 106, 108, 109, 110, 111];
 
 const RESPONDER_NAMES = ["Bhavna Naidu", "Gopal Singh", "Imran Sheikh"];
 const DESK_NAMES = ["Neelam Tiwari", "Suresh Borkar", "Mitali Sen"];
@@ -184,7 +185,7 @@ function buildSeedAccounts() {
       const email = accountEmail(role, index);
       const department =
         role === "medical_officer"
-          ? index < 4
+          ? index < 2
             ? "General Medicine"
             : "Dental"
           : role === "opd_desk"
@@ -306,7 +307,7 @@ function buildSeedManifest(now = new Date(), references = {}) {
       departmentIds[officer.department] ??
       deterministicUuid(`required-department:${officer.department}`),
     designation: "Medical Officer",
-    room_label: `Health Centre - Room ${101 + index}`,
+    room_label: `Health Centre - Room ${OFFICER_ROOMS[index]}`,
   }));
   const officerProfileByAccount = new Map(
     officerProfiles.map((profile) => [profile.profile_id, profile]),

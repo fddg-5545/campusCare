@@ -8,7 +8,7 @@ async function QueueBoardContent() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("queue_board")
-    .select("token_number, status, officer_room")
+    .select("token_number, status, officer_room, officer_name")
     .order("officer_room", { ascending: true })
     .order("token_number", { ascending: true });
 

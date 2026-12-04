@@ -168,7 +168,10 @@ export function BookingForm({
                 type="button"
               >
                 <span className="block text-sm font-semibold text-text">
-                  {officer.designation}
+                  {officer.profiles?.full_name?.trim() || "Medical Officer"}
+                </span>
+                <span className="mt-1 block text-xs text-muted-text">
+                  {officer.departments?.name || "Campus health services"}
                 </span>
                 <span className="mt-1 block text-xs text-muted-text">
                   {officer.room_label || "Campus health services"}
@@ -290,10 +293,15 @@ export function BookingForm({
             : "Select an available time to continue"}
         </p>
         {selectedOfficer ? (
-          <p className="mt-1 text-xs text-muted-text">
-            {selectedOfficer.designation}
-            {selectedOfficer.room_label ? ` / ${selectedOfficer.room_label}` : ""}
-          </p>
+          <>
+            <p className="mt-2 text-sm font-semibold text-text">
+              {selectedOfficer.profiles?.full_name?.trim() || "Medical Officer"}
+            </p>
+            <p className="mt-1 text-xs text-muted-text">
+              {selectedOfficer.departments?.name || "Campus health services"}
+              {selectedOfficer.room_label ? ` / ${selectedOfficer.room_label}` : ""}
+            </p>
+          </>
         ) : null}
       </div>
 

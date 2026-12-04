@@ -65,11 +65,13 @@ export function UpcomingAppointments({ appointments, error, rescheduleError }) {
                   {index === 0 ? "Next appointment" : "Upcoming appointment"}
                 </p>
                 <h3 className="mt-2 text-base font-semibold text-text">
-                  {appointment.reason_category}
+                  {officer?.profiles?.full_name?.trim() || "Medical Officer"}
                 </h3>
                 <p className="mt-1 text-xs text-muted-text">
-                  {officer?.designation || "Medical officer"}
-                  {department ? ` / ${department}` : ""}
+                  {department || "Campus health services"}
+                </p>
+                <p className="mt-1 text-xs text-muted-text">
+                  {appointment.reason_category}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
@@ -173,7 +175,8 @@ export function RecentVisits({ visits, error }) {
                   {visit.officer_profiles?.departments?.name || "Not recorded"}
                 </td>
                 <td className="px-5 py-4 text-xs text-text">
-                  {visit.officer_profiles?.designation || "Medical officer"}
+                  {visit.officer_profiles?.profiles?.full_name?.trim() ||
+                    "Medical Officer"}
                 </td>
                 <td className="px-5 py-4">
                   <span

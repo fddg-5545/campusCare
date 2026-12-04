@@ -67,6 +67,9 @@ function QueueCard({ entry, patient, position }) {
             {patient?.full_name ?? "Campus member"}
           </h3>
           <p className={`mt-1 text-xs ${serving ? "text-stone-300" : "text-muted-text"}`}>
+            {officer?.profiles?.full_name?.trim() || "Medical Officer"}
+          </p>
+          <p className={`mt-1 text-xs ${serving ? "text-stone-300" : "text-muted-text"}`}>
             {appointment?.reason_category ?? "OPD visit"}
             {officer?.departments?.name ? ` / ${officer.departments.name}` : ""}
           </p>
@@ -98,6 +101,10 @@ function CheckInCard({ appointment, patient }) {
       <div>
         <p className="text-sm font-semibold text-text">
           {patient?.full_name ?? "Campus member"}
+        </p>
+        <p className="mt-1 text-xs font-medium text-text">
+          {appointment.officer_profiles?.profiles?.full_name?.trim() ||
+            "Medical Officer"}
         </p>
         <p className="mt-1 text-xs text-muted-text">
           {appointment.reason_category}
@@ -199,14 +206,14 @@ async function DeskDashboard() {
     supabase
       .from("opd_queue_entries")
       .select(
-        "id, appointment_id, patient_id, officer_id, queue_date, token_number, queue_order, status, checked_in_at, called_at, completed_at, officer_profiles!opd_queue_entries_officer_id_fkey(designation, room_label, departments(name)), appointments(reason_category, status)",
+        "id, appointment_id, patient_id, officer_id, queue_date, token_number, queue_order, status, checked_in_at, called_at, completed_at, officer_profiles!opd_queue_entries_officer_id_fkey(designation, room_label, departments(name), profiles!officer_profiles_profile_id_fkey(full_name)), appointments(reason_category, status)",
       )
       .eq("queue_date", date)
       .order("queue_order", { ascending: true }),
     supabase
       .from("appointments")
       .select(
-        "id, patient_id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(slot_start), officer_profiles!appointments_officer_id_fkey(departments(name))",
+        "id, patient_id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(slot_start), officer_profiles!appointments_officer_id_fkey(departments(name), profiles!officer_profiles_profile_id_fkey(full_name))",
       )
       .eq("status", "booked")
       .gte("availability_slots.slot_start", start)
@@ -334,7 +341,7 @@ async function DeskDashboard() {
               {officers.map((officer) => (
                 <div className="flex items-center gap-2" key={officer.id}>
                   <span className="max-w-36 truncate text-xs text-muted-text">
-                    {officer.full_name || officer.designation}
+                    {officer.full_name?.trim() || "Medical Officer"}
                   </span>
                   <CallNextAction officerId={officer.id} />
                 </div>

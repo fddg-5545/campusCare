@@ -27,6 +27,7 @@ execute it.
 | Policy / safeguard | Plain-English explanation |
 | --- | --- |
 | `profiles_read_own_or_admin` | A user can read their own profile. An admin can read every profile. Other staff do not get unrestricted profile rows. |
+| `profiles_read_medical_officers` | Any authenticated user can read medical-officer profile rows so officer names can be shown with availability and bookings. Other patients' profile rows remain private. |
 | `profiles_update_own_or_admin` | A user can update their own profile and an admin can update any profile. The `profiles_prevent_self_role_change` trigger rejects a user's attempt to change their own role; an admin or trusted service-role operation can change it. |
 | `profile_directory` view | Medical officers see the four directory fields for patients with appointments dated today or later, or queue entries dated today, linked to their officer profile. The OPD desk sees today's appointment and queue patients, including same-day completed queue entries. Responders see those fields only for currently assigned, active incidents. The view omits email and phone; it does not grant staff direct access to other patients' full profile rows. |
 
@@ -41,10 +42,10 @@ empty, so `security_invoker` is not enabled). Their queries therefore execute
 with the view owner's table privileges rather than relying on base-table RLS.
 `profile_directory` independently scopes rows by `current_role()`, `auth.uid()`,
 and role-specific appointment, queue, or incident conditions. The view keeps
-the four-column projection; it does not grant staff broader access to profile
-columns or base tables. `queue_board` is intentionally public, but selects
-only today's token number, status, and room. Neither view grants clients write
-access.
+the four-column projection; it does not grant staff broader access to patient
+rows. `queue_board` is intentionally public, but selects only today's token
+number, status, room, and assigned medical officer's display name. Neither view
+grants clients write access.
 
 Officer appointment table reads are limited to slots dated today or later in
 Asia/Kolkata. Officer queue reads and OPD desk queue reads are limited to
@@ -82,7 +83,7 @@ returned.
 | `opd_queue_entries_officer_read_own` | A medical officer can see entries assigned to their own officer profile for today's campus queue date, with no status restriction. |
 | `opd_queue_entries_desk_all` | The OPD desk can read and manage entries for today's campus queue date across officers, including completed entries. Direct inserts and updates must also remain on today's queue date. |
 | `opd_queue_entries_admin_all` | An admin can read and manage all queue entries. |
-| `queue_board` view | Anonymous and authenticated visitors can read today's token number, status, and officer room for the waiting-room TV. It deliberately contains no patient ID, name, or other identifying field; the base queue table remains unavailable to anonymous users. |
+| `queue_board` view | Anonymous and authenticated visitors can read today's token number, status, officer room, and medical officer display name for the waiting-room TV. It deliberately contains no patient ID, name, or other identifying field; the base queue table remains unavailable to anonymous users. |
 
 `get_patient_dashboard_queue()` derives the patient from `auth.uid()`, rejects
 non-patient callers, and returns at most that patient's active queue entry for

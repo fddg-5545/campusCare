@@ -230,7 +230,7 @@ export function WalkInAction({ officers, patients }) {
         <option disabled value="">Choose officer</option>
         {(officers ?? []).map((officer) => (
           <option key={officer.id} value={officer.id}>
-            {officer.full_name || officer.designation}
+            {officer.full_name?.trim() || "Medical Officer"}
           </option>
         ))}
       </select>

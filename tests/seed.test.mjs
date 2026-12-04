@@ -81,6 +81,42 @@ test("seed manifest contains the required role and workflow data", () => {
   assert.ok(manifest.queueEntries.some((entry) => entry.queue_date === today));
 });
 
+test("seeded officers have realistic names matched to their departments and rooms", () => {
+  const manifest = buildSeedManifest(new Date("2026-12-03T02:00:00.000Z"));
+  const officers = manifest.accounts
+    .filter((account) => account.role === "medical_officer")
+    .map((account) => ({
+      name: account.fullName,
+      department: account.department,
+      room: manifest.officerProfiles.find(
+        (officer) => officer.profile_id === account.id,
+      ).room_label,
+    }));
+
+  assert.deepEqual(officers.slice(0, 4), [
+    {
+      name: "Dr. Aarav Sharma",
+      department: "General Medicine",
+      room: "Health Centre - Room 102",
+    },
+    {
+      name: "Dr. Meera Nair",
+      department: "General Medicine",
+      room: "Health Centre - Room 104",
+    },
+    {
+      name: "Dr. Rohan Kapoor",
+      department: "Dental",
+      room: "Health Centre - Room 105",
+    },
+    {
+      name: "Dr. Ananya Verma",
+      department: "Dental",
+      room: "Health Centre - Room 106",
+    },
+  ]);
+});
+
 test("seed identifiers and dated records are stable for a rerun on the same day", () => {
   const now = new Date("2026-12-03T02:00:00.000Z");
   const first = buildSeedManifest(now);

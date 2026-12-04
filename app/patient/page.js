@@ -255,7 +255,7 @@ function MedicalOfficerAvailability({ slots, error }) {
                   <Stethoscope aria-hidden="true" size={17} />
                 </span>
                 <h3 className="mt-3 text-sm font-semibold text-text">
-                  {officer?.designation ?? "Medical officer"}
+                  {officer?.profiles?.full_name?.trim() || "Medical Officer"}
                 </h3>
                 <p className="mt-1 text-xs text-muted-text">
                   {officer?.departments?.name ?? "Campus health services"}
@@ -336,11 +336,13 @@ function PatientTokenBoard({
             ) : appointment ? (
               <>
                 <p className="mt-1 text-xl font-semibold">{appointment.reason_category}</p>
-                <p className="mt-2 text-sm text-stone-200">
-                  {appointment.officer_profiles?.designation || "Medical officer"}
-                  {appointment.officer_profiles?.departments?.name
-                    ? ` · ${appointment.officer_profiles.departments.name}`
-                    : ""}
+                <p className="mt-2 text-sm font-semibold text-stone-100">
+                  {appointment.officer_profiles?.profiles?.full_name?.trim() ||
+                    "Medical Officer"}
+                </p>
+                <p className="mt-1 text-sm text-stone-200">
+                  {appointment.officer_profiles?.departments?.name ||
+                    "Campus health services"}
                 </p>
                 <p className="mt-1 text-xs text-stone-300">
                   {appointment.officer_profiles?.room_label ||
@@ -472,7 +474,7 @@ async function PatientDashboard() {
   const upcomingQuery = supabase
     .from("appointments")
     .select(
-      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(id, slot_start, slot_end), officer_profiles!appointments_officer_id_fkey(id, designation, room_label, departments(name))",
+      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(id, slot_start, slot_end), officer_profiles!appointments_officer_id_fkey(id, designation, room_label, departments(name), profiles!officer_profiles_profile_id_fkey(full_name))",
     )
     .eq("patient_id", profile.id)
     .in("status", ["booked", "checked_in"])
@@ -494,7 +496,7 @@ async function PatientDashboard() {
   const visitsQuery = supabase
     .from("appointments")
     .select(
-      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(slot_start), officer_profiles!appointments_officer_id_fkey(designation, departments(name))",
+      "id, reason_category, status, availability_slots!appointments_slot_id_fkey!inner(slot_start), officer_profiles!appointments_officer_id_fkey(designation, departments(name), profiles!officer_profiles_profile_id_fkey(full_name))",
     )
     .eq("patient_id", profile.id)
     .in("status", ["completed", "cancelled", "no_show"])
@@ -530,7 +532,7 @@ async function PatientDashboard() {
   const availabilityQuery = supabase
     .from("availability_slots")
     .select(
-      "id, slot_start, slot_end, officer_profiles!availability_slots_officer_id_fkey(designation, room_label, departments(name))",
+      "id, slot_start, slot_end, officer_profiles!availability_slots_officer_id_fkey(designation, room_label, departments(name), profiles!officer_profiles_profile_id_fkey(full_name))",
     )
     .eq("is_booked", false)
     .gte("slot_start", now.toISOString())
